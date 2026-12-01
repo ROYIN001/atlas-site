@@ -97,7 +97,7 @@ const check = (name, ok, info) => { results.push({ name, ok: !!ok }); console.lo
   // ---- เมนูหลัก: #bbar ----
   r = await pg.evaluate(() => [...document.querySelectorAll('#bbar > *:not([hidden])')].map(e => e.tagName + ':' + e.textContent.trim() + ':' + (e.getAttribute('href') || '')));
   check('#bbar: 5 พื้นที่ ลิงก์เป็น <a> ค้นหาเป็น <button>', r.length === 5 && r[0].startsWith('A:หน้าหลัก:#/') && r[1] === 'A:รายวิชา:#/subjects' &&
-    /^A:ฝึกทบทวน:#\/(practice|flash)$/.test(r[2]) && r[3] === 'BUTTON:ค้นหา:' && r[4] === 'A:ความก้าวหน้า:#/progress', r);
+    /^A:ฝึกทบทวน:#\/(practice|flash)$/.test(r[2]) && r[3] === 'BUTTON:ค้นหา:' && r[4] === 'A:ก้าวหน้า:#/progress', r);
   await pg.close();
 
   // ---- หน้าวิชาบนมือถือ (ppo: 30 หัวข้อ) ----

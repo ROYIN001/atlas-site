@@ -1,4 +1,4 @@
-:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+:root{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 
   :root {
     --bg: #E8EDEB;
@@ -93,7 +93,7 @@
   .brand { padding: 0 18px 14px; }
   .brand-mark {
     font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: 10.5px;
+    font-size: 13px;
     letter-spacing: .16em;
     text-transform: uppercase;
     color: var(--accent);
@@ -104,11 +104,11 @@
     letter-spacing: -.015em;
     margin-top: 2px;
   }
-  .brand-sub { font-size: 12px; color: var(--ink-3); }
+  .brand-sub { font-size: 13px; color: var(--ink-3); }
 
   .rail-group {
     font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: 10.5px;
+    font-size: 13px;
     letter-spacing: .14em;
     text-transform: uppercase;
     color: var(--ink-3);
@@ -116,10 +116,10 @@
   }
   .rail-sem {
     font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: 10px;
+    font-size: 13px;
     letter-spacing: .1em;
     color: var(--accent-2);
-    padding: 10px 18px 3px;
+    padding: 10px 18px 3px; flex-wrap: wrap;
     display: flex;
     align-items: baseline;
     gap: 6px;
@@ -145,7 +145,7 @@
     border-left: 2px solid transparent;
     padding: 6px 18px;
     font: inherit;
-    font-size: 12.5px;
+    font-size: 13px;
     line-height: 1.35;
     color: var(--ink-2);
     cursor: pointer;
@@ -160,7 +160,7 @@
   }
   .nav-item .tag {
     font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: 10px;
+    font-size: 13px;
     color: var(--ink-3);
     font-variant-numeric: tabular-nums;
   }
@@ -206,7 +206,7 @@
     margin-left: auto;
     display: flex; align-items: center; gap: 9px;
     font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: 11px; color: var(--ink-3);
+    font-size: 13px; color: var(--ink-3);
     font-variant-numeric: tabular-nums;
   }
   .track { width: 92px; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
@@ -214,7 +214,7 @@
 
   button, .btn {
     font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: 12px;
+    font-size: 13px;
     color: var(--ink-2);
     background: var(--panel);
     border: 1px solid var(--line-2);
@@ -231,7 +231,7 @@
   .page-head { padding: 40px 0 20px; }
   .eyebrow {
     font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
     color: var(--accent-2); margin: 0 0 8px;
   }
   h1.page-title {
@@ -240,6 +240,11 @@
   }
   .page-title-th { color: var(--ink-2); font-size: 16px; margin-top: 6px; }
   .lede { color: var(--ink-2); max-width: 62ch; margin-top: 14px; }
+  /* หัวหน้าวิชา (.subj-head): บรรทัดชั้นปี · ภาค · หน่วยกิต เป็นข้อความไทย จึงไม่ใช้อักษรโมโนตัวพิมพ์ใหญ่ · แถบความคืบหน้า + «อ่านแล้ว N จาก M หัวข้อ» */
+  .subj-head .eyebrow { font-family: inherit; font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; margin-bottom: 4px; }
+  .subj-prog { margin-top: 12px; max-width: 420px; }
+  .subj-prog .track { display: block; width: auto; height: 6px; border-radius: 3px; }
+  .subj-prog-t { display: block; margin-top: 4px; font-size: 13px; color: var(--ink-3); }
 
   .statbar {
     display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px;
@@ -252,7 +257,7 @@
     display: block; font-family: "IBM Plex Mono", ui-monospace, monospace;
     font-size: 20px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums;
   }
-  .stat span { font-size: 11.5px; color: var(--ink-3); }
+  .stat span { font-size: 13px; color: var(--ink-3); }
   .block-ru {
     margin: -6px 0 14px; color: var(--ink-3); font-size: 13px;
   }
@@ -267,12 +272,12 @@
     border-bottom: 1px solid var(--line); padding-bottom: 9px; margin-bottom: 14px;
   }
   .year-num {
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px;
     letter-spacing: .1em; background: var(--accent); color: var(--panel);
     padding: 2px 8px; border-radius: 3px;
   }
   .year-head h2 { margin: 0; font-size: 17px; font-weight: 600; }
-  .year-note { margin-left: auto; font-size: 12.5px; color: var(--ink-3); }
+  .year-note { margin-left: auto; font-size: 13px; color: var(--ink-3); }
 
   .subj-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 11px; }
   .subj {
@@ -287,17 +292,17 @@
   .subj .desc { color: var(--ink-2); font-size: 13px; }
   .subj .meta {
     margin-top: 6px; display: flex; align-items: center; gap: 8px;
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10.5px; color: var(--ink-3);
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; color: var(--ink-3);
   }
   .pill {
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px;
     letter-spacing: .06em; padding: 2px 7px; border-radius: 99px;
     border: 1px solid var(--line-2); color: var(--ink-3); white-space: nowrap;
   }
   .pill.deep { border-color: var(--accent-2); color: var(--accent-2); background: var(--wash-2); }
-  .cardtop { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+  .cardtop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 2px; }
   .num {
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px;
     font-variant-numeric: tabular-nums; color: var(--panel); background: var(--ink-3);
     min-width: 20px; text-align: center; padding: 1px 5px; border-radius: 3px;
   }
@@ -312,18 +317,18 @@
   .nowstrip.next .subj .num { background: var(--accent-2); }
   .subj.done .ru { color: var(--ink-2); }
   .nav-item .nnum {
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px;
     color: var(--ink-3); font-variant-numeric: tabular-nums; margin-right: 3px;
   }
   .sem-head {
     display: flex; align-items: baseline; gap: 10px; margin: 18px 0 10px;
   }
   .sem-head b {
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px;
     letter-spacing: .1em; text-transform: uppercase; color: var(--accent-2);
   }
   .sem-head span { font-size: 14px; font-weight: 600; }
-  .sem-head .sem-note { margin-left: auto; font-size: 12px; font-weight: 400; color: var(--ink-3); }
+  .sem-head .sem-note { margin-left: auto; font-size: 13px; font-weight: 400; color: var(--ink-3); }
   .nowstrip {
     background: var(--wash); border: 1px solid var(--accent); border-radius: var(--radius);
     padding: 16px 18px 18px; margin-bottom: 34px;
@@ -336,7 +341,7 @@
     padding: 6px 11px; display: flex; gap: 7px; align-items: baseline;
   }
   .chip b {
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10.5px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px;
     color: var(--ink-3); font-variant-numeric: tabular-nums;
   }
   .subj .bar { height: 3px; background: var(--line); border-radius: 2px; margin-top: 4px; }
@@ -348,7 +353,7 @@
     display: flex; gap: 6px; overflow-x: auto; padding: 10px 0;
     border-bottom: 1px solid var(--line); margin-bottom: 8px;
   }
-  .topic-nav button { white-space: nowrap; padding: 6px 11px; font-size: 11.5px; }
+  .topic-nav button { white-space: nowrap; padding: 6px 11px; font-size: 13px; }
 
   section.topic { padding: 30px 0 10px; border-bottom: 1px solid var(--line); }
   section.topic:last-of-type { border-bottom: 0; }
@@ -373,7 +378,7 @@
     color: var(--ink);
   }
   .eq .cap { display: block; font-family: "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif;
-    font-size: 12.5px; color: var(--ink-3); margin-top: 7px; white-space: normal; }
+    font-size: 13px; color: var(--ink-3); margin-top: 7px; white-space: normal; }
   .callout {
     border: 1px solid var(--line); border-left: 3px solid var(--accent-2);
     background: var(--panel); border-radius: var(--radius);
@@ -392,7 +397,7 @@
     padding: 11px 15px; border-bottom: 1px solid var(--line); background: var(--panel-2);
   }
   .demo-head .lbl {
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10.5px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px;
     letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
   }
   .demo-head h4 { margin: 0; font-size: 14px; font-weight: 600; }
@@ -405,7 +410,7 @@
   }
   .ctl label {
     display: flex; justify-content: space-between; align-items: baseline;
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px;
     color: var(--ink-3); margin-bottom: 3px;
   }
   .ctl label b { color: var(--accent-2); font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -421,7 +426,7 @@
   input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--accent); }
   .readout {
     display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0 15px 14px;
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11.5px; color: var(--ink-3);
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; color: var(--ink-3);
     font-variant-numeric: tabular-nums;
   }
   .readout b { color: var(--ink); font-weight: 600; }
@@ -429,7 +434,7 @@
   .readout .bad { color: var(--crit); }
   .legend {
     display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0 15px 10px;
-    font-size: 11.5px; color: var(--ink-3);
+    font-size: 13px; color: var(--ink-3);
   }
   .legend i { display: inline-block; width: 16px; height: 2px; vertical-align: middle; margin-right: 5px; }
   .legend .dot { width: 7px; height: 7px; border-radius: 50%; }
@@ -440,29 +445,28 @@
     border: 1px solid var(--line-2); border-radius: var(--radius); overflow: hidden; width: fit-content;
   }
   .modebar button {
-    border: 0; border-radius: 0; padding: 9px 18px; font-size: 12.5px;
+    border: 0; border-radius: 0; padding: 9px 18px; font-size: 13px;
     background: var(--panel); color: var(--ink-3);
   }
   .modebar button + button { border-left: 1px solid var(--line-2); }
   .modebar button.on { background: var(--accent); color: var(--panel); }
-  .modehint { font-size: 12.5px; color: var(--ink-3); margin-top: 8px; }
 
   .defgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; margin: 14px 0; }
   .def {
     background: var(--panel); border: 1px solid var(--line); border-left: 2px solid var(--accent);
     border-radius: var(--radius); padding: 11px 13px;
   }
-  .def b { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
-  .def i { display: block; font-style: normal; font-size: 12.5px; color: var(--accent-2); margin: 1px 0 5px; }
+  .def > b { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+  .def > i { display: block; font-style: normal; font-size: 13px; color: var(--accent-2); margin: 1px 0 5px; }
   .def span { font-size: 13px; color: var(--ink-2); }
   .def em {
-    display: block; font-style: normal; font-size: 12.8px; line-height: 1.6;
+    display: block; font-style: normal; font-size: 13px; line-height: 1.6;
     color: var(--ink); background: var(--wash); border-radius: 4px;
     padding: 7px 9px 8px; margin: 0 0 8px;
   }
   .def em::before {
     content: "Ответ на экзамене"; display: block;
-    font-family: "IBM Plex Mono", monospace; font-size: 9.5px; letter-spacing: .09em;
+    font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .09em;
     text-transform: uppercase; color: var(--accent); margin-bottom: 4px;
   }
 
@@ -471,11 +475,11 @@
   .ftable th, .ftable td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
   .ftable th {
     background: var(--panel-2); font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); font-weight: 500;
+    font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); font-weight: 500;
   }
   .ftable tr:last-child td { border-bottom: 0; }
   .ftable td.m, .ftable td code {
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12.5px; white-space: nowrap;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; white-space: nowrap;
   }
   .ftable tbody tr:hover { background: var(--panel-2); }
 
@@ -499,7 +503,7 @@
   }
   details.ex .sol .eq, details.qa .ans .eq { margin: 10px 0; }
   .extag {
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px;
     letter-spacing: .08em; color: var(--ink-3); border: 1px solid var(--line-2);
     border-radius: 99px; padding: 1px 7px; flex: none; margin-left: auto;
   }
@@ -508,18 +512,18 @@
     padding-bottom: 7px; border-bottom: 1px solid var(--line);
   }
   .sechead h3 { margin: 0; font-size: 16px; font-weight: 600; }
-  .sechead span { font-size: 12.5px; color: var(--ink-3); margin-left: auto; }
+  .sechead span { font-size: 13px; color: var(--ink-3); margin-left: auto; }
   p.src {
-    font-size: 12.5px; color: var(--ink-3); border-top: 1px dashed var(--line-2);
+    font-size: 13px; color: var(--ink-3); border-top: 1px dashed var(--line-2);
     padding-top: 9px; margin-top: 20px;
   }
   p.src b { color: var(--accent-2); font-weight: 500; }
   figure.dia { margin: 18px 0; }
-  figure.dia figcaption { font-size: 12.5px; color: var(--ink-3); margin-top: 7px; }
+  figure.dia figcaption { font-size: 13px; color: var(--ink-3); margin-top: 7px; }
 
   /* ============ แบบสอบถามภาคเรียน ============ */
   .qbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
-  .qbar .m { font-size: 11.5px; color: var(--ink-3); }
+  .qbar .m { font-size: 13px; color: var(--ink-3); }
   .qbar .m.warn { color: var(--accent-2); }
   .qbar .m.ok { color: var(--ok); }
   .semtabs {
@@ -584,11 +588,11 @@
   }
   .card.known { background: var(--panel-2); }
   .card .ru { font-weight: 600; font-size: 15.5px; padding-right: 28px; line-height: 1.3; }
-  .card .abbr { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10.5px; color: var(--ink-3); }
+  .card .abbr { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; color: var(--ink-3); }
   .card .th { color: var(--accent-2); font-weight: 500; }
   .card .note { color: var(--ink-2); font-size: 13.5px; }
   .card .f {
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px;
     background: var(--wash); border-left: 2px solid var(--accent); padding: 6px 9px;
     white-space: pre; overflow-x: auto;
   }
@@ -608,6 +612,10 @@
   }
   .modcap h2, .modcap h3 { margin: 0; font-size: 16px; font-weight: 600; }
   .modcap .th { color: var(--ink-3); font-size: 13px; margin-left: auto; }
+  .g-filt { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 14px 0 0; font-size: 14px; color: var(--ink-2); }
+  .g-filt span { min-width: 0; overflow-wrap: anywhere; }
+  .g-filt button { font-size: 13px; }
+  @media (pointer: coarse) { .g-filt button { min-height: 44px; } }
 
   /* ============ quiz ============ */
   .quiz {
@@ -616,7 +624,7 @@
   }
   .quiz .q-meta {
     display: flex; gap: 16px; font-family: "IBM Plex Mono", ui-monospace, monospace;
-    font-size: 11px; color: var(--ink-3); margin-bottom: 18px; font-variant-numeric: tabular-nums;
+    font-size: 13px; color: var(--ink-3); margin-bottom: 18px; font-variant-numeric: tabular-nums;
   }
   .quiz .prompt { font-size: 22px; font-weight: 600; letter-spacing: -.015em; }
   .quiz .prompt-sub { color: var(--ink-3); font-size: 13px; margin-top: 4px; }
@@ -653,7 +661,7 @@
     display: block; overflow-wrap: anywhere;
   }
   .res-item .k {
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px;
     letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3);
   }
   .res-item .t { font-weight: 600; margin-top: 2px; }
@@ -666,7 +674,7 @@
 
   footer.foot {
     margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line);
-    color: var(--ink-3); font-size: 12.5px; max-width: 70ch;
+    color: var(--ink-3); font-size: 13px; max-width: 70ch;
   }
 
   @media (max-width: 900px) {
@@ -689,7 +697,7 @@
   /* ================= СУ КА (модуль дисциплины 43) ================= */
   .suka .ru, .suka .ru-cell { font-family: "IBM Plex Sans", system-ui, sans-serif; }
   .suka code, .suka .eq, .suka .mono, .suka .eq-cell { font-family: "IBM Plex Mono", ui-monospace, monospace; }
-  .suka .sec-tag { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
+  .suka .sec-tag { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
   .suka h3 { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 18px; font-weight: 600; margin: 34px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
   .suka h4 { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 15px; font-weight: 600; margin: 22px 0 8px; color: var(--accent); }
   .suka p { margin: 0 0 12px; max-width: 74ch; }
@@ -697,23 +705,23 @@
   .suka li { margin-bottom: 5px; }
   .suka a { color: var(--accent); }
   .suka .eq { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 12px 16px; margin: 14px 0; font-size: 14px; line-height: 1.9; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; overflow-x: auto; }
-  .suka .eq .n { font-size: 11px; color: var(--ink-3); flex-shrink: 0; padding-top: 3px; }
+  .suka .eq .n { font-size: 13px; color: var(--ink-3); flex-shrink: 0; padding-top: 3px; }
   .suka .eq .body { min-width: 0; }
   .suka .eq .note { display:block; font-family: "IBM Plex Sans Thai", sans-serif; font-size: 13px; color: var(--ink-3); margin-top: 6px; line-height: 1.6; }
   .suka .call { background: var(--wash); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; margin: 16px 0; font-size: 14.5px; }
   .suka .call.warn { background: var(--wash-2); }
-  .suka .call .lbl { display: block; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; font-weight: 600; }
+  .suka .call .lbl { display: block; font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; font-weight: 600; }
   .suka .call.warn .lbl { color: var(--accent-2); }
   .suka .call p:last-child { margin-bottom: 0; }
   .suka .tw { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
   .suka table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 520px; }
   .suka th, .suka td { text-align: left; padding: 9px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .suka thead th { background: var(--panel-2); font-family: "IBM Plex Sans", sans-serif; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; white-space: nowrap; }
+  .suka thead th { background: var(--panel-2); font-family: "IBM Plex Sans", sans-serif; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; white-space: nowrap; }
   .suka tbody tr:last-child td { border-bottom: none; }
   .suka td.ru-cell { font-family: "IBM Plex Sans", sans-serif; }
-  .suka td.eq-cell { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .suka td.eq-cell { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-variant-numeric: tabular-nums; }
   .suka .lecs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; }
-  .suka .lec { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 4px 8px; color: var(--ink-2); }
+  .suka .lec { font-family: "IBM Plex Mono", monospace; font-size: 13px; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 4px 8px; color: var(--ink-2); }
   .suka .lec b { color: var(--accent); font-weight: 600; }
   .suka .lec.off { opacity: .55; }
   .suka details.qa { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); margin-bottom: 7px; overflow: hidden; }
@@ -725,10 +733,10 @@
   .suka details.qa .ans .m { font-family: "IBM Plex Mono", monospace; font-size: 13px; display: block; margin: 6px 0; color: var(--ink); overflow-x: auto; }
   .suka details.qa:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
   .suka .qa-group { margin-bottom: 26px; }
-  .suka .qa-group > .gh { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 22px 0 9px; }
+  .suka .qa-group > .gh { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 22px 0 9px; }
   .suka .prob { border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel); margin: 18px 0; overflow: hidden; }
   .suka .prob > .ph { background: var(--panel-2); padding: 11px 16px; border-bottom: 1px solid var(--line); }
-  .suka .prob > .ph .pn { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); font-weight: 600; }
+  .suka .prob > .ph .pn { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); font-weight: 600; }
   .suka .prob > .ph .pt { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 15px; }
   .suka .prob .pbody { padding: 14px 16px; }
   .suka .prob .given { font-family: "IBM Plex Sans", sans-serif; font-size: 14px; color: var(--ink-2); margin-bottom: 10px; }
@@ -743,7 +751,7 @@
   .suka .litem { display: grid; grid-template-columns: 30px 1fr; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; }
   .suka .litem .ln { font-family: "IBM Plex Mono", monospace; color: var(--accent); font-size: 15px; font-weight: 600; }
   .suka .litem .lt { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 14.5px; }
-  .suka .litem .lm { font-size: 12.5px; color: var(--ink-3); margin: 2px 0 6px; font-family: "IBM Plex Sans", sans-serif; }
+  .suka .litem .lm { font-size: 13px; color: var(--ink-3); margin: 2px 0 6px; font-family: "IBM Plex Sans", sans-serif; }
   .suka .litem .ld { font-size: 13.5px; color: var(--ink-2); }
   .suka .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 @media (max-width: 720px) {
@@ -771,15 +779,15 @@
   }
   .suka .ifig img { width: 100%; height: auto; display: block; }
   .suka .ifig figcaption {
-    padding: 8px 11px 10px; font-size: 12.3px; line-height: 1.5; color: var(--ink-2); background: var(--panel-2);
+    padding: 8px 11px 10px; font-size: 13px; line-height: 1.5; color: var(--ink-2); background: var(--panel-2);
   }
   .suka .ifig figcaption b {
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10px; letter-spacing: .04em;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: .04em;
     color: var(--accent-2); margin-right: 6px; text-transform: uppercase;
   }
   .suka .ifig figcaption span {
     display: block; margin-top: 5px; font-family: "IBM Plex Sans Thai", sans-serif;
-    font-size: 12px; color: var(--ink-3);
+    font-size: 13px; color: var(--ink-3);
   }
 
   #figlb {
@@ -809,7 +817,7 @@
   /* ================= Техническая электроника (модуль дисциплины 23, namespace .te) ================= */
   .te .ru, .te .ru-cell { font-family: "IBM Plex Sans", system-ui, sans-serif; }
   .te code, .te .eq, .te .mono, .te .eq-cell { font-family: "IBM Plex Mono", ui-monospace, monospace; }
-  .te .sec-tag { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
+  .te .sec-tag { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
   .te h3 { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 18px; font-weight: 600; margin: 34px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
   .te h4 { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 15px; font-weight: 600; margin: 22px 0 8px; color: var(--accent); }
   .te p { margin: 0 0 12px; max-width: 74ch; }
@@ -817,23 +825,23 @@
   .te li { margin-bottom: 5px; }
   .te a { color: var(--accent); }
   .te .eq { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 12px 16px; margin: 14px 0; font-size: 14px; line-height: 1.9; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; overflow-x: auto; }
-  .te .eq .n { font-size: 11px; color: var(--ink-3); flex-shrink: 0; padding-top: 3px; }
+  .te .eq .n { font-size: 13px; color: var(--ink-3); flex-shrink: 0; padding-top: 3px; }
   .te .eq .body { min-width: 0; }
   .te .eq .note { display:block; font-family: "IBM Plex Sans Thai", sans-serif; font-size: 13px; color: var(--ink-3); margin-top: 6px; line-height: 1.6; }
   .te .call { background: var(--wash); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; margin: 16px 0; font-size: 14.5px; }
   .te .call.warn { background: var(--wash-2); }
-  .te .call .lbl { display: block; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; font-weight: 600; }
+  .te .call .lbl { display: block; font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; font-weight: 600; }
   .te .call.warn .lbl { color: var(--accent-2); }
   .te .call p:last-child { margin-bottom: 0; }
   .te .tw { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
   .te table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 520px; }
   .te th, .te td { text-align: left; padding: 9px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .te thead th { background: var(--panel-2); font-family: "IBM Plex Sans", sans-serif; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; white-space: nowrap; }
+  .te thead th { background: var(--panel-2); font-family: "IBM Plex Sans", sans-serif; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; white-space: nowrap; }
   .te tbody tr:last-child td { border-bottom: none; }
   .te td.ru-cell { font-family: "IBM Plex Sans", sans-serif; }
-  .te td.eq-cell { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .te td.eq-cell { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-variant-numeric: tabular-nums; }
   .te .lecs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; }
-  .te .lec { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 4px 8px; color: var(--ink-2); }
+  .te .lec { font-family: "IBM Plex Mono", monospace; font-size: 13px; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 4px 8px; color: var(--ink-2); }
   .te .lec b { color: var(--accent); font-weight: 600; }
   .te .lec.off { opacity: .55; }
   .te details.qa { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); margin-bottom: 7px; overflow: hidden; }
@@ -845,10 +853,10 @@
   .te details.qa .ans .m { font-family: "IBM Plex Mono", monospace; font-size: 13px; display: block; margin: 6px 0; color: var(--ink); overflow-x: auto; }
   .te details.qa:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
   .te .qa-group { margin-bottom: 26px; }
-  .te .qa-group > .gh { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 22px 0 9px; }
+  .te .qa-group > .gh { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 22px 0 9px; }
   .te .prob { border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel); margin: 18px 0; overflow: hidden; }
   .te .prob > .ph { background: var(--panel-2); padding: 11px 16px; border-bottom: 1px solid var(--line); }
-  .te .prob > .ph .pn { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); font-weight: 600; }
+  .te .prob > .ph .pn { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); font-weight: 600; }
   .te .prob > .ph .pt { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 15px; }
   .te .prob .pbody { padding: 14px 16px; }
   .te .prob .given { font-family: "IBM Plex Sans", sans-serif; font-size: 14px; color: var(--ink-2); margin-bottom: 10px; }
@@ -863,7 +871,7 @@
   .te .litem { display: grid; grid-template-columns: 30px 1fr; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; }
   .te .litem .ln { font-family: "IBM Plex Mono", monospace; color: var(--accent); font-size: 15px; font-weight: 600; }
   .te .litem .lt { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 14.5px; }
-  .te .litem .lm { font-size: 12.5px; color: var(--ink-3); margin: 2px 0 6px; font-family: "IBM Plex Sans", sans-serif; }
+  .te .litem .lm { font-size: 13px; color: var(--ink-3); margin: 2px 0 6px; font-family: "IBM Plex Sans", sans-serif; }
   .te .litem .ld { font-size: 13.5px; color: var(--ink-2); }
   .te .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 @media (max-width: 720px) {
@@ -891,15 +899,15 @@
   }
   .te .ifig img { width: 100%; height: auto; display: block; }
   .te .ifig figcaption {
-    padding: 8px 11px 10px; font-size: 12.3px; line-height: 1.5; color: var(--ink-2); background: var(--panel-2);
+    padding: 8px 11px 10px; font-size: 13px; line-height: 1.5; color: var(--ink-2); background: var(--panel-2);
   }
   .te .ifig figcaption b {
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10px; letter-spacing: .04em;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: .04em;
     color: var(--accent-2); margin-right: 6px; text-transform: uppercase;
   }
   .te .ifig figcaption span {
     display: block; margin-top: 5px; font-family: "IBM Plex Sans Thai", sans-serif;
-    font-size: 12px; color: var(--ink-3);
+    font-size: 13px; color: var(--ink-3);
   }
 
   /* сброс наследия базового .eq атласа внутри модуля ТЭ */
@@ -916,7 +924,7 @@
   .te .demo-head h4 { flex: 1 1 200px; min-width: 0; }
   .te .demo-head .spacer { flex: 1 1 0; }
   .te .demo-head button {
-    font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 12px; font-weight: 500;
+    font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 13px; font-weight: 500;
     padding: 4px 10px; border-radius: 4px; cursor: pointer;
     border: 1px solid var(--line-2); background: var(--panel); color: var(--ink-2);
   }
@@ -932,7 +940,7 @@
   /* ================= Техническая электроника (модуль дисциплины 23, namespace .te) ================= */
   .asu .ru, .asu .ru-cell { font-family: "IBM Plex Sans", system-ui, sans-serif; }
   .asu code, .asu .eq, .asu .mono, .asu .eq-cell { font-family: "IBM Plex Mono", ui-monospace, monospace; }
-  .asu .sec-tag { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
+  .asu .sec-tag { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
   .asu h3 { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 18px; font-weight: 600; margin: 34px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
   .asu h4 { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 15px; font-weight: 600; margin: 22px 0 8px; color: var(--accent); }
   .asu p { margin: 0 0 12px; max-width: 74ch; }
@@ -940,23 +948,23 @@
   .asu li { margin-bottom: 5px; }
   .asu a { color: var(--accent); }
   .asu .eq { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 12px 16px; margin: 14px 0; font-size: 14px; line-height: 1.9; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; overflow-x: auto; }
-  .asu .eq .n { font-size: 11px; color: var(--ink-3); flex-shrink: 0; padding-top: 3px; }
+  .asu .eq .n { font-size: 13px; color: var(--ink-3); flex-shrink: 0; padding-top: 3px; }
   .asu .eq .body { min-width: 0; }
   .asu .eq .note { display:block; font-family: "IBM Plex Sans Thai", sans-serif; font-size: 13px; color: var(--ink-3); margin-top: 6px; line-height: 1.6; }
   .asu .call { background: var(--wash); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; margin: 16px 0; font-size: 14.5px; }
   .asu .call.warn { background: var(--wash-2); }
-  .asu .call .lbl { display: block; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; font-weight: 600; }
+  .asu .call .lbl { display: block; font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; font-weight: 600; }
   .asu .call.warn .lbl { color: var(--accent-2); }
   .asu .call p:last-child { margin-bottom: 0; }
   .asu .tw { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
   .asu table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 520px; }
   .asu th, .asu td { text-align: left; padding: 9px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .asu thead th { background: var(--panel-2); font-family: "IBM Plex Sans", sans-serif; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; white-space: nowrap; }
+  .asu thead th { background: var(--panel-2); font-family: "IBM Plex Sans", sans-serif; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; white-space: nowrap; }
   .asu tbody tr:last-child td { border-bottom: none; }
   .asu td.ru-cell { font-family: "IBM Plex Sans", sans-serif; }
-  .asu td.eq-cell { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .asu td.eq-cell { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-variant-numeric: tabular-nums; }
   .asu .lecs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; }
-  .asu .lec { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 4px 8px; color: var(--ink-2); }
+  .asu .lec { font-family: "IBM Plex Mono", monospace; font-size: 13px; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 4px 8px; color: var(--ink-2); }
   .asu .lec b { color: var(--accent); font-weight: 600; }
   .asu .lec.off { opacity: .55; }
   .asu details.qa { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); margin-bottom: 7px; overflow: hidden; }
@@ -968,10 +976,10 @@
   .asu details.qa .ans .m { font-family: "IBM Plex Mono", monospace; font-size: 13px; display: block; margin: 6px 0; color: var(--ink); overflow-x: auto; }
   .asu details.qa:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
   .asu .qa-group { margin-bottom: 26px; }
-  .asu .qa-group > .gh { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 22px 0 9px; }
+  .asu .qa-group > .gh { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 22px 0 9px; }
   .asu .prob { border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel); margin: 18px 0; overflow: hidden; }
   .asu .prob > .ph { background: var(--panel-2); padding: 11px 16px; border-bottom: 1px solid var(--line); }
-  .asu .prob > .ph .pn { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); font-weight: 600; }
+  .asu .prob > .ph .pn { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); font-weight: 600; }
   .asu .prob > .ph .pt { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 15px; }
   .asu .prob .pbody { padding: 14px 16px; }
   .asu .prob .given { font-family: "IBM Plex Sans", sans-serif; font-size: 14px; color: var(--ink-2); margin-bottom: 10px; }
@@ -986,7 +994,7 @@
   .asu .litem { display: grid; grid-template-columns: 30px 1fr; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; }
   .asu .litem .ln { font-family: "IBM Plex Mono", monospace; color: var(--accent); font-size: 15px; font-weight: 600; }
   .asu .litem .lt { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 14.5px; }
-  .asu .litem .lm { font-size: 12.5px; color: var(--ink-3); margin: 2px 0 6px; font-family: "IBM Plex Sans", sans-serif; }
+  .asu .litem .lm { font-size: 13px; color: var(--ink-3); margin: 2px 0 6px; font-family: "IBM Plex Sans", sans-serif; }
   .asu .litem .ld { font-size: 13.5px; color: var(--ink-2); }
   .asu .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 @media (max-width: 720px) {
@@ -1014,15 +1022,15 @@
   }
   .asu .ifig img { width: 100%; height: auto; display: block; }
   .asu .ifig figcaption {
-    padding: 8px 11px 10px; font-size: 12.3px; line-height: 1.5; color: var(--ink-2); background: var(--panel-2);
+    padding: 8px 11px 10px; font-size: 13px; line-height: 1.5; color: var(--ink-2); background: var(--panel-2);
   }
   .asu .ifig figcaption b {
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10px; letter-spacing: .04em;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: .04em;
     color: var(--accent-2); margin-right: 6px; text-transform: uppercase;
   }
   .asu .ifig figcaption span {
     display: block; margin-top: 5px; font-family: "IBM Plex Sans Thai", sans-serif;
-    font-size: 12px; color: var(--ink-3);
+    font-size: 13px; color: var(--ink-3);
   }
 
   /* сброс наследия базового .eq атласа внутри модуля ТЭ */
@@ -1039,7 +1047,7 @@
   .asu .demo-head h4 { flex: 1 1 200px; min-width: 0; }
   .asu .demo-head .spacer { flex: 1 1 0; }
   .asu .demo-head button {
-    font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 12px; font-weight: 500;
+    font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 13px; font-weight: 500;
     padding: 4px 10px; border-radius: 4px; cursor: pointer;
     border: 1px solid var(--line-2); background: var(--panel); color: var(--ink-2);
   }
@@ -1059,7 +1067,7 @@
   /* ================= НАС — Надёжность автономных СУ ЛА (модуль дисциплины 50, namespace .nas) ================= */
   .nas .ru, .nas .ru-cell { font-family: "IBM Plex Sans", system-ui, sans-serif; }
   .nas code, .nas .eq, .nas .mono, .nas .eq-cell { font-family: "IBM Plex Mono", ui-monospace, monospace; }
-  .nas .sec-tag { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
+  .nas .sec-tag { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
   .nas h3 { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 18px; font-weight: 600; margin: 34px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
   .nas h4 { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 15px; font-weight: 600; margin: 22px 0 8px; color: var(--accent); }
   .nas p { margin: 0 0 12px; max-width: 74ch; }
@@ -1067,23 +1075,23 @@
   .nas li { margin-bottom: 5px; }
   .nas a { color: var(--accent); }
   .nas .eq { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 12px 16px; margin: 14px 0; font-size: 14px; line-height: 1.9; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; overflow-x: auto; }
-  .nas .eq .n { font-size: 11px; color: var(--ink-3); flex-shrink: 0; padding-top: 3px; }
+  .nas .eq .n { font-size: 13px; color: var(--ink-3); flex-shrink: 0; padding-top: 3px; }
   .nas .eq .body { min-width: 0; }
   .nas .eq .note { display:block; font-family: "IBM Plex Sans Thai", sans-serif; font-size: 13px; color: var(--ink-3); margin-top: 6px; line-height: 1.6; }
   .nas .call { background: var(--wash); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; margin: 16px 0; font-size: 14.5px; }
   .nas .call.warn { background: var(--wash-2); }
-  .nas .call .lbl { display: block; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; font-weight: 600; }
+  .nas .call .lbl { display: block; font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; font-weight: 600; }
   .nas .call.warn .lbl { color: var(--accent-2); }
   .nas .call p:last-child { margin-bottom: 0; }
   .nas .tw { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
   .nas table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 520px; }
   .nas th, .nas td { text-align: left; padding: 9px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .nas thead th { background: var(--panel-2); font-family: "IBM Plex Sans", sans-serif; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; white-space: nowrap; }
+  .nas thead th { background: var(--panel-2); font-family: "IBM Plex Sans", sans-serif; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; white-space: nowrap; }
   .nas tbody tr:last-child td { border-bottom: none; }
   .nas td.ru-cell { font-family: "IBM Plex Sans", sans-serif; }
-  .nas td.eq-cell { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .nas td.eq-cell { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-variant-numeric: tabular-nums; }
   .nas .lecs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; }
-  .nas .lec { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 4px 8px; color: var(--ink-2); }
+  .nas .lec { font-family: "IBM Plex Mono", monospace; font-size: 13px; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 4px 8px; color: var(--ink-2); }
   .nas .lec b { color: var(--accent); font-weight: 600; }
   .nas .lec.off { opacity: .55; }
   .nas details.qa { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); margin-bottom: 7px; overflow: hidden; }
@@ -1095,10 +1103,10 @@
   .nas details.qa .ans .m { font-family: "IBM Plex Mono", monospace; font-size: 13px; display: block; margin: 6px 0; color: var(--ink); overflow-x: auto; }
   .nas details.qa:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
   .nas .qa-group { margin-bottom: 26px; }
-  .nas .qa-group > .gh { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 22px 0 9px; }
+  .nas .qa-group > .gh { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 22px 0 9px; }
   .nas .prob { border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel); margin: 18px 0; overflow: hidden; }
   .nas .prob > .ph { background: var(--panel-2); padding: 11px 16px; border-bottom: 1px solid var(--line); }
-  .nas .prob > .ph .pn { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); font-weight: 600; }
+  .nas .prob > .ph .pn { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); font-weight: 600; }
   .nas .prob > .ph .pt { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 15px; }
   .nas .prob .pbody { padding: 14px 16px; }
   .nas .prob .given { font-family: "IBM Plex Sans", sans-serif; font-size: 14px; color: var(--ink-2); margin-bottom: 10px; }
@@ -1113,7 +1121,7 @@
   .nas .litem { display: grid; grid-template-columns: 30px 1fr; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; }
   .nas .litem .ln { font-family: "IBM Plex Mono", monospace; color: var(--accent); font-size: 15px; font-weight: 600; }
   .nas .litem .lt { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 14.5px; }
-  .nas .litem .lm { font-size: 12.5px; color: var(--ink-3); margin: 2px 0 6px; font-family: "IBM Plex Sans", sans-serif; }
+  .nas .litem .lm { font-size: 13px; color: var(--ink-3); margin: 2px 0 6px; font-family: "IBM Plex Sans", sans-serif; }
   .nas .litem .ld { font-size: 13.5px; color: var(--ink-2); }
   .nas .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 @media (max-width: 720px) {
@@ -1141,15 +1149,15 @@
   }
   .nas .ifig img { width: 100%; height: auto; display: block; }
   .nas .ifig figcaption {
-    padding: 8px 11px 10px; font-size: 12.3px; line-height: 1.5; color: var(--ink-2); background: var(--panel-2);
+    padding: 8px 11px 10px; font-size: 13px; line-height: 1.5; color: var(--ink-2); background: var(--panel-2);
   }
   .nas .ifig figcaption b {
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10px; letter-spacing: .04em;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: .04em;
     color: var(--accent-2); margin-right: 6px; text-transform: uppercase;
   }
   .nas .ifig figcaption span {
     display: block; margin-top: 5px; font-family: "IBM Plex Sans Thai", sans-serif;
-    font-size: 12px; color: var(--ink-3);
+    font-size: 13px; color: var(--ink-3);
   }
 
   /* сброс наследия базового .eq атласа внутри модуля НАС */
@@ -1166,7 +1174,7 @@
   .nas .demo-head h4 { flex: 1 1 200px; min-width: 0; }
   .nas .demo-head .spacer { flex: 1 1 0; }
   .nas .demo-head button {
-    font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 12px; font-weight: 500;
+    font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 13px; font-weight: 500;
     padding: 4px 10px; border-radius: 4px; cursor: pointer;
     border: 1px solid var(--line-2); background: var(--panel); color: var(--ink-2);
   }
@@ -1186,7 +1194,7 @@
   /* ================= ТАУ — Теория автоматического управления (модуль дисциплины 28, namespace .tau) ================= */
   .tau .ru, .tau .ru-cell { font-family: "IBM Plex Sans", system-ui, sans-serif; }
   .tau code, .tau .eq, .tau .mono, .tau .eq-cell { font-family: "IBM Plex Mono", ui-monospace, monospace; }
-  .tau .sec-tag { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
+  .tau .sec-tag { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
   .tau h3 { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 18px; font-weight: 600; margin: 34px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
   .tau h4 { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 15px; font-weight: 600; margin: 22px 0 8px; color: var(--accent); }
   .tau p { margin: 0 0 12px; max-width: 74ch; }
@@ -1194,23 +1202,23 @@
   .tau li { margin-bottom: 5px; }
   .tau a { color: var(--accent); }
   .tau .eq { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 12px 16px; margin: 14px 0; font-size: 14px; line-height: 1.9; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; overflow-x: auto; }
-  .tau .eq .n { font-size: 11px; color: var(--ink-3); flex-shrink: 0; padding-top: 3px; }
+  .tau .eq .n { font-size: 13px; color: var(--ink-3); flex-shrink: 0; padding-top: 3px; }
   .tau .eq .body { min-width: 0; }
   .tau .eq .note { display:block; font-family: "IBM Plex Sans Thai", sans-serif; font-size: 13px; color: var(--ink-3); margin-top: 6px; line-height: 1.6; }
   .tau .call { background: var(--wash); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; margin: 16px 0; font-size: 14.5px; }
   .tau .call.warn { background: var(--wash-2); }
-  .tau .call .lbl { display: block; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; font-weight: 600; }
+  .tau .call .lbl { display: block; font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; font-weight: 600; }
   .tau .call.warn .lbl { color: var(--accent-2); }
   .tau .call p:last-child { margin-bottom: 0; }
   .tau .tw { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
   .tau table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 520px; }
   .tau th, .tau td { text-align: left; padding: 9px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .tau thead th { background: var(--panel-2); font-family: "IBM Plex Sans", sans-serif; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; white-space: nowrap; }
+  .tau thead th { background: var(--panel-2); font-family: "IBM Plex Sans", sans-serif; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; white-space: nowrap; }
   .tau tbody tr:last-child td { border-bottom: none; }
   .tau td.ru-cell { font-family: "IBM Plex Sans", sans-serif; }
-  .tau td.eq-cell { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .tau td.eq-cell { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-variant-numeric: tabular-nums; }
   .tau .lecs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; }
-  .tau .lec { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 4px 8px; color: var(--ink-2); }
+  .tau .lec { font-family: "IBM Plex Mono", monospace; font-size: 13px; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 4px 8px; color: var(--ink-2); }
   .tau .lec b { color: var(--accent); font-weight: 600; }
   .tau .lec.off { opacity: .55; }
   .tau details.qa { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); margin-bottom: 7px; overflow: hidden; }
@@ -1222,10 +1230,10 @@
   .tau details.qa .ans .m { font-family: "IBM Plex Mono", monospace; font-size: 13px; display: block; margin: 6px 0; color: var(--ink); overflow-x: auto; }
   .tau details.qa:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
   .tau .qa-group { margin-bottom: 26px; }
-  .tau .qa-group > .gh { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 22px 0 9px; }
+  .tau .qa-group > .gh { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 22px 0 9px; }
   .tau .prob { border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel); margin: 18px 0; overflow: hidden; }
   .tau .prob > .ph { background: var(--panel-2); padding: 11px 16px; border-bottom: 1px solid var(--line); }
-  .tau .prob > .ph .pn { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); font-weight: 600; }
+  .tau .prob > .ph .pn { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); font-weight: 600; }
   .tau .prob > .ph .pt { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 15px; }
   .tau .prob .pbody { padding: 14px 16px; }
   .tau .prob .given { font-family: "IBM Plex Sans", sans-serif; font-size: 14px; color: var(--ink-2); margin-bottom: 10px; }
@@ -1240,7 +1248,7 @@
   .tau .litem { display: grid; grid-template-columns: 30px 1fr; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; }
   .tau .litem .ln { font-family: "IBM Plex Mono", monospace; color: var(--accent); font-size: 15px; font-weight: 600; }
   .tau .litem .lt { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 14.5px; }
-  .tau .litem .lm { font-size: 12.5px; color: var(--ink-3); margin: 2px 0 6px; font-family: "IBM Plex Sans", sans-serif; }
+  .tau .litem .lm { font-size: 13px; color: var(--ink-3); margin: 2px 0 6px; font-family: "IBM Plex Sans", sans-serif; }
   .tau .litem .ld { font-size: 13.5px; color: var(--ink-2); }
   .tau .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 @media (max-width: 720px) {
@@ -1268,15 +1276,15 @@
   }
   .tau .ifig img { width: 100%; height: auto; display: block; }
   .tau .ifig figcaption {
-    padding: 8px 11px 10px; font-size: 12.3px; line-height: 1.5; color: var(--ink-2); background: var(--panel-2);
+    padding: 8px 11px 10px; font-size: 13px; line-height: 1.5; color: var(--ink-2); background: var(--panel-2);
   }
   .tau .ifig figcaption b {
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10px; letter-spacing: .04em;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: .04em;
     color: var(--accent-2); margin-right: 6px; text-transform: uppercase;
   }
   .tau .ifig figcaption span {
     display: block; margin-top: 5px; font-family: "IBM Plex Sans Thai", sans-serif;
-    font-size: 12px; color: var(--ink-3);
+    font-size: 13px; color: var(--ink-3);
   }
 
   /* сброс наследия базового .eq атласа внутри модуля ТАУ */
@@ -1293,7 +1301,7 @@
   .tau .demo-head h4 { flex: 1 1 200px; min-width: 0; }
   .tau .demo-head .spacer { flex: 1 1 0; }
   .tau .demo-head button {
-    font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 12px; font-weight: 500;
+    font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 13px; font-weight: 500;
     padding: 4px 10px; border-radius: 4px; cursor: pointer;
     border: 1px solid var(--line-2); background: var(--panel); color: var(--ink-2);
   }
@@ -1373,13 +1381,10 @@
   /* ============ v2: breadcrumb ============ */
   .crumb {
     display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
-    font-size: 12.5px; color: var(--ink-3); padding-top: 24px;
+    font-size: 13px; color: var(--ink-3); padding-top: 24px;
   }
-  .crumb button {
-    border: 0; background: none; padding: 2px 5px; font: inherit; font-size: 12.5px;
-    color: var(--accent); cursor: pointer; border-radius: 3px;
-  }
-  .crumb button:hover { background: var(--wash); }
+  .crumb a { padding: 2px 5px; color: var(--accent); text-decoration: none; border-radius: 3px; }
+  .crumb a:hover { background: var(--wash); }
   .crumb b { color: var(--ink-2); font-weight: 500; }
   .crumb + .page-head { padding-top: 12px; }
   .ticon { font-size: .82em; margin-right: 6px; }
@@ -1573,7 +1578,7 @@
   .fsrc { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
   .fmeta {
     display: flex; justify-content: space-between; margin: 16px 0 10px;
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px;
     color: var(--ink-3); font-variant-numeric: tabular-nums;
   }
   .fcard {
@@ -1584,19 +1589,19 @@
     cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
   .fcard .fmod {
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px;
     letter-spacing: .12em; text-transform: uppercase; color: var(--accent-2);
   }
   .fcard .fru { font-size: 24px; font-weight: 600; letter-spacing: -.015em; text-wrap: balance; }
-  .fcard .fabbr { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; color: var(--ink-3); font-weight: 400; }
+  .fcard .fabbr { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; color: var(--ink-3); font-weight: 400; }
   .fcard .fth { font-size: 19px; color: var(--accent); font-weight: 600; }
   .fcard .fnote { font-size: 13.5px; color: var(--ink-2); max-width: 46ch; }
   .fcard .ff {
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12.5px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px;
     background: var(--wash); border-left: 2px solid var(--accent);
     padding: 7px 11px; overflow-x: auto; max-width: 100%;
   }
-  .fcard .hint { position: absolute; bottom: 13px; left: 0; right: 0; font-size: 11px; color: var(--ink-3); }
+  .fcard .hint { position: absolute; bottom: 13px; left: 0; right: 0; font-size: 13px; color: var(--ink-3); }
   .fbtns { display: flex; gap: 10px; margin-top: 16px; justify-content: center; }
   .fbtns button { flex: 1; max-width: 190px; padding: 12px; font-size: 13px; }
   .fbtns .yes { border-color: var(--ok); color: var(--ok); }
@@ -1690,8 +1695,8 @@
   .dchip:hover { border-color: var(--accent); }
   .dchip .ic { font-size: 22px; line-height: 1; }
   .dchip .nm b { display: block; font-weight: 600; font-size: 14px; line-height: 1.35; }
-  .dchip .nm i { display: block; font-style: normal; font-size: 12px; color: var(--ink-2); line-height: 1.35; margin-top: 2px; }
-  .dchip .pc { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .dchip .nm i { display: block; font-style: normal; font-size: 13px; color: var(--ink-2); line-height: 1.35; margin-top: 2px; }
+  .dchip .pc { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; color: var(--accent); font-variant-numeric: tabular-nums; }
   .mysem { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -4px 0 14px; font-size: 13px; color: var(--ink-2); }
   .mysem span { margin-right: 4px; }
   .mysem button { min-width: 34px; padding: 5px 8px; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; }
@@ -1705,7 +1710,7 @@
   /* ============ v5: ออฟไลน์ — ปุ่มเก็บวิชาไว้อ่านออฟไลน์ · แถบบอกสถานะ ============ */
   .offl { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 12px; }
   .offl button { font-size: 13px; padding: 6px 12px; }
-  .offl .m { font-size: 12px; color: var(--ink-2); }
+  .offl .m { font-size: 13px; color: var(--ink-2); }
   #netbar {
     position: fixed; left: 0; right: 0; top: 0; z-index: 80; padding: 6px 16px; text-align: center;
     font-size: 13px; background: var(--accent-2); color: #fff;
@@ -1716,7 +1721,6 @@
     .hero .statbar { display: none; }               /* ตัวเลขสรุปหลักสูตรไม่จำเป็นบนมือถือ — ให้แถววิชาที่มีเนื้อหาเต็มขึ้นเร็วขึ้น */
     .deepstrip .nowhead .year-note { margin-left: 0; }
     .crumb > span:nth-of-type(2), .crumb > span:nth-of-type(3) { display: none; }
-    .crumb + .page-head > p.m { display: none; }
     .crumb + .page-head h1.page-title { font-size: 23px; }
     .crumb + .page-head .lede { margin-top: 10px; }
   }
@@ -1726,7 +1730,7 @@
   /* ============ ППО ЛА — โมดูลเนื้อหาเต็ม (namespace .ppo, дисциплина 46) ============ */
   .ppo .ru, .ppo .ru-cell { font-family: "IBM Plex Sans", system-ui, sans-serif; }
   .ppo code, .ppo .eq, .ppo .mono, .ppo .eq-cell { font-family: "IBM Plex Mono", ui-monospace, monospace; }
-  .ppo .sec-tag { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
+  .ppo .sec-tag { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
   .ppo h3 { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 18px; font-weight: 600; margin: 34px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
   .ppo h4 { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 15px; font-weight: 600; margin: 22px 0 8px; color: var(--accent); }
   .ppo p { margin: 0 0 12px; max-width: 74ch; }
@@ -1734,23 +1738,23 @@
   .ppo li { margin-bottom: 5px; }
   .ppo a { color: var(--accent); }
   .ppo .eq { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 12px 16px; margin: 14px 0; font-size: 14px; line-height: 1.9; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; overflow-x: auto; }
-  .ppo .eq .n { font-size: 11px; color: var(--ink-3); flex-shrink: 0; padding-top: 3px; }
+  .ppo .eq .n { font-size: 13px; color: var(--ink-3); flex-shrink: 0; padding-top: 3px; }
   .ppo .eq .body { min-width: 0; }
   .ppo .eq .note { display:block; font-family: "IBM Plex Sans Thai", sans-serif; font-size: 13px; color: var(--ink-3); margin-top: 6px; line-height: 1.6; }
   .ppo .call { background: var(--wash); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; margin: 16px 0; font-size: 14.5px; }
   .ppo .call.warn { background: var(--wash-2); }
-  .ppo .call .lbl { display: block; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; font-weight: 600; }
+  .ppo .call .lbl { display: block; font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; font-weight: 600; }
   .ppo .call.warn .lbl { color: var(--accent-2); }
   .ppo .call p:last-child { margin-bottom: 0; }
   .ppo .tw { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
   .ppo table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 520px; }
   .ppo th, .ppo td { text-align: left; padding: 9px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .ppo thead th { background: var(--panel-2); font-family: "IBM Plex Sans", sans-serif; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; white-space: nowrap; }
+  .ppo thead th { background: var(--panel-2); font-family: "IBM Plex Sans", sans-serif; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; white-space: nowrap; }
   .ppo tbody tr:last-child td { border-bottom: none; }
   .ppo td.ru-cell { font-family: "IBM Plex Sans", sans-serif; }
-  .ppo td.eq-cell { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .ppo td.eq-cell { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-variant-numeric: tabular-nums; }
   .ppo .lecs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; }
-  .ppo .lec { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 4px 8px; color: var(--ink-2); }
+  .ppo .lec { font-family: "IBM Plex Mono", monospace; font-size: 13px; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 4px 8px; color: var(--ink-2); }
   .ppo .lec b { color: var(--accent); font-weight: 600; }
   .ppo .lec.off { opacity: .55; }
   .ppo details.qa { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); margin-bottom: 7px; overflow: hidden; }
@@ -1762,10 +1766,10 @@
   .ppo details.qa .ans .m { font-family: "IBM Plex Mono", monospace; font-size: 13px; display: block; margin: 6px 0; color: var(--ink); overflow-x: auto; }
   .ppo details.qa:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
   .ppo .qa-group { margin-bottom: 26px; }
-  .ppo .qa-group > .gh { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 22px 0 9px; }
+  .ppo .qa-group > .gh { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 22px 0 9px; }
   .ppo .prob { border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel); margin: 18px 0; overflow: hidden; }
   .ppo .prob > .ph { background: var(--panel-2); padding: 11px 16px; border-bottom: 1px solid var(--line); }
-  .ppo .prob > .ph .pn { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); font-weight: 600; }
+  .ppo .prob > .ph .pn { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); font-weight: 600; }
   .ppo .prob > .ph .pt { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 15px; }
   .ppo .prob .pbody { padding: 14px 16px; }
   .ppo .prob .given { font-family: "IBM Plex Sans", sans-serif; font-size: 14px; color: var(--ink-2); margin-bottom: 10px; }
@@ -1780,7 +1784,7 @@
   .ppo .litem { display: grid; grid-template-columns: 30px 1fr; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; }
   .ppo .litem .ln { font-family: "IBM Plex Mono", monospace; color: var(--accent); font-size: 15px; font-weight: 600; }
   .ppo .litem .lt { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 14.5px; }
-  .ppo .litem .lm { font-size: 12.5px; color: var(--ink-3); margin: 2px 0 6px; font-family: "IBM Plex Sans", sans-serif; }
+  .ppo .litem .lm { font-size: 13px; color: var(--ink-3); margin: 2px 0 6px; font-family: "IBM Plex Sans", sans-serif; }
   .ppo .litem .ld { font-size: 13.5px; color: var(--ink-2); }
   .ppo .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 @media (max-width: 720px) {
@@ -1808,15 +1812,15 @@
   }
   .ppo .ifig img { width: 100%; height: auto; display: block; }
   .ppo .ifig figcaption {
-    padding: 8px 11px 10px; font-size: 12.3px; line-height: 1.5; color: var(--ink-2); background: var(--panel-2);
+    padding: 8px 11px 10px; font-size: 13px; line-height: 1.5; color: var(--ink-2); background: var(--panel-2);
   }
   .ppo .ifig figcaption b {
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10px; letter-spacing: .04em;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: .04em;
     color: var(--accent-2); margin-right: 6px; text-transform: uppercase;
   }
   .ppo .ifig figcaption span {
     display: block; margin-top: 5px; font-family: "IBM Plex Sans Thai", sans-serif;
-    font-size: 12px; color: var(--ink-3);
+    font-size: 13px; color: var(--ink-3);
   }
 
   /* сброс наследия базового .eq атласа внутри модуля ТЭ */
@@ -1833,7 +1837,7 @@
   .ppo .demo-head h4 { flex: 1 1 200px; min-width: 0; }
   .ppo .demo-head .spacer { flex: 1 1 0; }
   .ppo .demo-head button {
-    font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 12px; font-weight: 500;
+    font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 13px; font-weight: 500;
     padding: 4px 10px; border-radius: 4px; cursor: pointer;
     border: 1px solid var(--line-2); background: var(--panel); color: var(--ink-2);
   }
@@ -1852,14 +1856,14 @@
   /* ---- ППО: циклограмма / временная шкала операций (чисто разметка, без JS) ---- */
   .ppo .cyclo { display: grid; gap: 4px; margin: 16px 0; }
   .ppo .cyclo .row { display: grid; grid-template-columns: minmax(120px, 190px) 1fr; gap: 10px; align-items: center; }
-  .ppo .cyclo .nm { font-size: 12.5px; color: var(--ink-2); }
+  .ppo .cyclo .nm { font-size: 13px; color: var(--ink-2); }
   .ppo .cyclo .bar { position: relative; height: 20px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 3px; }
   .ppo .cyclo .bar i { position: absolute; top: 2px; bottom: 2px; background: var(--accent); border-radius: 2px; opacity: .85; }
   .ppo .cyclo .bar i.alt { background: var(--accent-2); }
   .ppo .cyclo .bar b { position: absolute; top: 2px; bottom: 2px; width: 2px; background: var(--crit); }
-  .ppo .cyclo .sc { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10.5px; color: var(--ink-3); }
+  .ppo .cyclo .sc { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; color: var(--ink-3); }
   /* ---- ППО: ตารางสัญญาณ/ขั้วต่อ แบบแคบ ---- */
-  .ppo table.sig { font-size: 12.5px; }
+  .ppo table.sig { font-size: 13px; }
   .ppo table.sig td.eq-cell { white-space: nowrap; }
 
   /* ---- ППО: โค้ด/สูตรยาวต้องตัดบรรทัดได้ ไม่ดันหน้าให้เลื่อนแนวนอน ---- */
@@ -1871,7 +1875,7 @@
   /* ================= ЭОЛА — Электрооборудование ЛА и средств их подготовки (модуль дисциплины 40, namespace .eola) ================= */
   .eola .ru, .eola .ru-cell { font-family: "IBM Plex Sans", system-ui, sans-serif; }
   .eola code, .eola .eq, .eola .mono, .eola .eq-cell { font-family: "IBM Plex Mono", ui-monospace, monospace; }
-  .eola .sec-tag { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
+  .eola .sec-tag { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 6px; }
   .eola h3 { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 18px; font-weight: 600; margin: 34px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
   .eola h4 { font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 15px; font-weight: 600; margin: 22px 0 8px; color: var(--accent); }
   .eola p { margin: 0 0 12px; max-width: 74ch; }
@@ -1879,23 +1883,23 @@
   .eola li { margin-bottom: 5px; }
   .eola a { color: var(--accent); }
   .eola .eq { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 12px 16px; margin: 14px 0; font-size: 14px; line-height: 1.9; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; overflow-x: auto; }
-  .eola .eq .n { font-size: 11px; color: var(--ink-3); flex-shrink: 0; padding-top: 3px; }
+  .eola .eq .n { font-size: 13px; color: var(--ink-3); flex-shrink: 0; padding-top: 3px; }
   .eola .eq .body { min-width: 0; }
   .eola .eq .note { display:block; font-family: "IBM Plex Sans Thai", sans-serif; font-size: 13px; color: var(--ink-3); margin-top: 6px; line-height: 1.6; }
   .eola .call { background: var(--wash); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; margin: 16px 0; font-size: 14.5px; }
   .eola .call.warn { background: var(--wash-2); }
-  .eola .call .lbl { display: block; font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; font-weight: 600; }
+  .eola .call .lbl { display: block; font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 5px; font-weight: 600; }
   .eola .call.warn .lbl { color: var(--accent-2); }
   .eola .call p:last-child { margin-bottom: 0; }
   .eola .tw { overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
   .eola table { border-collapse: collapse; width: 100%; font-size: 13.5px; min-width: 520px; }
   .eola th, .eola td { text-align: left; padding: 9px 13px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  .eola thead th { background: var(--panel-2); font-family: "IBM Plex Sans", sans-serif; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; white-space: nowrap; }
+  .eola thead th { background: var(--panel-2); font-family: "IBM Plex Sans", sans-serif; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; white-space: nowrap; }
   .eola tbody tr:last-child td { border-bottom: none; }
   .eola td.ru-cell { font-family: "IBM Plex Sans", sans-serif; }
-  .eola td.eq-cell { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  .eola td.eq-cell { font-family: "IBM Plex Mono", monospace; font-size: 13px; font-variant-numeric: tabular-nums; }
   .eola .lecs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; }
-  .eola .lec { font-family: "IBM Plex Mono", monospace; font-size: 11.5px; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 4px 8px; color: var(--ink-2); }
+  .eola .lec { font-family: "IBM Plex Mono", monospace; font-size: 13px; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 4px 8px; color: var(--ink-2); }
   .eola .lec b { color: var(--accent); font-weight: 600; }
   .eola .lec.off { opacity: .55; }
   .eola details.qa { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); margin-bottom: 7px; overflow: hidden; }
@@ -1907,10 +1911,10 @@
   .eola details.qa .ans .m { font-family: "IBM Plex Mono", monospace; font-size: 13px; display: block; margin: 6px 0; color: var(--ink); overflow-x: auto; }
   .eola details.qa:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
   .eola .qa-group { margin-bottom: 26px; }
-  .eola .qa-group > .gh { font-family: "IBM Plex Mono", monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 22px 0 9px; }
+  .eola .qa-group > .gh { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); margin: 22px 0 9px; }
   .eola .prob { border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel); margin: 18px 0; overflow: hidden; }
   .eola .prob > .ph { background: var(--panel-2); padding: 11px 16px; border-bottom: 1px solid var(--line); }
-  .eola .prob > .ph .pn { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); font-weight: 600; }
+  .eola .prob > .ph .pn { font-family: "IBM Plex Mono", monospace; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-2); font-weight: 600; }
   .eola .prob > .ph .pt { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 15px; }
   .eola .prob .pbody { padding: 14px 16px; }
   .eola .prob .given { font-family: "IBM Plex Sans", sans-serif; font-size: 14px; color: var(--ink-2); margin-bottom: 10px; }
@@ -1925,7 +1929,7 @@
   .eola .litem { display: grid; grid-template-columns: 30px 1fr; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 13px 16px; }
   .eola .litem .ln { font-family: "IBM Plex Mono", monospace; color: var(--accent); font-size: 15px; font-weight: 600; }
   .eola .litem .lt { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: 14.5px; }
-  .eola .litem .lm { font-size: 12.5px; color: var(--ink-3); margin: 2px 0 6px; font-family: "IBM Plex Sans", sans-serif; }
+  .eola .litem .lm { font-size: 13px; color: var(--ink-3); margin: 2px 0 6px; font-family: "IBM Plex Sans", sans-serif; }
   .eola .litem .ld { font-size: 13.5px; color: var(--ink-2); }
   .eola .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 @media (max-width: 720px) {
@@ -1953,15 +1957,15 @@
   }
   .eola .ifig img { width: 100%; height: auto; display: block; }
   .eola .ifig figcaption {
-    padding: 8px 11px 10px; font-size: 12.3px; line-height: 1.5; color: var(--ink-2); background: var(--panel-2);
+    padding: 8px 11px 10px; font-size: 13px; line-height: 1.5; color: var(--ink-2); background: var(--panel-2);
   }
   .eola .ifig figcaption b {
-    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10px; letter-spacing: .04em;
+    font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: .04em;
     color: var(--accent-2); margin-right: 6px; text-transform: uppercase;
   }
   .eola .ifig figcaption span {
     display: block; margin-top: 5px; font-family: "IBM Plex Sans Thai", sans-serif;
-    font-size: 12px; color: var(--ink-3);
+    font-size: 13px; color: var(--ink-3);
   }
 
   /* сброс наследия базового .eq атласа внутри модуля НАС */
@@ -1978,7 +1982,7 @@
   .eola .demo-head h4 { flex: 1 1 200px; min-width: 0; }
   .eola .demo-head .spacer { flex: 1 1 0; }
   .eola .demo-head button {
-    font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 12px; font-weight: 500;
+    font-family: "IBM Plex Sans", system-ui, sans-serif; font-size: 13px; font-weight: 500;
     padding: 4px 10px; border-radius: 4px; cursor: pointer;
     border: 1px solid var(--line-2); background: var(--panel); color: var(--ink-2);
   }
@@ -3450,7 +3454,7 @@ a.subj:focus-visible, .s2-cta:focus-visible { outline-offset: 3px; }
 }
 .s2-cta:hover { filter: brightness(1.08); }
 .s2-cta .k {
-  font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
   border: 1px solid color-mix(in srgb, var(--panel) 55%, transparent); border-radius: 99px; padding: 3px 9px; white-space: nowrap;
 }
 .s2-cta .v { min-width: 0; }
@@ -3464,18 +3468,24 @@ a.subj:focus-visible, .s2-cta:focus-visible { outline-offset: 3px; }
 .s2-sec .nowhead { flex-wrap: wrap; row-gap: 2px; margin-bottom: 12px; }
 .s2-sec .nowhead .year-note { margin-left: auto; }
 .s2-empty { color: var(--ink-2); font-size: 14px; margin: 0; padding: 12px 14px; border: 1px dashed var(--line-2); border-radius: var(--radius); }
-.s2-grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 9px; }
-.subj.s2-dc { gap: 6px; padding: 13px 15px 12px; }
-.s2-dc-top { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
-.s2-dc-top .ic { font-size: 22px; line-height: 1; }
-.s2-dc-top .nm b { display: block; font-weight: 600; font-size: 14.5px; line-height: 1.35; }
-.s2-dc-top .nm i { display: block; font-style: normal; font-size: 12.5px; color: var(--ink-2); line-height: 1.35; margin-top: 2px; }
-.s2-dc-top .ringwrap { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11.5px; color: var(--ink-2); }
-.s2-dc-meta { font-size: 12.5px; color: var(--ink-3); }
-.s2-trip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 2px; }
-.s2-trip > span { background: var(--panel-2); border-radius: 5px; padding: 5px 8px; min-width: 0; }
-.s2-trip i { display: block; font-style: normal; font-size: 11.5px; color: var(--ink-3); }
-.s2-trip b { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+/* แถววิชาบนหน้าหลัก: เส้นคั่นบาง ไม่มีกล่อง แถบสีหมวด หรือเงา (การ์ดเต็มอยู่ที่ #/subjects) · ยังเป็น a.subj[data-go] ใน .subj-grid — verify.py หาด้วยตัวเลือกนี้ */
+.s2-grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 0 32px; }
+.subj.s2-dc {
+  flex-direction: row; align-items: center; gap: 12px; min-height: 56px; padding: 10px 0;
+  background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none;
+}
+.subj.s2-dc::before { content: none; }
+.subj.s2-dc:hover .nm > b { color: var(--accent); }
+.s2-dc .ic { flex: none; font-size: 24px; line-height: 1; }
+.s2-dc .nm { flex: 1; min-width: 0; }
+.s2-dc .nm > b { display: block; font-weight: 600; font-size: 15px; line-height: 1.35; }
+.s2-dc .nm > small { display: block; font-size: 13px; line-height: 1.4; color: var(--ink-3); overflow-wrap: anywhere; }
+.s2-dc .ring { width: 32px; height: 32px; }
+.s2-dc .ring::after { width: 22px; height: 22px; background: var(--bg); }
+.s2-trip { display: block; margin-top: 2px; font-size: 13px; line-height: 1.4; color: var(--ink-2); }
+.s2-trip > span + span::before { content: " · "; color: var(--ink-3); }
+.s2-trip i { font-style: normal; color: var(--ink-3); }
+.s2-trip b { margin-left: 4px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .s2-more { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 8px; }
 .s2-more a {
   display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; font-size: 13.5px;
@@ -3483,7 +3493,7 @@ a.subj:focus-visible, .s2-cta:focus-visible { outline-offset: 3px; }
 }
 .s2-more a::after { content: "→"; color: var(--accent); }
 .s2-more a:hover { border-color: var(--accent); }
-.s2-more b { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; color: var(--accent); font-weight: 600; }
+.s2-more b { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; color: var(--accent); font-weight: 600; }
 
 /* ---- หน้า #/subjects ---- */
 .s2-box { margin: 4px 0 18px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
@@ -3502,15 +3512,20 @@ a.subj:focus-visible, .s2-cta:focus-visible { outline-offset: 3px; }
 }
 .s2-filt input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); margin: 0; }
 .s2-count { margin-left: auto; font-size: 13px; color: var(--ink-3); }
-.s2-count button, .s2-empty button { padding: 4px 10px; font-size: 12px; margin-left: 4px; }
+.s2-count button, .s2-empty button { padding: 4px 10px; font-size: 13px; margin-left: 4px; }
+@media (max-width: 900px) {                           /* จอแคบ: ชื่อเว็บอยู่บนแถบบนสุดของจออยู่แล้ว — หัวหน้าหลักเหลือปุ่มหลักกับบรรทัดภาคเรียน ไม่พิมพ์ชื่อซ้ำ (h1 ยังอยู่ให้โปรแกรมอ่านจอ) */
+  .s2-hero { margin-top: 14px; padding: 0; background: none; border: 0; box-shadow: none; }
+  .s2-hero .eyebrow, .s2-hero .page-title-th { display: none; }
+  .s2-hero .page-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .s2-hero .s2-cta { margin-top: 0; }
+}
 @media (max-width: 600px) {
-  .s2-hero { padding: 16px; }
   .s2-cta { grid-template-columns: minmax(0, 1fr) auto; padding: 12px 14px; gap: 4px 10px; }
-  .s2-cta .k { grid-column: 1 / -1; justify-self: start; font-size: 10.5px; padding: 2px 8px; }
+  .s2-cta .k { grid-column: 1 / -1; justify-self: start; font-size: 13px; padding: 2px 8px; }
   .s2-subjects .statbar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 14px; }
   .s2-subjects .stat { min-width: 0; padding: 8px; }
   .s2-subjects .stat b { font-size: 16px; }
-  .s2-subjects .stat span { font-size: 11px; line-height: 1.3; display: block; }
+  .s2-subjects .stat span { font-size: 13px; line-height: 1.3; display: block; }
 }
 
 /* ---- หน้า #/progress ---- */
@@ -3518,7 +3533,7 @@ a.subj:focus-visible, .s2-cta:focus-visible { outline-offset: 3px; }
 .s2-kpi { display: flex; flex-direction: column; gap: 5px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow); }
 .s2-kpi .l { font-size: 13px; font-weight: 600; color: var(--ink-2); }
 .s2-kpi b { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 24px; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.2; }
-.s2-kpi .s { font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
+.s2-kpi .s { font-size: 13px; color: var(--ink-3); line-height: 1.5; }
 .s2-pbar { display: block; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
 .s2-pbar span { display: block; height: 100%; background: var(--accent); }
 .s2-ptab { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
@@ -3527,16 +3542,16 @@ a.subj:focus-visible, .s2-cta:focus-visible { outline-offset: 3px; }
   padding: 9px 14px; border-top: 1px solid var(--line); font-size: 13.5px; font-variant-numeric: tabular-nums;
 }
 .s2-prow:first-child { border-top: 0; }
-.s2-phead { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+.s2-phead { font-size: 13px; color: var(--ink-3); font-weight: 600; }
 .s2-prow .nm a { color: var(--ink); font-weight: 600; text-decoration: none; }
 .s2-prow .nm a:hover { color: var(--accent); }
 .s2-prow .nm i { font-style: normal; }
-.s2-prow > span > i { display: none; font-style: normal; color: var(--ink-3); font-size: 11.5px; }
+.s2-prow > span > i { display: none; font-style: normal; color: var(--ink-3); font-size: 13px; }
 .s2-prow small { color: var(--ink-3); }
 .s2-prow .s2-pbar { margin-top: 4px; max-width: 120px; }
 .s2-glist { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
 .s2-glist a { display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); font-size: 13.5px; }
-.s2-glist b { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12.5px; color: var(--accent); }
+.s2-glist b { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; color: var(--accent); }
 .s2-progress .backup { max-width: none; }
 @media (max-width: 600px) {
   .s2-kpi { padding: 11px 14px; gap: 3px; }
@@ -3548,7 +3563,11 @@ a.subj:focus-visible, .s2-cta:focus-visible { outline-offset: 3px; }
 }
 
 /* ---- แถบชิปหัวข้อ: ☰ สารบัญ ติดซ้าย · ตำแหน่ง «10/32» ติดขวา · ชิปที่อ่านอยู่ (.on จากตัวสังเกตของ S2) ---- */
-.topic-nav { scroll-padding-inline: 110px 60px; }
+.topic-nav { scroll-padding-inline: 110px 60px; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }   /* จอคอม: แถบเลื่อนบาง สีเดียวกับเส้นขอบ (เดิมแถบของระบบ ขาวในธีมมืด) */
+@media (max-width: 900px) and (pointer: coarse) {   /* จอสัมผัส: ไม่มีแถบเลื่อน — ปัดได้เหมือนเดิม ปุ่ม Tab พาชิปเข้าจอ · ขอบจางมาจากเงาของ ☰ สารบัญ และตัวเลขตำแหน่งที่ติดขอบ */
+  .topic-nav { scrollbar-width: none; }
+  .topic-nav::-webkit-scrollbar { display: none; }
+}
 .topic-nav .tn-toc {
   position: sticky; left: 0; z-index: 1; flex: none; font-weight: 600; color: var(--accent);
   background: var(--panel); border-color: var(--accent); box-shadow: 8px 0 8px -6px var(--bg), -8px 0 0 var(--bg);
@@ -3556,7 +3575,7 @@ a.subj:focus-visible, .s2-cta:focus-visible { outline-offset: 3px; }
 .topic-nav .tn-pos {
   position: sticky; right: 0; z-index: 1; flex: none; margin-left: auto; align-self: center;
   padding: 4px 2px 4px 10px; background: var(--bg); box-shadow: -8px 0 8px -6px var(--bg);
-  font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap;
+  font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .topic-nav [data-jump] { flex: none; max-width: min(calc(100vw - 190px), 320px); overflow: hidden; text-overflow: ellipsis; }   /* ชิปชื่อยาวเคยกว้าง 480 px — เกินแถบ */
 .topic-nav [data-jump].on { font-weight: 600; }
@@ -3572,14 +3591,15 @@ dialog.tsheet::backdrop { background: rgba(8, 14, 13, .45); }
 html.s2-modal { overflow: hidden; }
 .ts-head { display: flex; align-items: center; gap: 10px; padding: 12px 12px 8px 18px; border-bottom: 1px solid var(--line); }
 .ts-head h2 { margin: 0; font-size: 16px; font-weight: 600; flex: 1; min-width: 0; }
+.ts-read { flex: none; min-height: 44px; padding: 8px 12px; font-family: "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif; font-size: 13px; }
 .ts-x { width: 40px; height: 40px; padding: 0; flex: none; font-size: 15px; border-radius: 50%; }
 .ts-stat { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 8px 18px; font-size: 13px; color: var(--ink-2); background: var(--panel-2); border-bottom: 1px solid var(--line); }
 .ts-stat b { font-family: "IBM Plex Mono", ui-monospace, monospace; color: var(--ink); font-variant-numeric: tabular-nums; }
 .ts-stat a { margin-left: auto; color: var(--accent); font-weight: 600; }
 .ts-body { overflow-y: auto; overscroll-behavior: contain; padding: 4px 10px 16px; }
-.ts-h { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-2); padding: 14px 8px 6px; }
+.ts-h { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-2); padding: 14px 8px 6px; }
 .ts-list { list-style: none; margin: 0; padding: 0; }
-.ts-list .ts-g { font-size: 12px; font-weight: 600; color: var(--ink-3); padding: 10px 8px 4px; }
+.ts-list .ts-g { font-size: 13px; font-weight: 600; color: var(--ink-3); padding: 10px 8px 4px; }
 .ts-list button {
   display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 44px;
   text-align: left; padding: 8px; border: 0; border-radius: 8px; background: none; color: var(--ink);
@@ -3590,7 +3610,7 @@ html.s2-modal { overflow: hidden; }
 .ts-list .st { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--line-2); color: transparent; font-size: 12px; }
 .ts-list button:not(.done) .st:empty { border-color: transparent; }
 .ts-list .done .st { background: var(--ok); border-color: var(--ok); color: #fff; }
-.ts-list .q { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.ts-list .q { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .ts-list .q.ok { color: var(--ok); }
 .ts-list .q.low { color: var(--crit); }
 .ts-list .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -3601,7 +3621,7 @@ html.s2-modal { overflow: hidden; }
 .ts-weak p { margin: 0 0 6px; color: var(--ink-2); }
 .ts-weak .weak { display: flex; flex-direction: column; gap: 6px; }
 .ts-weak .weak button, .ts-weak .go { text-align: left; font-family: inherit; font-size: 13.5px; min-height: 40px; }
-.ts-weak .weak i { display: block; font-style: normal; font-size: 12px; color: var(--ink-3); }
+.ts-weak .weak i { display: block; font-style: normal; font-size: 13px; color: var(--ink-3); }
 @media (max-width: 900px) {
   dialog.tsheet { margin: auto 0 0; width: 100vw; border-radius: 16px 16px 0 0; border-bottom: 0; padding-bottom: env(safe-area-inset-bottom); }
 }
@@ -3619,6 +3639,28 @@ html.s2-modal { overflow: hidden; }
   .topbar, #bbar, .topic-nav { transition: none !important; }
 }
 
+/* ---- แถบบนแถบเดียวในหน้าวิชา (html.s2-onebar · S2 ใส่เมื่อหน้ามีแถบชิป · มีผลเฉพาะจอ ≤ 900 px) ----
+   ช่องค้นหาออกจากการไหลของหน้า (fixed ที่ขอบบน) แล้วถูกตัดจนมองไม่เห็น (clip-path) → เหลือแถบชิป «☰ สารบัญ · หัวข้อ · 5/13 · ค้นหา» ติดขอบบนแถบเดียว
+   ช่องค้นหาได้โฟกัส (ปุ่มค้นหาท้ายแถบชิป · «ค้นหา» ในแถบล่าง · ปุ่ม /) = เปิดทับแถบชิปจนเลิกโฟกัส — ไม่มีอะไรดันเนื้อหา ตำแหน่งที่อ่านไม่ขยับ
+   · ตัดอยู่กับที่ ไม่เลื่อนออกนอกจอ: ตอนได้โฟกัสกล่องอยู่ในจอแล้ว เบราว์เซอร์บนมือถือจึงไม่เลื่อนหน้าไปหา · ห้ามใช้ display: none (โฟกัสไม่ได้ และ tests/rail ตรวจว่าแถบยังอยู่)
+   · navOffset() navLine() pinLine() นับ .topbar เฉพาะเมื่อ position เป็น sticky → บนหน้านี้เส้นอ่าน = ความสูงแถบชิป + 12 ทุกสถานะ (ไม่ต้องแก้ JS)
+   · scroll-margin-top 70px ทับ 124px ของบล็อก STD2 (แถบบน 71 + ชิป 53 เดิม) — ปุ่ม data-jump2 พาเป้าหมายมาใต้แถบชิปพอดี
+   · ปุ่มค้นหากว้าง 44 px: ค่า 50 (= 44 + ช่องไฟ 6) ใน .tn-pos · scroll-padding 110 (= 60 + 50) · max-width ของชิป 240 (= 190 + 50) ต้องแก้พร้อมกัน */
+.topic-nav .tn-find { display: none; }
+@media (max-width: 900px) {
+  html.s2-onebar .topbar { position: fixed; left: 0; right: 0; clip-path: inset(0 0 100% 0); pointer-events: none; transition: clip-path .2s ease; }
+  html.s2-onebar .topbar:focus-within { clip-path: inset(0); pointer-events: auto; }
+  html.s2-onebar .topic-nav { top: 0; scroll-padding-inline: 110px 110px; }
+  html.s2-onebar .topic-nav .tn-pos { right: 50px; }
+  html.s2-onebar .topic-nav .tn-find {
+    display: grid; place-items: center; position: sticky; right: 0; z-index: 1; flex: none; width: 44px; padding: 0;
+    background: var(--bg); border-color: transparent; color: var(--ink-2); box-shadow: -6px 0 0 var(--bg);
+  }
+  html.s2-onebar .topic-nav .tn-find svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  html.s2-onebar .topic-nav [data-jump] { max-width: min(calc(100vw - 240px), 320px); }
+  html.s2-onebar .std2 [id] { scroll-margin-top: 70px; }
+}
+
 /* ---- ท้ายหัวข้อ ---- */
 .tend { margin: 26px 0 6px; padding: 14px 0 4px; border-top: 1px dashed var(--line-2); font-family: "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif; }
 .tend-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
@@ -3628,14 +3670,24 @@ html.s2-modal { overflow: hidden; }
 .tend-chk.done .b { background: var(--ok); border-color: var(--ok); color: #fff; }
 .tend-q { font-size: 13.5px; color: var(--ink-2); }
 .tend-q b { font-family: "IBM Plex Mono", ui-monospace, monospace; color: var(--ink); }
-.tend-q small { color: var(--ink-3); font-size: 12.5px; }
+.tend-q small { color: var(--ink-3); font-size: 13px; }
 .tend-pr { font-size: 14px; font-weight: 600; color: var(--accent); padding: 8px 2px; }
 .tend-np { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
 .tend-np a { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); }
 .tend-np a:hover { border-color: var(--accent); }
-.tend-np a span { font-size: 12.5px; color: var(--accent); font-weight: 600; }
+.tend-np a span { font-size: 13px; color: var(--accent); font-weight: 600; }
 .tend-np a b { font-weight: 500; font-size: 14px; line-height: 1.4; overflow-wrap: anywhere; }
 .tend-np a.next { text-align: right; grid-column: 2; }
+
+/* ---- หน้าวิชา: ปุ่มหลักสองปุ่มใต้หัว (อ่านต่อ · ฝึกทบทวน) ---- */
+.s2-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 420px; margin: 6px 0 0; }
+.s2-acts .btn {
+  display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 12px; border-radius: 10px;
+  font: 600 15px/1.3 "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif; color: var(--ink); text-align: center; text-decoration: none;
+}
+.s2-acts .btn:hover { border-color: var(--accent); }
+.s2-acts .btn:first-child { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+.s2-acts .btn:first-child:hover { filter: brightness(1.08); }
 
 /* ---- ชุดอ่านง่าย ---- */
 :root { --s2-shade: rgba(16, 26, 24, .22); }
@@ -3653,33 +3705,32 @@ html.s2-modal { overflow: hidden; }
 }
 #view .tw-hint {
   margin: 12px 0 -10px; text-align: right; font-family: "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif;
-  font-size: 12.5px; line-height: 1.4; color: var(--accent-2); font-weight: 600; max-width: none;
+  font-size: 13px; line-height: 1.4; color: var(--accent-2); font-weight: 600; max-width: none;
 }
 a.nav-item:focus-visible, .ts-list button:focus-visible { outline-offset: -2px; }
 @media (max-width: 600px) {
   .topic-check { width: 40px; height: 40px; }
   .topic-check:not(.done) { color: var(--line-2); }   /* ปุ่มใหญ่ขึ้น — ให้เห็นว่าเป็นช่องติ๊ก ไม่ใช่กล่องว่าง */
   .topic-nav { padding: 6px 0; gap: 6px; }
-  .topic-nav button { min-height: 40px; padding: 8px 12px; font-size: 12.5px; }
+  .topic-nav button { min-height: 40px; padding: 8px 12px; font-size: 13px; }
   .g-grid .tick { width: 40px; height: 40px; top: 6px; right: 6px; }
   .g-grid .bmark { width: 40px; height: 40px; top: 6px; right: 50px; }
   .g-grid .card .ru { padding-right: 96px; }
   /* หัวหน้าวิชาบนมือถือ ≤ 200 px ก่อนถึงแถบโหมด: ตัดสิ่งที่ซ้ำ/รอง · คำนำเหลือ 2 บรรทัด */
-  .crumb { padding-top: 4px; font-size: 12px; }
-  .crumb button { padding: 2px 0; }
+  .crumb { padding-top: 4px; font-size: 13px; }
+  .crumb a { padding: 2px 0; }
   .crumb > span:first-of-type, .crumb > b { display: none; }   /* ชื่อวิชาซ้ำกับบรรทัดชื่อไทยใต้หัวเรื่อง — เหลือแค่ลิงก์กลับ */
-  .crumb + .page-head .page-title-th .m { display: none; }
   .crumb + .page-head { padding: 4px 0 6px; }
-  .crumb + .page-head .eyebrow { display: none; }
+  .crumb + .page-head:not(.subj-head) .eyebrow { display: none; }
   .crumb + .page-head h1.page-title { font-size: 19px; line-height: 1.22; }
   .crumb + .page-head .page-title-th { font-size: 14px; margin-top: 4px; }
   .crumb + .page-head .lede {
     margin-top: 6px; font-size: 13.5px; line-height: 1.5;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
-  .crumb + .page-head > div[style] { display: none; }   /* แถบ «ทำเครื่องหมายทบทวนแล้ว %» — บนมือถือดูได้ในสารบัญ (อ่านแล้ว n/N) และตัวเลขท้ายแถบชิป */
-  .crumb + .page-head .offl { margin-top: 8px; }
-  .modebar { margin-top: 4px; }
+  .hastoc .subj-head .lede { display: none; }   /* วิชาเนื้อหาเต็ม: คำนำไม่แสดงบนมือถือ (เดิมตัดเหลือ 2 บรรทัดแล้วอ่านต่อไม่ได้) — หัวเหลือ ชั้นปี · ชื่อ · ความคืบหน้า */
+  .modebar { margin-top: 10px; width: auto; }
+  .modebar button { flex: 1; }
 }
 /* ---- เมนูซ้ายแบบย่อ (html.rail-mini · จอ > 900 px) + โหมดอ่าน (html.read-mode · ทุกขนาดจอ) — โค้ดอยู่ในช่อง S2 ของ app.js ----
    จุดเปลี่ยนของสารบัญ/แถบข้าง (บล็อก v4 คิดโดยหักเมนูเต็ม 246 px) เลื่อนลงตามที่ได้คืน: แถบไอคอน 60 px = −186 · โหมดอ่าน = −246
@@ -3704,7 +3755,7 @@ a.nav-item:focus-visible, .ts-list button:focus-visible { outline-offset: -2px; 
   html.rail-mini .rmini { display: flex; flex-direction: column; align-items: center; gap: 2px; }
   .rmini a, .rmini button {
     display: flex; flex-direction: column; align-items: center; gap: 3px; width: 54px; padding: 8px 2px 7px;
-    border-radius: 8px; font-size: 10.5px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; hyphens: manual;
+    border-radius: 8px; font-size: 12px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; hyphens: manual;
   }
   .rmini a:hover, .rmini button:hover { background: var(--panel-2); color: var(--ink); }
   .rmini .on, .rmini [aria-pressed="true"] { background: var(--wash); color: var(--accent); font-weight: 600; }
@@ -3728,9 +3779,9 @@ html.read-mode #readExit {
 html.read-mode #readExit span { display: none; }
 html.read-mode #readExit:hover span, html.read-mode #readExit:focus-visible span, html.read-mode #readExit.say span { display: inline; }
 html.read-mode #readExit:hover, html.read-mode #readExit:focus-visible, html.read-mode #readExit.say { color: var(--accent); }
-/* มือถือ: ปุ่ม «โหมดอ่าน» = ช่องที่ 6 ของแถบล่างในหน้าวิชา · โหมดอ่านซ่อนแถบชื่อเว็บ แถบค้นหา แถบล่าง และแถบชิปหัวข้อ */
-#bbar.bb6 { grid-template-columns: repeat(6, 1fr); gap: 2px; padding-left: 4px; padding-right: 4px; }
-#bbar > [aria-pressed="true"] { color: var(--accent); background: var(--wash); }
+/* มือถือ: แถบล่าง 5 ช่องทุกหน้า · ป้าย 13 px บรรทัดเดียว (จอ 360 px ช่องกว้าง 61 px · ป้ายยาวสุด «ฝึกทบทวน» 55 px) · ปุ่ม «โหมดอ่าน» อยู่ในหัวสารบัญแบบแผ่น (.ts-read)
+   โหมดอ่านซ่อนแถบชื่อเว็บ แถบค้นหา แถบล่าง และแถบชิปหัวข้อ */
+#bbar > a, #bbar > button { font-size: 13px; overflow-wrap: anywhere; }   /* ขยายอักษรของเครื่อง: ตัดบรรทัดแทนการทับกัน */
 @media (max-width: 900px) {
   html.read-mode aside.rail, html.read-mode .topbar, html.read-mode #bbar, html.read-mode .topic-nav { display: none; }
   html.read-mode main.stage { padding-bottom: 96px; }
@@ -3749,7 +3800,7 @@ html.read-mode #readExit:hover, html.read-mode #readExit:focus-visible, html.rea
 @media (min-width: 1574px) {
   html.rail-mini .sgrid { grid-template-columns: minmax(0, 948px) 220px 220px; column-gap: 24px; }
   html.rail-mini .sgrid > .wrap { padding: 0 34px; }
-  html.rail-mini .marg { font-size: 12.5px; }
+  html.rail-mini .marg { font-size: 13px; }
 }
 /* โหมดอ่านชนะแถบไอคอน (ใส่ทั้งสองคลาสได้) — ตัวเลือกยาวกว่าจึงทับกฎข้างบน */
 @media (min-width: 1154px) {
@@ -3765,7 +3816,7 @@ html.read-mode #readExit:hover, html.read-mode #readExit:focus-visible, html.rea
 @media (min-width: 1514px) {
   html.read-mode body .sgrid { grid-template-columns: minmax(0, 948px) 220px 220px; column-gap: 24px; }
   html.read-mode body .sgrid > .wrap { padding: 0 34px; }
-  html.read-mode body .marg { font-size: 12.5px; }
+  html.read-mode body .marg { font-size: 13px; }
 }
 /* ===== SLOT S2 END ===== */
 /* ===== SLOT S3 BEGIN ===== */
@@ -3804,7 +3855,7 @@ a.res-item:focus-visible { border-color: var(--accent); }
 .sx .sx-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
 .sx .sx-bar[hidden] { display: none; }
 .sx .sx-chip { font-family: "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif; font-size: 13px; padding: 5px 11px; border-radius: 999px; }
-.sx .sx-chip b { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; font-weight: 500; color: var(--ink-3); margin-left: 2px; }
+.sx .sx-chip b { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; font-weight: 500; color: var(--ink-3); margin-left: 2px; }
 .sx .sx-chip.on b { color: inherit; }
 .sx .sx-chip:disabled { opacity: .55; cursor: default; }
 .sx .sx-chip:disabled:hover { border-color: var(--line-2); color: var(--ink-2); }
@@ -3837,7 +3888,6 @@ details.qa[data-oral="1"] { --s5-r: var(--crit); }
 .s5-go { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 14px 0 18px; font-size: 14px; }
 .s5-go a:not(.btn) { color: var(--accent); }
 .s5-go .btn, .s5 .btn { text-decoration: none; display: inline-block; font-family: "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif; font-size: 13.5px; }
-.s5-head { margin: 0 0 6px; }
 .s5 { max-width: 760px; }
 .s5 .sr, .flash .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .s5-muted { color: var(--ink-3); font-size: 14px; }
@@ -3846,7 +3896,7 @@ details.qa[data-oral="1"] { --s5-r: var(--crit); }
 .s5-step h2 { font-size: 15px; font-weight: 600; margin: 0 0 10px; color: var(--ink); }
 .s5-subjs, .s5-ns { display: flex; flex-wrap: wrap; gap: 8px; }
 .s5-subjs button, .s5-ns button { font-family: "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif; font-size: 13.5px; text-align: left; min-height: 40px; }
-.s5-subjs button i { font-style: normal; font-size: 12px; opacity: .8; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.s5-subjs button i { font-style: normal; font-size: 13px; opacity: .8; margin-left: 4px; font-variant-numeric: tabular-nums; }
 .s5-sel select, .fopts select { max-width: 100%; font: inherit; font-size: 14px; padding: 7px 9px; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel); color: var(--ink); }
 .s5-sel select { width: 100%; }
 .s5-chk { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-size: 14px; color: var(--ink-2); cursor: pointer; }
@@ -3862,15 +3912,15 @@ details.qa[data-oral="1"] { --s5-r: var(--crit); }
 .s5-foot a, .s5-see a, .s5-res a, .s5 .crumb a { color: var(--accent); }
 .s5 .crumb a { padding: 2px 5px; border-radius: 3px; text-decoration: none; }
 .s5-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 18px 20px 20px; margin-bottom: 40px; }
-.s5-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.s5-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .s5-tp { font-family: "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif; font-size: 13px; flex: 1 1 200px; min-width: 0; }
 .s5-clock { font-size: 15px; font-weight: 600; color: var(--ink); min-width: 3.4em; text-align: right; }
 .s5-clock.over { color: var(--crit); }
-.s5-meta button { padding: 5px 10px; font-size: 12px; }
+.s5-meta button { padding: 5px 10px; font-size: 13px; }
 .s5-q { font-family: "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif; font-size: 19px; line-height: 1.5; font-weight: 600; margin: 14px 0 8px; overflow-wrap: anywhere; }
 .s5-q:focus { outline: none; }
 .s5-q .th, .s5-q .extag { font-size: 14px; font-weight: 400; color: var(--ink-3); }
-.s5-n { display: inline-block; font: 600 12.5px/1.2 "IBM Plex Mono", ui-monospace, monospace; padding: 4px 7px; border-radius: 6px; background: var(--wash-2); color: var(--accent-2); vertical-align: 3px; }
+.s5-n { display: inline-block; font: 600 13px/1.2 "IBM Plex Mono", ui-monospace, monospace; padding: 4px 7px; border-radius: 6px; background: var(--wash-2); color: var(--accent-2); vertical-align: 3px; }
 .s5-prev { font-size: 13px; color: var(--ink-3); margin: 0 0 10px; }
 .s5 [data-r="5"] { color: var(--ok); } .s5 [data-r="3"] { color: var(--accent-2); } .s5 [data-r="1"] { color: var(--crit); }
 .s5-pts { display: block; font-size: 14px; font-weight: 500; margin: 12px 0 6px; }
@@ -3911,7 +3961,7 @@ button.fcard:hover { border-color: var(--accent); color: var(--ink); }
 .fcard.fdone { cursor: default; }
 .fcard.fdone:focus { outline: none; }
 .fsay { display: flex; justify-content: center; margin-top: 10px; }
-.fkeys { text-align: center; font-size: 12.5px; color: var(--ink-3); margin: 6px 0 30px; }
+.fkeys { text-align: center; font-size: 13px; color: var(--ink-3); margin: 6px 0 30px; }
 .fbtns .btn { flex: 1; max-width: 190px; padding: 12px; font-size: 13px; text-align: center; text-decoration: none; }
 .fbtns { flex-wrap: wrap; }
 @media (hover: none) { .s5 kbd, .flash kbd, .fkeys { display: none; } }
@@ -3922,21 +3972,33 @@ button.fcard:hover { border-color: var(--accent); color: var(--ink); }
 }
 /* ===== SLOT S5 END ===== */
 /* ===== SLOT S6 BEGIN ===== */
-/* S6 · แถบทวน/วันสอบใต้หัวหน้าวิชา (.s6-head) */
-.s6-head { margin: 14px 0 6px; font-size: 13px; }
+/* S6 · «เครื่องมือก่อนสอบ» ใต้หัวหน้าวิชา (details.s6-head) — พับไว้ทุกขนาดจอ · หัวกล่อง = ชื่อ + ของข้างใน + สถานะสด */
+.s6-head { margin: 10px 0 6px; max-width: 640px; font-size: 13px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+.s6-head > summary { position: relative; display: block; min-height: 44px; padding: 10px 44px 10px 14px; border-radius: 10px; cursor: pointer; }
+.s6-head > summary::after {
+  content: ""; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px; margin-top: -7px;
+  border: solid var(--ink-2); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.s6-head[open] > summary::after { margin-top: -2px; transform: rotate(-135deg); }
+.s6-sum-t, .s6-sum-s { display: block; }
+.s6-sum-t { font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--ink); }
+.s6-sum-s { line-height: 1.45; color: var(--ink-3); }
+.s6-sum-s b { font-weight: 600; color: var(--ink-2); }
+.s6-sum-s b.near { color: var(--crit); }
+.s6-body { padding: 0 14px 4px; }
+.s6-head > .offl { margin: 0; padding: 10px 14px 12px; border-top: 1px solid var(--line); }
 .s6-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0; }
 .s6-ex label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--ink-2); }
-.s6-ex input[type="date"], .s6-ex select { font: inherit; font-size: 12.5px; color: var(--ink); background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--radius); padding: 3px 6px; max-width: 100%; }
-.s6-left { font-size: 12.5px; font-weight: 600; padding: 2px 8px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink-2); display: inline-block; }
+.s6-ex input[type="date"], .s6-ex select { font: inherit; font-size: 13px; color: var(--ink); background: var(--panel); border: 1px solid var(--line-2); border-radius: var(--radius); padding: 3px 6px; max-width: 100%; }
+.s6-left { font-size: 13px; font-weight: 600; padding: 2px 8px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink-2); display: inline-block; }
 .s6-left.near { border-color: var(--crit); color: var(--crit); }
-.s6-clr { font-size: 11.5px; padding: 3px 8px; }
-.s6-plan { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0; font-size: 12.5px; color: var(--ink-2); }
+.s6-clr { font-size: 13px; padding: 3px 8px; }
+.s6-plan { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 0; font-size: 13px; color: var(--ink-2); }
 .s6-plan b { color: var(--ink); }
 .s6-plan .s6-pl { font-weight: 600; color: var(--accent-2); }
 .s6-plan .s6-pend { color: var(--ink-3); }
-.s6-due { font-size: 12.5px; }
-.s6-due b { color: var(--ink); }
-.s6-panel { display: grid; align-items: start; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin: 8px 0; font-size: 12.5px; }
+.s6-oral { font-size: 13px; font-weight: 600; color: var(--accent); padding: 5px 2px; }
+.s6-panel { display: grid; align-items: start; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin: 8px 0; font-size: 13px; }
 .s6-panel .mcard { margin: 0; }
 .s6-dl { list-style: none; margin: 4px 0 0; padding: 0; }
 .s6-dl li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 5px 0; border-top: 1px solid var(--line); }
@@ -3947,7 +4009,7 @@ button.fcard:hover { border-color: var(--accent); color: var(--ink); }
 .s6-today { margin: 26px 0 30px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 .s6-today .nowhead { flex-wrap: wrap; row-gap: 2px; margin-bottom: 10px; }
 .s6-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
-.s6-chip { font-size: 12.5px; padding: 3px 9px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink-2); text-decoration: none; background: var(--panel-2); max-width: 100%; overflow-wrap: anywhere; }
+.s6-chip { font-size: 13px; padding: 3px 9px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink-2); text-decoration: none; background: var(--panel-2); max-width: 100%; overflow-wrap: anywhere; }
 .s6-chip:hover { border-color: var(--accent); color: var(--ink); }
 .s6-chip.near { border-color: var(--crit); color: var(--crit); }
 .s6-list { list-style: none; margin: 0; padding: 0; }
@@ -3956,9 +4018,9 @@ button.fcard:hover { border-color: var(--accent); color: var(--ink); }
 .s6-it.plan { background: var(--wash); padding: 10px; border-radius: var(--radius); border-top: 0; }
 .s6-what { flex: 1 1 240px; min-width: 0; }
 .s6-what b { display: block; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
-.s6-what small { display: block; font-size: 12px; color: var(--ink-3); overflow-wrap: anywhere; }
+.s6-what small { display: block; font-size: 13px; color: var(--ink-3); overflow-wrap: anywhere; }
 .s6-why { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-.s6-why i { font-style: normal; font-size: 11.5px; padding: 1px 7px; border-radius: 4px; background: var(--wash-2); color: var(--ink-2); }
+.s6-why i { font-style: normal; font-size: 13px; padding: 1px 7px; border-radius: 4px; background: var(--wash-2); color: var(--ink-2); }
 .s6-acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .s6-go { font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; padding: 4px 2px; }
 .s6-go:hover { text-decoration: underline; }
@@ -3967,26 +4029,26 @@ button.fcard:hover { border-color: var(--accent); color: var(--ink); }
 .s6-tab { border-collapse: collapse; font-size: 13px; }
 .s6-tab th, .s6-tab td { padding: 5px 10px; border-bottom: 1px solid var(--line); text-align: right; }
 .s6-tab th[scope="row"], .s6-tab thead th:first-child { text-align: left; font-weight: 500; }
-.s6-tab thead th { font-size: 11.5px; color: var(--ink-3); font-weight: 500; }
+.s6-tab thead th { font-size: 13px; color: var(--ink-3); font-weight: 500; }
 .s6-exl { margin: 10px 0 0; padding-left: 18px; font-size: 13px; }
-.s6-cram { font-size: 12.5px; font-weight: 600; color: var(--accent); text-decoration: none; padding: 5px 10px; border: 1px solid var(--accent); border-radius: var(--radius); }
+.s6-cram { font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; padding: 5px 10px; border: 1px solid var(--accent); border-radius: var(--radius); }
 .s6-cram:hover { background: var(--wash); }
 /* S6 · หน้า #/cram/<วิชา> (.cram) */
 .cram .crumb a { color: var(--accent); text-decoration: none; padding: 2px 5px; border-radius: 3px; }
 .cram .crumb a:hover { background: var(--wash); }
 .cr-bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 16px; }
-.cr-bar .m { font-size: 12px; color: var(--ink-3); margin-left: 4px; }
+.cr-bar .m { font-size: 13px; color: var(--ink-3); margin-left: 4px; }
 .cr-t { margin: 0 0 16px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px 6px; min-width: 0; }
 .cr-t.hot { border-left: 3px solid var(--accent-2); }
 .cr-h { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: flex-start; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-.cr-n { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; color: var(--ink-3); padding-top: 3px; min-width: 20px; }
+.cr-n { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; color: var(--ink-3); padding-top: 3px; min-width: 20px; }
 .cr-tt { flex: 1 1 200px; min-width: 0; }
 .cr-tt h2 { margin: 0; font-size: 16px; line-height: 1.3; overflow-wrap: anywhere; hyphens: auto; }
 .cr-tt .th { font-size: 13px; color: var(--ink-2); }
 .cr-why { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-.cr-why i { font-style: normal; font-size: 11.5px; padding: 1px 7px; border-radius: 4px; background: var(--wash-2); color: var(--ink-2); }
+.cr-why i { font-style: normal; font-size: 13px; padding: 1px 7px; border-radius: 4px; background: var(--wash-2); color: var(--ink-2); }
 .cr-ha { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-.cr-ha a, .cr-more { font-size: 12.5px; color: var(--accent); text-decoration: none; white-space: nowrap; }
+.cr-ha a, .cr-more { font-size: 13px; color: var(--accent); text-decoration: none; white-space: nowrap; }
 .cr-ha a:hover, .cr-more:hover { text-decoration: underline; }
 .cr-load { font-size: 13px; color: var(--ink-3); margin: 10px 0; }
 .cr-b { min-width: 0; }
@@ -3994,13 +4056,13 @@ button.fcard:hover { border-color: var(--accent); color: var(--ink); }
 .cr-it > .k-sum, .cr-it > .k-trap, .cr-it > .call, .cr-it > details.qa { margin: 0; }
 .cr-sec { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; margin-top: 16px; padding-top: 8px; border-top: 1px dashed var(--line-2); }
 .cr-sec b { flex: 1 1 200px; min-width: 0; font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
-.cr-sec span { order: 2; flex: 1 1 100%; font-size: 12.5px; color: var(--ink-3); }
+.cr-sec span { order: 2; flex: 1 1 100%; font-size: 13px; color: var(--ink-3); }
 .cr-src { margin: 2px 0 0; text-align: right; }
 details.cr-due { border-left: 3px solid var(--accent-2); }
 details.cr-okq { border-left: 3px solid var(--ok); }
 details.cr-miss { border-left: 3px solid var(--crit); }
 .cr-qg { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--line-2); }
-.cr-qs { font-size: 12px; color: var(--ink-3); }
+.cr-qs { font-size: 13px; color: var(--ink-3); }
 .cr-qg .cr-more { margin-left: auto; }
 /* กล่องของ STD2 ในหน้านี้แน่นกว่าในฉบับเต็ม — อ่านรวดเดียวทั้งวิชา */
 .cr-b { overflow-wrap: anywhere; }
@@ -4018,12 +4080,12 @@ details.cr-miss { border-left: 3px solid var(--crit); }
 .cram .std2 .ch-i { white-space: normal; }
 .cram .std2 .traps > li { grid-template-columns: 40px minmax(0, 1fr); gap: 10px; padding: 5px 0; }
 .cram .std2 .traps p { font-size: 14px; line-height: 1.5; }
-.cram .std2 .tg { font-size: 11px; padding: 1px 0; }
+.cram .std2 .tg { font-size: 13px; padding: 1px 0; }
 @media (min-width: 900px) { .wrap.cram { max-width: 1100px; } .cram .std2 .traps, .cram .std2 .sum-list { display: block; columns: 2; column-gap: 24px; } .cram .std2 .traps > li, .cram .std2 .sum-list > li { break-inside: avoid; } .cram .std2 .sum-list > li { margin-bottom: 3px; } }
 .cram .std2 details.qa { border-radius: 10px; }
 .cram .std2 details.qa > summary { min-height: 0; padding: 6px 12px; gap: 10px; }
-.cram .std2 details.qa > summary::after { padding: 3px 8px; font-size: 11.5px; }
-.cram .std2 .qa-n { min-width: 36px; padding: 3px 5px 2px; font-size: 11.5px; }
+.cram .std2 details.qa > summary::after { padding: 3px 8px; font-size: 13px; }
+.cram .std2 .qa-n { min-width: 36px; padding: 3px 5px 2px; font-size: 13px; }
 .cram .std2 .qa-q { font-size: 14.5px; line-height: 1.45; }
 .cram .std2 details.qa > .cr-qg { margin: 0 14px 12px; }
 .cram .cr-it { margin: 7px 0; }
@@ -4046,11 +4108,11 @@ details.cr-miss { border-left: 3px solid var(--crit); }
 #view .rel { margin: 26px 0 4px; padding-top: 14px; border-top: 1px dashed var(--line-2); }
 #view .rel .rel-h { margin: 0 0 2px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
 #view .rel .chiprow { margin: 8px 0 0; align-items: center; }
-#view .rel .rel-l { font-size: 12px; color: var(--ink-3); min-width: 56px; }
+#view .rel .rel-l { font-size: 13px; color: var(--ink-3); min-width: 56px; }
 #view .rel a.chip { text-decoration: none; color: var(--ink); max-width: 100%; overflow-wrap: anywhere; display: inline-block;
   border: 1px solid var(--line); background: var(--panel); border-radius: var(--radius); line-height: 1.45; }
 #view .rel a.chip:hover { border-color: var(--accent); }
-#view .rel a.chip b { font-family: inherit; font-size: 12px; color: var(--accent); font-weight: 600; }
+#view .rel a.chip b { font-family: inherit; font-size: 13px; color: var(--accent); font-weight: 600; }
 .s7-strip { margin: 22px 0 6px; }
 .s7-strip .nowhead { margin-bottom: 6px; flex-wrap: wrap; row-gap: 2px; }
 .s7-strip .nowhead a.year-note { margin-left: auto; color: var(--accent); }
@@ -4062,8 +4124,8 @@ details.cr-miss { border-left: 3px solid var(--crit); }
 .s7-card h2 { font-size: 17px; font-weight: 600; margin: 0 0 10px; }
 .s7-list { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
 .s7-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
-.s7-when { font-size: 12px; color: var(--ink-3); }
-.s7-clear { font-size: 12px; }
+.s7-when { font-size: 13px; color: var(--ink-3); }
+.s7-clear { font-size: 13px; }
 .s7-strip .s7-row-l { color: var(--accent-2); font-size: 15px; align-self: center; }
 /* แถบเครื่องมือใต้ชื่อหัวข้อ */
 .s7-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 7px; }
@@ -4083,26 +4145,26 @@ details.cr-miss { border-left: 3px solid var(--crit); }
   background: var(--ink); color: var(--panel); padding: 10px 16px; border-radius: 8px; font-size: 14px; line-height: 1.45;
   box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
 #s7toast.on { opacity: 1; transform: translate(-50%, 0); }
-.s7-rep { font-size: 12.5px; }
+.s7-rep { font-size: 13px; }
 @media (max-width: 900px) { #s7toast { bottom: 84px; } }
 /* บันทึกส่วนตัวท้ายหัวข้อ */
 #view .mynote { margin: 18px 0 4px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 0 12px; }
 #view .mynote > summary { cursor: pointer; padding: 10px 0; font-size: 14px; font-weight: 600; color: var(--ink-2); }
 #view .mynote > summary .mn-st { font-weight: 400; color: var(--accent); }
-#view .mynote label { display: block; font-size: 12px; color: var(--ink-3); margin: 0 0 6px; }
+#view .mynote label { display: block; font-size: 13px; color: var(--ink-3); margin: 0 0 6px; }
 #view .mynote textarea { display: block; width: 100%; box-sizing: border-box; min-height: 90px; resize: vertical; margin: 0 0 4px;
   font: 14px/1.6 "IBM Plex Sans", "IBM Plex Sans Thai", sans-serif; color: var(--ink); background: var(--panel-2);
   border: 1px solid var(--line-2); border-radius: var(--radius); padding: 8px 10px; }
 #view .mynote textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
-#view .mynote .mn-saved { display: block; min-height: 18px; font-size: 12px; color: var(--ink-3); padding-bottom: 8px; }
+#view .mynote .mn-saved { display: block; min-height: 18px; font-size: 13px; color: var(--ink-3); padding-bottom: 8px; }
 .s7-notes li { display: grid; grid-template-columns: auto 1fr; align-items: center; }
 .s7-notes li p { grid-column: 1 / -1; margin: 2px 0 6px; font-size: 13px; color: var(--ink-2); white-space: pre-wrap; overflow-wrap: anywhere; }
 /* ป้ายสถานะเนื้อหา (ข้อ 7) */
 .s7-st { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-right: 4px; max-width: 100%; }
-.s7-badge { font-size: 12px; line-height: 1.3; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2); background: var(--panel-2); }
+.s7-badge { font-size: 13px; line-height: 1.3; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2); background: var(--panel-2); }
 .s7-st.ok .s7-badge { color: var(--ok); border-color: var(--ok); background: var(--panel); }
 .s7-st.wip .s7-badge { color: var(--accent-2); border-color: var(--accent-2); background: var(--wash-2); }
-.s7-src { font-size: 12px; color: var(--ink-3); overflow-wrap: anywhere; }
+.s7-src { font-size: 13px; color: var(--ink-3); overflow-wrap: anywhere; }
 @media print { .s7-b, #s7toast, .s7-strip, #view .rel, #view .mynote:not([open]) { display: none !important; } }
 /* ===== SLOT S7 END ===== */
 /* ===== SLOT S8 BEGIN ===== */
@@ -4118,7 +4180,7 @@ details.cr-miss { border-left: 3px solid var(--crit); }
 .s8card { margin-top: 18px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); max-width: 70ch; }
 .s8card h3 { margin: 0 0 6px; font-size: 15px; }
 .s8card p { margin: 0 0 12px; color: var(--ink-2); font-size: 13.5px; line-height: 1.6; }
-.s8card .s8m { font-size: 12.5px; color: var(--ink-3); }
+.s8card .s8m { font-size: 13px; color: var(--ink-3); }
 .s8card .qbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .s8card .s8warn { color: var(--crit); }
 .s8card ul.s8list { margin: 0 0 12px; padding-left: 20px; font-size: 13.5px; color: var(--ink-2); }
@@ -4163,7 +4225,7 @@ details.cr-miss { border-left: 3px solid var(--crit); }
 }
 .lay-pick button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--panel); }
 .lay-pick button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.lay-leg { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-left: auto; font: 500 12.5px/1.6 var(--s2-thai); color: var(--ink-3); }
+.lay-leg { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-left: auto; font: 500 13px/1.6 var(--s2-thai); color: var(--ink-3); }
 .lay-leg span { display: inline-flex; align-items: center; gap: 5px; }
 .lay-leg i { width: 11px; height: 11px; border-radius: 3px; }
 .lay-leg .k-e { background: var(--s2-sum); }
@@ -4194,14 +4256,14 @@ html[data-layer="exam"] .lay-on .vh-case { display: none; }
 }
 :root[data-theme="dark"] .std2 .vh-case { --case-su: #F0897A; --case-ax: #8BB2EC; }
 .std2 .vh-case::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--lay-fun, #9C5607); }
-.vh-case .case-k { font: 600 12.5px/1.5 var(--s2-thai); color: var(--lay-fun, #9C5607); }
+.vh-case .case-k { font: 600 13px/1.5 var(--s2-thai); color: var(--lay-fun, #9C5607); }
 .vh-case h4 { margin: 2px 0 12px; font: 600 19px/1.4 var(--s2-sans); color: var(--ink); }
 .case-f { display: grid; gap: 8px; margin: 0 0 14px; }
 .case-fr { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; font: 500 13.5px/1.4 var(--s2-thai); color: var(--ink-2); }
 .case-fv { font: 500 13px/1.4 var(--s2-mono); }
 .case-b { grid-column: 1 / -1; display: block; height: 9px; border-radius: 3px; overflow: hidden; background: var(--case-ax); }
 .case-b i { display: block; height: 100%; background: var(--case-su); }
-.case-leg { display: flex; flex-wrap: wrap; gap: 3px 14px; margin: 2px 0 0; font: 500 12.5px/1.5 var(--s2-thai); color: var(--ink-3); }
+.case-leg { display: flex; flex-wrap: wrap; gap: 3px 14px; margin: 2px 0 0; font: 500 13px/1.5 var(--s2-thai); color: var(--ink-3); }
 .case-leg span { display: inline-flex; align-items: center; gap: 5px; }
 .case-leg i { width: 11px; height: 11px; border-radius: 3px; }
 .case-leg .su { background: var(--case-su); }
@@ -4236,22 +4298,120 @@ html[data-layer="exam"] .lay-on .vh-case { display: none; }
 .vhm-say-l { display: block; font-size: 13px; font-weight: 600; color: var(--vh-acc); }
 .vhm-say p { margin: 2px 0 6px; font-size: 16px; line-height: 1.55; font-weight: 500; }
 /* ===== SLOT S10 END ===== */
+/* ===== SLOT S11 BEGIN ===== */
+/* หัวหัวข้อ STD2 ไม่พิมพ์ชื่อและคำแปลซ้ำกับหัวของแอป — JS ช่อง S11 ใส่ .s11-keep ให้ชื่อที่ต่างจากป้ายสารบัญ
+   เบราว์เซอร์ที่ไม่รู้จัก :has() ข้ามกฎที่สอง = คำแปลขึ้นสองที่เหมือนเดิม */
+section.topic > .tbody > .std2 > .sec-h[id$="-top"] > .sec-t:not(.s11-keep) { display: none; }
+section.topic:not(.closed):has(> .tbody > .std2 > .sec-h[id$="-top"] > .sec-th) > .topic-head .th { display: none; }   /* ย่อหัวข้ออยู่ = ส่วนหัวในเนื้อหาไม่แสดง → คืนคำแปลบนหัวแอป */
+html[data-layer="risk"] section.topic:not(.closed):has(> .tbody > .std2.lay-on > .sec-h[id$="-top"] > .sec-th) > .topic-head .th { display: block; }   /* ชั้น «จุดเสี่ยงสอบ» ของ ВИ/История ซ่อน .sec-th */
+/* ===== SLOT S11 END ===== */
+/* ===== SLOT S12 BEGIN ===== */
+/* S12 · สีพื้นหน้าจอ — ปุ่มและการบันทึกอยู่ในช่อง S12 ของ app.js (การ์ดใช้ .s8card + button.on เดิม ไม่มี CSS ของตัวเอง)
+   color-scheme ตามธีมอยู่บรรทัดแรกของไฟล์ · ที่นี่: รูปจากสไลด์นอก .std2 (กล่อง .fw พื้นขาวล้วนในบล็อกของแต่ละวิชา) หรี่ลงเท่ากับใน .std2 เมื่อพื้นมืด */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ifig .fw { filter: brightness(.9); } }
+:root[data-theme="dark"] .ifig .fw { filter: brightness(.9); }
+/* หัวข้อรูปแบบเดิม (ไม่ใช่ STD2 · .tbody.s2-legacy — ช่อง S2 ใส่คลาสตอนเติมหัวข้อครบ) ในฉบับเต็ม: ข้อความหลักใช้ --ink เหมือน STD2
+   · เฉพาะหัวข้อที่หัวมีปุ่ม ✓ (.topic-check) = ฉบับเต็ม — บล็อกสรุปคงเดิม · #/cram ไม่มี .tbody · @media screen = การพิมพ์เหมือนเดิม
+   · ความจำเพาะ (0,1,1) เท่ากับ .topic p / .topic ul ที่มาก่อน — กฎของวิชาที่ตั้งสีเอง (.suka .fignote ฯลฯ) ยังชนะ · p.src คงสีเดิม
+   · เบราว์เซอร์ที่ไม่รู้จัก :has() ข้ามกฎนี้ = หน้าตาเดิม */
+@media screen {
+  :where(section.topic:has(> .topic-head > .topic-check) > .tbody).s2-legacy :is(p, ul):where(:not(.src)) { color: inherit; }
+}
+/* S12 · เป้าสัมผัส: ทุกปุ่มที่นิ้วต้องกดมีพื้นที่รับอย่างน้อย 44 × 44 px บนจอสัมผัส (pointer: coarse) — CSS ล้วน ไม่มีโค้ดใน app.js
+   ใช้ตัวเลือกเดียวกับกฎเดิม (อยู่หลังสุดจึงทับ) · «โต» เมื่อมีที่ว่าง · «::after» ขยายเฉพาะพื้นที่รับนิ้วเมื่อแถวแน่นหรืออยู่ในหัวหน้าวิชา (ขนาดที่เห็นเท่าเดิม)
+   ไม่แตะโดยตั้งใจ: ลิงก์และปุ่ม data-jump2 ที่อยู่ในประโยค · .topbar (ความสูงผูกกับ top ของ .topic-nav) · #bbar (เกิน 44 อยู่แล้ว) · เมนูซ้ายและสารบัญของจอกว้าง · จุดบนเส้นเวลาของแผนที่ · ชิป .ih-chipb
+   ทับกฎในบล็อกที่ประกอบอัตโนมัติ (ต้นฉบับใน _work/ ยังเป็นค่าเดิม): .std2 .demo-head button · .vhist .demo-head button · .std2 .anim-dots button (+ ::after) · .std2 .demo .demo-description summary · .vhist details.qa summary · .vhm-ctl button · .vhm-forces summary · .vhq-opts/.vhq-btns · .vhr-eras · .ih-btn · .ih-quiz .opts button · .ih-dsel
+   ปุ่ม .s6-cram ใช้แอตทริบิวต์ hidden — กฎ display ข้างล่างจึงต้องมี :not([hidden]) */
+@media (pointer: coarse) {
+  /* 1 · พื้น: ปุ่ม ช่องเลือก ช่องวันที่ของหน้า (นอกแบบจำลอง) — ความจำเพาะ 0 กฎที่ตั้ง min-height/min-width เองจึงต้องอยู่ในข้อ 2 */
+  :where(#view) :where(button, select, input[type="date"]):where(:not([data-demo] *, [data-jump2], .toc *, .marg *, .fold, .s7-b, .crumb *, .offl *)) { min-height: 44px; min-width: 44px; }
+  .btn { padding-top: 11px; padding-bottom: 11px; }
+
+  /* 2 · โต: กฎเดิมตั้งขนาดไว้ต่ำกว่า 44 หรือเป็นลิงก์/ป้ายที่ไม่ใช่ปุ่ม */
+  .topic-nav button, .say-btn, .tend-chk, .s5-subjs button, .s5-ns button, .s3-offl .acts button, #view .demo-fail button,
+  .ts-weak .weak button, .ts-weak .go, .s2-more a, .s2-glist a, .s2-filt label, .s5-chk, .cram .std2 details.qa > summary { min-height: 44px; }
+  .say-btn, .mysem button { min-width: 44px; }
+  .s2-glist a { align-items: center; }
+  .s5-go a:not(.btn), .s6-cram:not([hidden]), .s6-oral { display: inline-flex; align-items: center; min-height: 44px; }
+  .topic-check, #topBtn, .ts-x { width: 44px; height: 44px; }
+  html.read-mode #readExit { height: 44px; min-width: 44px; }
+  .g-grid .tick { width: 44px; height: 44px; top: 4px; right: 4px; }
+  .g-grid .bmark { width: 44px; height: 44px; top: 4px; right: 50px; }
+  .g-grid .card .ru { padding-right: 96px; }
+  button.chip { padding-top: 10px; padding-bottom: 10px; }                 /* 22 + 20 + 2 = 44 · คงแนว baseline ของเลขกับชื่อ */
+  #view .rel a.chip, .s7-strip a.chip, .s7-card a.chip, .s6-go, .s6-dl a, .sx .sx-gl { padding-top: 12px; padding-bottom: 12px; }
+  .s6-chip, .tend-pr, #view .mynote > summary, .vhm-forces summary { padding-top: 11px; padding-bottom: 11px; }
+
+  /* 3 · ขยายเฉพาะพื้นที่รับนิ้ว (::after โปร่งใส) — พื้นที่รับไม่ทับกล่องที่เห็นของปุ่มข้างเคียง */
+  .crumb button, .crumb a, .topic-head .fold, .s7-b, .offl button, #s8bar button, .s2-semline a, a.year-note, .ts-stat a,
+  .s5-foot a, .s5-see a, .s2-prow .nm a, .s3-offl li > a, .cr-ha a, .cr-more, .std2 .anim-dots button { position: relative; }
+  .crumb button::after, .crumb a::after, .topic-head .fold::after, .s7-b::after, .offl button::after, #s8bar button::after,
+  .s2-semline a::after, a.year-note::after, .ts-stat a::after, .s5-foot a::after, .s5-see a::after, .s2-prow .nm a::after,
+  .s3-offl li > a::after, .cr-ha a::after, .cr-more::after, .std2 .anim-dots button::after { content: ""; position: absolute; inset: -12px -6px; }
+  .s2-semline a::after, .s2-prow .nm a::after { inset: -13px -6px; }       /* ลิงก์ในบรรทัดสูง 18 px → 44 */
+  .topic-head .fold::after { inset: calc((100% - 44px) / 2); }             /* 44 × 44 กึ่งกลางปุ่ม ไม่ว่าปุ่มกว้าง 27 หรือ 32 */
+  .s7-bar { column-gap: 8px; }                                             /* ปุ่ม 36 + ช่องไฟ 8 = ระยะ 44 → พื้นที่รับ 44 × 44 ชิดกันพอดี */
+  .s7-b::after { inset: calc((100% - 44px) / 2) -4px; }
+  .offl button::after { inset: calc((100% - 44px) / 2) -3px; }
+  .s7-mini::after { inset: calc((100% - 44px) / 2) -7px; }                 /* ใน .demo-head ระยะถึงปุ่มข้างเคียง 14 px (gap 10 + margin 4) */
+  #s8bar button::after { inset: -9px -5px; }
+  a.year-note::after { inset: -18px -6px -6px; }                          /* ใต้ลิงก์ 6 px คือแถวชิป */
+  .std2 .anim-dots button::after { inset: calc((100% - 44px) / 2) -3.5px; }   /* ช่องไฟระหว่างจุด 5–6 px จึงกว้างได้แค่ราว 41 px · ปุ่ม «ย้อน/ถัดไป» สูง 44 อยู่แล้ว */
+  /* summary แบบเดิม (นอก .std2): พื้นที่รับคลุมขอบในของกล่อง · อยู่ชั้นล่างสุดของ summary เอง ปุ่ม ⧉ ข้างในจึงยังกดได้ */
+  details:is(.ex, .qa):not(.std2 *) > summary { position: relative; z-index: 0; }
+  details:is(.ex, .qa):not(.std2 *) > summary::after { content: ""; position: absolute; z-index: -1; inset: -11px -15px; }
+
+  /* 4 · ในแบบจำลอง */
+  .demo-head button, .std2 .demo-head button, .vhm-ctl button, .vhm-mode, .vhq-opts button, .vhq-btns button, .vhr-eras button,
+  .ih-btn:not(.ih-chipb), .ih-quiz .opts button, #view .ih-dsel { min-height: 44px; }
+  .vhm-ctl button { min-width: 44px; }
+  .demo-description summary { margin: -11px -16px; padding: 11px 16px; }   /* พื้นที่รับเต็มกล่อง ตำแหน่งข้อความเท่าเดิม */
+  /* แถบเลื่อน: จุดจับ 14 → 24 px · ไม่ขยายความสูงของแถบ (แตะโดนตอนเลื่อนหน้าแล้วค่าเปลี่ยน) */
+  input[type="range"]::-webkit-slider-thumb { width: 24px; height: 24px; margin-top: -10.5px; }
+  input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; }
+}
+/* S12 · ขัดเกลาโครงเดิม — อักษรขั้นต่ำ 13 px ของบล็อกที่ประกอบอัตโนมัติ (บล็อก v4 · ВИ · STD2 · История แก้ในบล็อกไม่ได้ จึงทับจากช่องนี้)
+   ตัวเลือกเดิม ความเจาะจงเท่าเดิม เปลี่ยนเฉพาะขนาดอักษร · เมื่อต้นฉบับใน _work/ ถูกแก้ให้ไม่ต่ำกว่า 13 px แล้ว ลบกฎของบล็อกนั้นออกจากช่องนี้
+   คงขนาดเดิมโดยตั้งใจ: ตัวห้อย ตัวยก สูตร · เลขและเครื่องหมายในวงหรือป้ายขนาดตายตัว · รหัสประดับของ STD2 · สเกลเวลาของแผนที่ ВИ · ข้อความบน canvas และ SVG */
+/* บล็อก v4: สารบัญและแถบข้างบนจอกว้าง (.marg .mcard … = ไม่ทับขนาด 13.5 px ของรายการเดียวกันในสารบัญแบบแผ่น) */
+.toc-h, .toc-now, .toc-cur, .toc-kv, .toc-acts button, .toc-g, .toc-it .t, .toc-subs button, .toc-np button, .toc-np button small,
+.marg, .mcard-l, .mcard-now, .mcard-sub, .mcard .tm i, .mcard .chips2 span, .mcard button.go, .marg .mcard .weak button, .mcard .weak button i { font-size: 13px; }
+.toc-kv { flex-wrap: wrap; }
+.toc-kv span { white-space: nowrap; }
+.toc-acts button { flex: 1 1 auto; }
+/* ВИ */
+.vhist .sec-tag, .vhist .eq .n, .vhist .call .lbl, .vhist thead th, .vhist td.eq-cell, .vhist .lec, .vhist .qa-group > .gh, .vhist .prob > .ph .pn,
+.vhist .litem .lm, .vhist .ifig figcaption, .vhist .ifig figcaption b, .vhist .ifig figcaption span, .vhist .demo-head button,
+.vhist .vh-chain > div > span:first-child, .vhist .tag, .vhist .vh-say .lbl, .vhist p.src,
+.vhm-lbl, .vhm-cd, .vhm-tag, .vhm-srcl, .vhm-leg, .vhm-leg .vhm-src, .vhm-forces th, .vhm-tn,
+.vhq-lbl, .vhq-n, .vhx-l, .vhr .vhm-lbl, .vhr-eras button, .vhr-l { font-size: 13px; }
+/* STD2 */
+.std2 .ed, .std2 .chip, .std2 .tg, .std2 .tmap .tm-n, .std2 .lead::before, .std2 .ru-l, .std2 .eq-n, .std2 .deep-l,
+.std2 .sub:not(.prac) > .lead::after, .std2 .sub:not(.prac) > .k-exp::after, .std2 .sub:not(.prac) > details.deep::after,
+.std2 .tip-l, .std2 .add-l, .std2 .srcnote-l, .std2 .trap-l, .std2 .ans-l, .std2 .al-tag, .std2 .ft-tag, .std2 .ifig figcaption b,
+.std2 .prob .pn, .std2 .prob .given-l, .std2 .ansline .ans-k, .std2 details.qa > summary::after, .std2 .qa-n,
+.std2 .anim-k, .std2 .anim-leg, .std2 .nk, .std2 .nv .src-note, .std2 .anim-fc, .std2 .demo-head .lbl, .std2 .demo .legend, .std2 .demo .ctl label b { font-size: 13px; }
+.std2 .chip { white-space: normal; }
+.std2 .eq-n { max-width: 50%; white-space: normal; }
+.std2 .tg { overflow-wrap: anywhere; }                 /* ป้ายเลขส่วนแบบ «2.4–2.5» ในคอลัมน์ 40–50 px (#/cram · กับดักข้อสอบ) */
+/* История */
+.ih-lbl, .ih-src, .ih-tag, .ih-legend, .ih-legend .nbt i, .ih-hint, .ih-era, .ih-dera, .ih-drow .nm small, .ih-drow .yr, .ih-col h6,
+.ih-node small, .ih-node .g, .ih-chipb, .ih-axis, .ih-specrow .nm small, .ih-specrow.intl .nm b::after, .ih-ql, .ih-xcut .xt, .ih-xcut .xband,
+.ih-xe, .ih-xcut .xnone, .ih-chip, .ih-ladder > div, .ih-say .ih-btn, .ih-say .msg, .ih-tip, .ih-tip .ih-tt, .ih-dmeta { font-size: 13px; }
+.ih-legend span i { font-size: inherit; }
+.ih-chip { overflow-wrap: anywhere; }
+/* ความยาวบรรทัดของ STD2 บนจอกว้าง: ย่อหน้านอกการ์ดย่อยและคำตอบในการ์ดฝึกสอบเคยยาวถึง 87ch → ไม่เกิน 72ch เท่าข้อความในการ์ด
+   ไม่แตะกล่องที่มีคลาส ตาราง และแบบจำลอง · ch คิดจากอักษรของย่อหน้าเอง ความกว้างของ container ไม่เปลี่ยน */
+.std2 p:not([class]), .std2 > :is(ul, ol):not([class]) { max-width: 72ch; }
+.std2 :is(td, th, [data-demo]) p:not([class]) { max-width: none; }
+/* ===== SLOT S12 END ===== */
 /* ===== SLOTS END ===== */
 /* ===== v6 (S9 ปิดรุ่น): ประสานของจากหลายช่องบนจอเดียวกัน — แก้ตรงได้ ===== */
-/* หัวหน้าวิชาบนจอ ≤ 600 px: ช่องวันสอบ + แผนวันนี้ของ S6 พับอยู่ใน ▾ «ครบกำหนดทวน» (ป้าย «อีก N วัน» อยู่ในแถวแรกแทน)
-   ข้อความอธิบายปุ่มเก็บออฟไลน์ (S3) ซ่อนจนกดปุ่ม — เดิมแถวของ S3/S5/S6 ดันแถบสลับโหมดและหัวข้อแรกลงใต้แถบล่าง */
-.s6-left-m, .s6-set { display: none; }
-.s6-set { font-size: 12.5px; }
-@media (max-width: 600px), (max-width: 900px) and (max-height: 500px) {          /* มือถือแนวตั้ง + แนวนอน */
-  .s6-head:not(.open) .s6-ex, .s6-head:not(.open) .s6-plan { display: none; }
-  .s6-head:not(.open) .s6-left-m, .s6-head:not(.open) .s6-set { display: inline-block; }   /* «อีก N วัน» หรือ «ตั้งวันสอบ» (เปิด ▾ แล้วโฟกัสช่องวันที่) */
-  .s6-head { margin-top: 8px; }
-  .offl .m.hint { display: none; }
-}
+/* หัวหน้าวิชา: ของรองของ S3/S6 (วันสอบ · แผนวันนี้ · คืนก่อนสอบ · ออฟไลน์) อยู่ใน <details class="s6-head"> «เครื่องมือก่อนสอบ» ทุกขนาดจอ (ช่อง S6) — ที่นี่ไม่มีกฎพับเฉพาะจอแคบแล้ว */
 /* แถบ «ออฟไลน์» (S3): เม็ดเล็กมุมซ้ายล่าง — เดิมเต็มความกว้างบนสุด z 80 ทับช่องค้นหา ชิปหัวข้อ และปุ่มของเมนูซ้าย */
 #netbar {
   left: 16px; right: auto; top: auto; bottom: calc(16px + env(safe-area-inset-bottom));
-  max-width: calc(100vw - 92px); padding: 6px 12px; border-radius: 12px; text-align: left; font-size: 12.5px; box-shadow: var(--shadow);
+  max-width: calc(100vw - 92px); padding: 6px 12px; border-radius: 12px; text-align: left; font-size: 13px; box-shadow: var(--shadow);
   color: var(--panel);                                 /* ตัดกับ --accent-2 ทั้งสองธีม (ขาวบนส้มสว่างของธีมมืดได้แค่ 2.2:1) */
 }
 html.read-mode #netbar { bottom: calc(76px + env(safe-area-inset-bottom)); }          /* เหนือปุ่มออกจากโหมดอ่าน (จอคอม) */
@@ -4268,9 +4428,10 @@ html.read-mode #netbar { bottom: calc(76px + env(safe-area-inset-bottom)); }    
   html.read-mode body:has(#s8bar) #readExit { bottom: calc(212px + env(safe-area-inset-bottom)); }
 }
 /* summary ของ details.qa / .ex แบบเดิมเป็น flex ไม่ตัดแถว — คำถามยาว + ป้าย .extag + ปุ่ม ⧉ (S7) ล้นจอ 360 px (tau-s4 №22 · 8 ต.ค. 2026)
-   จอแคบ: ป้ายย่อเป็น «…» เฉพาะเมื่อข้อความหดจนสุดแล้วยังไม่พอ (flex-shrink เล็กมาก = ข้อความหดก่อน) */
+   จอแคบ: ป้ายหดพร้อมข้อความแล้วย่อเป็น «…» · flex-shrink ต้องรวมกันไม่น้อยกว่า 1 — เดิมใช้ 0.01 ซึ่งตามสเปก flexbox ทำให้ส่วนที่ล้นถูกแบ่งให้หดแค่ 1 %
+   (ผลรวม flex-shrink ของรายการที่ยังหดได้ < 1 → พื้นที่ที่ต้องหดคูณด้วยผลรวมนั้น) ใช้ได้เพียงเพราะป้ายเคยเล็ก 10 px · ป้าย 13 px ล้นจอ 17 px (15 พ.ย. 2026) */
 @media (max-width: 600px) {
-  details.ex > summary .extag, details.qa > summary .extag { flex: 0 0.01 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  details.ex > summary .extag, details.qa > summary .extag { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 /* หน้าวิชาคุมตำแหน่งที่อ่านเอง (router: pinKeep) — ปิด scroll anchoring ของเบราว์เซอร์ ไม่งั้นชดเชยซ้ำ
    (Chromium ไม่ปรับเมื่อเนื้อหาที่เติมด้านบนมี <details> ปิดอยู่ใน .std2 ซึ่งเป็น container · และงดปรับตอนเปลี่ยนขนาดจอ) */

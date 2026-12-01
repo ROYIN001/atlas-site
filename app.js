@@ -949,7 +949,7 @@ function FIGS_LOAD() {
    จัดการแคชเอง — หน้าเว็บจึงเบาและเพิ่มวิชาได้ไม่จำกัด                  */
 // Keep lesson and search data aligned with this application release.
 // DATA_VERSION เขียนโดย python src/build_data.py (hash ของ app.js + app.css + manifest) — ห้ามแก้มือ
-const DATA_VERSION = "1f36817d20";
+const DATA_VERSION = "a966808f7b";
 const DBCACHE = new Map();             // เรียงจากใช้ล่าสุดไปเก่าสุด (ลบแล้วใส่ใหม่ทุกครั้งที่ใช้)
 const DB_KEEP = 40;                    // หัวข้อ (data/t) ที่เก็บในหน่วยความจำ — มือถือแรมน้อยเปิดหลายวิชาในเซสชันเดียว
 let DB_FAILED = false;
@@ -7753,7 +7753,7 @@ window.TEDEMOS = window.TEDEMOS || {};
     for (let i = 0; i < bs.length; i++) {
       const on = !!isOn(bs[i].textContent.trim());
       bs[i].style.cssText =
-        "font:500 11px " + MONO + ";padding:3px 8px;margin:0;border-radius:4px;cursor:pointer;line-height:1.25;" +
+        "font:500 13px " + MONO + ";padding:3px 8px;margin:0;border-radius:4px;cursor:pointer;line-height:1.25;" +
         "border:1px solid " + (on ? CV("--accent") : CV("--line-2")) + ";" +
         "background:" + (on ? CV("--wash") : CV("--panel")) + ";" +
         "color:" + (on ? CV("--accent") : CV("--ink-2")) + ";";
@@ -54372,6 +54372,7 @@ function pct(keys) {
   if (!keys.length) return 0;
   return Math.round(100 * keys.filter(k => DONE.has(k)).length / keys.length);
 }
+const readTxt = keys => "อ่านแล้ว " + keys.filter(k => DONE.has(k)).length + " จาก " + keys.length + " หัวข้อ";   // ป้ายใต้แถบความคืบหน้าบนหัวหน้าวิชา (renderSubject · toggleKey)
 function syncProgress() {
   const p = Math.round(100 * DONE.size / TOTAL);
   document.getElementById("allBar").style.width = p + "%";
@@ -54389,7 +54390,11 @@ function toggleKey(k, el, cls) {
   if (el) el.classList.toggle(cls || "done", DONE.has(k));
   syncProgress();
   const bar = document.querySelector(".subj-bar-active");
-  if (bar) bar.style.width = pct(subjKeys(ALL_SUBJ.find(s => s.id === state.id))) + "%";
+  if (bar) {
+    const ks = subjKeys(ALL_SUBJ.find(s => s.id === state.id)), t = document.querySelector(".subj-prog-t");
+    bar.style.width = pct(ks) + "%";
+    if (t) t.textContent = readTxt(ks);
+  }
   tocMarks();
 }
 
@@ -54701,12 +54706,10 @@ function tripHtml(tr) {
 }
 function deepCard(s, full, P) {                       // การ์ดวิชาที่มีเนื้อหาเต็มบนหน้าหลัก
   const deep = DEEP[s.id], p = pct(deep.topics.map(t => "k:" + t.id));
-  return '<a class="subj s2-dc ' + (BLKCLS[s.block] || '') + '" href="#/' + s.id + '" data-go="' + s.id + '">' +
-    '<span class="s2-dc-top"><span class="ic" aria-hidden="true">' + (ICONS[s.id] || '📘') + '</span>' +
-    '<span class="nm"><b>' + s.th + '</b><i lang="ru">' + s.ru + '</i></span>' +
-    '<span class="ringwrap"><span class="ring" style="--p:' + p + '%"></span>' + p + '%</span></span>' +
-    '<span class="s2-dc-meta">' + semTxt(s) + ' · ' + deep.topics.length + ' หัวข้อ' + (deep.summary && deep.summary.length ? ' + สรุปก่อนสอบ' : '') + '</span>' +
-    (full ? tripHtml(subjTrip(s, P)) : '') + '</a>';
+  return '<a class="subj s2-dc" href="#/' + s.id + '" data-go="' + s.id + '">' +
+    '<span class="ic" aria-hidden="true">' + (ICONS[s.id] || '📘') + '</span>' +
+    '<span class="nm"><b>' + s.th + '</b><small><span lang="ru">' + s.ru + '</span> · ' + semTxt(s) + ' · ' + deep.topics.length + ' หัวข้อ</small>' + (full ? tripHtml(subjTrip(s, P)) : '') + '</span>' +
+    '<span class="ring" role="img" aria-label="อ่านแล้ว ' + p + ' %" style="--p:' + p + '%"></span></a>';
 }
 
 function renderOverview() {
@@ -54715,23 +54718,24 @@ function renderOverview() {
   const lastT = lastS && LAST.topic && DEEP[lastS.id] ? topicsOf(lastS.id).find(t => t.id === LAST.topic) : null;
   const deepAll = SUBJECTS.filter(s => DEEP[s.id]).sort(byNum);
   const mine = deepAll.filter(s => semsOf(s).includes(cs)), rest = deepAll.filter(s => !semsOf(s).includes(cs));
+  const noSem = !MYSEM && !mine.length;             // ผู้อ่านยังไม่เลือกภาค และภาคตามแผนไม่มีวิชาเนื้อหาเต็ม → ไม่วาดกล่อง «วิชาของฉัน» ที่ว่าง
   // (1) การกระทำหลักหนึ่งอย่าง: ผู้อ่านเดิม = เรียนต่อจากที่ค้างไว้ · ผู้อ่านใหม่ = ไปเลือกวิชา
   const cta = lastS
     ? '<a class="s2-cta" id="resumeBtn" href="#/' + lastS.id + (lastT ? '/' + lastT.id : '') + '">' +
       '<span class="k">เรียนต่อ</span><span class="v"><b>' + (ICONS[lastS.id] ? ICONS[lastS.id] + ' ' : '') + lastS.th + '</b>' +
       (lastT ? '<span>' + lastT.th + '</span>' : '') + '</span><span class="go" aria-hidden="true">→</span></a>'
-    : '<a class="s2-cta" href="#/subjects"><span class="k">เริ่มต้น</span><span class="v"><b>เลือกวิชาเพื่อเริ่มเรียน</b>' +
-      '<span>' + deepAll.length + ' วิชามีเนื้อหาเต็มพร้อมแบบจำลองโต้ตอบ</span></span><span class="go" aria-hidden="true">→</span></a>';
+    : '<a class="s2-cta" href="#/subjects"><span class="k">เริ่มต้น</span><span class="v"><b>เลือกวิชาแล้วเริ่มอ่านได้เลย</b>' +
+      '<span>' + deepAll.length + ' วิชา · แบบจำลองโต้ตอบ · แบบฝึกก่อนสอบ</span></span><span class="go" aria-hidden="true">→</span></a>';
   let h = '<div class="wrap wide s2-home"><div class="page-head hero s2-hero">' +
     '<p class="eyebrow">ВКА имени А.Ф. Можайского · СУЛА</p>' +
     '<h1 class="page-title">Атлас курса</h1>' +
     '<div class="page-title-th">คลังความรู้ทุกวิชาในหลักสูตร — เนื้อหา แบบจำลองโต้ตอบ และแบบฝึก</div>' +
     cta +
-    '<p class="s2-semline">ภาค ' + cs + (MYSEM ? '' : ' <span>(ตามแผนของผู้เรียบเรียง)</span>') +
-    ' · <a href="#/subjects">เปลี่ยน</a></p></div>';
+    '<p class="s2-semline">' + (noSem ? 'ภาคเรียนของฉัน: ยังไม่ได้เลือก · <a href="#/subjects">เลือกภาค</a>'
+      : 'ภาค ' + cs + (MYSEM ? '' : ' <span>(ตามแผนของผู้เรียบเรียง)</span>') + ' · <a href="#/subjects">เปลี่ยน</a>') + '</p></div>';
   h += HOOKS.render("overview-top", {});
   // (3) วิชาของฉัน = วิชาที่มีเนื้อหาเต็มในภาคของผู้อ่าน แล้ววิชาที่มีเนื้อหาเต็มที่เหลือ
-  h += '<section class="s2-sec" id="s2-mine" aria-labelledby="s2MineH"><div class="nowhead"><h2 id="s2MineH">วิชาของฉัน · ภาค ' + cs + '</h2>' +
+  if (!noSem) h += '<section class="s2-sec" id="s2-mine" aria-labelledby="s2MineH"><div class="nowhead"><h2 id="s2MineH">วิชาของฉัน · ภาค ' + cs + '</h2>' +
     '<span class="year-note">' + (mine.length ? mine.length + ' วิชามีเนื้อหาเต็ม' : '') + '</span></div>' +
     (mine.length ? '<div class="subj-grid s2-grid">' + mine.map(s => deepCard(s, true, P)).join("") + '</div>'
       : '<p class="s2-empty">ภาค ' + cs + ' ยังไม่มีวิชาที่เรียบเรียงเนื้อหาเต็ม — เลือกจากวิชาด้านล่าง หรือ <a href="#/subjects">ดูทุกวิชาในหลักสูตร</a></p>') +
@@ -54876,20 +54880,16 @@ function renderSubject() {
   if (SUB_IO) { SUB_IO.disconnect(); SUB_IO = null; }
   const s = ALL_SUBJ.find(x => x.id === state.id);
   const deep = DEEP[s.id];
-  const y = yearOf(s), st = statusOf(s);
+  const y = yearOf(s);
   let h = (deep ? '<div class="sgrid">' : '') + '<div class="wrap' + (deep ? ' hastoc' : '') + '">' +
-    '<nav class="crumb"><button data-crumb-home>ภาพรวมหลักสูตร</button><span>›</span>' +
-    (semsOf(s).length ? '<span>ชั้นปีที่ ' + y.year + ' · ' + semTxt(s) + '</span><span>›</span>' : '') +
-    '<b>' + s.th + '</b></nav>' +
-    '<div class="page-head">' +
-    '<p class="eyebrow">№ ' + s.n + ' · ' + (semsOf(s).length ? 'ชั้นปีที่ ' + y.year + ' · ' + semTxt(s) + ' · ' + STATUS_TH[st] : 'ยังไม่ระบุภาคเรียน') +
-    ' · ' + s.block + ' ' + BLOCKS[s.block] + (deep ? ' · เนื้อหาเต็ม' : ' · โครงร่าง') + '</p>' +
+    '<nav class="crumb" aria-label="ตำแหน่ง"><a href="#/">‹ หน้าหลัก</a></nav>' +
+    '<div class="page-head subj-head">' +
+    '<p class="eyebrow">' + (semsOf(s).length ? 'ชั้นปีที่ ' + y.year + ' · ' + semTxt(s) : 'ยังไม่ระบุภาคเรียน') + ' · ' + fmtZe(s.ze) + ' з.е.</p>' +
     '<h1 class="page-title">' + (ICONS[s.id] ? '<span class="ticon">' + ICONS[s.id] + '</span>' : '') + s.ru + '</h1>' +
-    '<div class="page-title-th">' + s.th + ' · <span class="m">' + fmtZe(s.ze) + ' з.е. ≈ ' + Math.round(s.ze * PROGRAM.zeHour) + ' ак. ч.</span></div>' +
+    '<div class="page-title-th">' + s.th + '</div>' +
     '<p class="lede">' + (deep ? deep.lede : s.desc) + '</p>' +
-    '<div style="margin-top:16px"><span class="track" style="width:180px;display:inline-block;vertical-align:middle"><span class="subj-bar-active" style="width:' + pct(subjKeys(s)) + '%"></span></span> <span class="m" style="font-size:11px;color:var(--ink-3)">ทำเครื่องหมายทบทวนแล้ว ' + pct(subjKeys(s)) + '%</span></div>' +
+    '<div class="subj-prog"><span class="track"><span class="subj-bar-active" style="width:' + pct(subjKeys(s)) + '%"></span></span><span class="subj-prog-t">' + readTxt(subjKeys(s)) + '</span></div>' +
     (deep ? '<div class="offl" id="offl"></div>' : '') +
-    '<p class="m">สถานะภาคเรียนอิงแผนการเรียน ส่วนเปอร์เซ็นต์อิงการทำเครื่องหมายของคุณในเครื่องนี้ ไม่ใช่ผลสอบหรือการประเมินความเข้าใจ</p>' +
     '</div>';
   const modeNow = deep && deep.summary && deep.summary.length ? MODE : "full";
   h += HOOKS.render("subject-head", { s, deep, mode: modeNow });
@@ -54899,11 +54899,8 @@ function renderSubject() {
     const mode = hasSum ? MODE : "full";
     if (hasSum) {
       h += '<div class="modebar">' +
-        '<button data-mode="sum" class="' + (mode === "sum" ? "on" : "") + '">สรุปทบทวน</button>' +
-        '<button data-mode="full" class="' + (mode === "full" ? "on" : "") + '">ฉบับเต็ม</button></div>' +
-        '<p class="modehint">' + (mode === "sum"
-          ? "หน้าเดียวจบก่อนสอบ — นิยาม สูตร แผนภาพ และคำถามที่ออกบ่อย"
-          : "ฉบับเรียนจริง — อธิบายทีละหัวข้อ พร้อมที่มาของสูตร แบบจำลอง และแบบฝึกหัดมีเฉลย") + '</p>';
+        '<button data-mode="sum" class="' + (mode === "sum" ? "on" : "") + '" title="หน้าเดียวจบก่อนสอบ — นิยาม สูตร แผนภาพ และคำถามที่ออกบ่อย">สรุปทบทวน</button>' +
+        '<button data-mode="full" class="' + (mode === "full" ? "on" : "") + '" title="ฉบับเรียนจริง — อธิบายทีละหัวข้อ พร้อมที่มาของสูตร แบบจำลอง และแบบฝึกหัดมีเฉลย">ฉบับเต็ม</button></div>';
     }
     if (mode === "sum") {
       h += '<div class="topic-nav">' + deep.summary.map((t, i) => '<button data-jump="' + t.id + '">' + t.th + '</button>').join("") + '</div>';
@@ -54953,8 +54950,6 @@ function renderSubject() {
   view.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => go({ v: "subject", id: b.dataset.go })));
   view.querySelectorAll("[data-jump]").forEach(b => b.addEventListener("click", () => navTopic(b.dataset.jump)));
   view.querySelectorAll("[data-toc]").forEach(b => b.addEventListener("click", () => navTopic(b.dataset.toc)));
-  const ch = view.querySelector("[data-crumb-home]");
-  if (ch) ch.addEventListener("click", () => go({ v: "overview" }));
   view.querySelectorAll("section.topic .topic-head").forEach(hd => hd.addEventListener("click", e => {
     if (e.target.closest(".topic-check")) return;
     setFold(hd.parentElement, hd.parentElement.classList.contains("closed"));
@@ -55374,7 +55369,7 @@ function routeOnly(st) {
   return r;
 }
 function pageTitle(st) {
-  const base = "Study Program";
+  const base = "Атлас курса";
   if (st.v === "subject") {
     const s = ALL_SUBJ.find(x => x.id === st.id);
     const t = st.topic && topicsOf(st.id).find(x => x.id === st.topic);
@@ -55599,7 +55594,7 @@ function go(st, opt) {
       MODE = st.mode || modePref();
     }
   }
-  if (st.v === "glossary") { if (st.q !== undefined) searchEl.value = st.q; else if (searchEl.value.trim()) st.q = searchEl.value.trim(); }
+  if (st.v === "glossary") searchEl.value = st.q || "";   // ช่องค้นหาคือตัวกรองของหน้านี้ · ลิงก์ #/glossary เปล่า = ไม่กรอง (เดิมคำค้นที่ค้างในช่องกลายเป็นตัวกรองเอง)
   if (st.v === "search" && (opt.pop || opt.init)) searchEl.value = st.q;
   state = st;
   clearDemos();
@@ -55887,7 +55882,9 @@ function renderGlossary() {
     '<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button id="drillBtn" class="' + (drill ? "on" : "") + '">โหมดฝึกจำ</button>' +
     '<button id="unkBtn">เฉพาะที่ยังไม่ติ๊ก</button>' +
     '<button id="bmBtn">★ เฉพาะบุ๊กมาร์ก</button>' +
-    '<button id="flashBtn">ฝึกแบบ Flashcard</button></div></div><div id="gloss" class="' + (drill ? "drill" : "") + '">';
+    '<button id="flashBtn">ฝึกแบบ Flashcard</button></div>' +
+    '<p class="g-filt hidden" id="gFilt"><span id="gFiltTxt" role="status"></span><button type="button" id="gClear">ล้างตัวกรอง</button></p>' +
+    '</div><div id="gloss" class="' + (drill ? "drill" : "") + '">';
   MODULES.forEach(m => {
     h += '<div class="modcap" data-mod="' + m.id + '"><h2>' + m.ru + '</h2><span class="th">' + m.th + '</span></div><div class="g-grid" data-grid="' + m.id + '">';
     m.terms.forEach((t, i) => {
@@ -55938,6 +55935,12 @@ function renderGlossary() {
   });
   const unk = document.getElementById("unkBtn");
   unk.addEventListener("click", () => { onlyUnknown = !onlyUnknown; unk.classList.toggle("on", onlyUnknown); filterGloss(); });
+  document.getElementById("gClear").addEventListener("click", () => {   // ล้างคำกรอง — เท่ากับลบข้อความในช่องค้นหา: ครบทุกคำ ที่อยู่กลับเป็น #/glossary
+    searchEl.value = ""; filterGloss();
+    state.q = undefined; setHistory("replace", state, { y: 0 });
+    const h1 = view.querySelector("h1");               // ปุ่มที่กดถูกซ่อนไปแล้ว — ย้ายโฟกัสไปหัวเรื่อง ไม่ให้หลุดไป body
+    h1.setAttribute("tabindex", "-1"); h1.focus({ preventScroll: true });
+  });
 
   function filterGloss() {                       // กติกาเดียวกับหน้าค้นหา: ชื่อพ้อง (Kalman = Калман = คาลมาน) · ё = е · ทุกคำในวลี
     const raw = (searchEl.value || "").trim(), qs = raw ? searchQueries(raw) : null;
@@ -55954,6 +55957,8 @@ function renderGlossary() {
       shown += n;
     });
     document.getElementById("gEmpty").classList.toggle("hidden", shown > 0);
+    document.getElementById("gFilt").classList.toggle("hidden", !raw);   // กำลังกรองด้วยคำในช่องค้นหา → บอกจำนวน + ปุ่มล้าง (ช่องค้นหาเลื่อนพ้นจอได้)
+    document.getElementById("gFiltTxt").textContent = raw ? "กรอง «" + raw + "» · " + shown + " จาก " + MODULES.reduce((n, m) => n + m.terms.length, 0) + " คำ" : "";
   }
   renderGlossary.filter = filterGloss;
   filterGloss();
@@ -56132,7 +56137,7 @@ function markHits(root, query) {
 }
 function markTerms(root, terms) {
   if (!terms.length) return null;
-  const skip = "script,style,math,svg,canvas,textarea,mark,[data-demo]";
+  const skip = "script,style,math,svg,canvas,textarea,mark,[data-demo],.std2 > .sec-h[id$='-top'] > .sec-t:not(.s11-keep)";   // ชื่อหัวข้อ STD2 ที่ S11 ซ่อน (ซ้ำกับหัวแอป) — ไม่ให้ไฮไลต์ตกที่ข้อความที่มองไม่เห็น แล้วกระโดดไปบนสุดของหน้า
   const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest(skip) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
   const hits = [];
   for (let n = tw.nextNode(); n && hits.length < 60; n = tw.nextNode()) {
@@ -56972,6 +56977,7 @@ function sheetEl() {
   TSHEET.addEventListener("click", e => {
     if (e.target === TSHEET) { TSHEET.close(); return; }          // แตะพื้นหลังนอกแผ่น
     if (e.target.closest(".ts-x")) { TSHEET.close(); return; }
+    if (e.target.closest(".ts-read")) { TSHEET.addEventListener("close", readToggle, { once: true }); TSHEET.close(); return; }   // สลับหลังแผ่นปิดจริง: โฟกัสกลับไปที่ปุ่มที่เปิดแผ่นแล้ว และ html.s2-modal ถูกถอดแล้ว — railKeep วัดจากโครงจริง
     const it = e.target.closest("[data-ts]");
     if (it) { TSHEET.close(); navTopic(it.dataset.ts); return; }
     if (e.target.closest(".ts-weak button")) TSHEET.close();        // margWeak ผูกปุ่มของมันเอง (เปิดฉบับเต็มที่หัวข้อนั้น)
@@ -56999,6 +57005,7 @@ function openSheet() {
   const sum = deep.summary && deep.summary.length ? '<div class="ts-h">สรุปทบทวน · ' + deep.summary.length + ' บล็อก</div>' + sheetList(deep.summary, false, []) : '';
   const d = sheetEl();
   d.innerHTML = '<div class="ts-head"><h2 id="tsTitle">' + (ICONS[s.id] ? '<span aria-hidden="true">' + ICONS[s.id] + '</span> ' : '') + escT(s.th) + '</h2>' +
+    '<button type="button" class="ts-read">' + (RAIL.focus ? 'ออกจากโหมดอ่าน' : 'โหมดอ่าน') + '</button>' +
     '<button type="button" class="ts-x" aria-label="ปิดสารบัญ">✕</button></div>' +
     '<div class="ts-stat"><span>อ่านแล้ว <b>' + tr.read + '/' + tr.total + '</b></span><span>ควิซ <b>' + (tr.quiz ? tr.quiz.pct + ' %' : '—') + '</b></span>' +
     '<a href="#/progress">ความก้าวหน้า →</a></div>' +
@@ -57030,7 +57037,8 @@ function chipSet(id) {
   clearTimeout(S2NAV.settle);
   if (at >= 0) {
     const b = chips[at], lead = tn.querySelector(".tn-toc"), tail = pos;
-    const l0 = lead ? lead.offsetWidth : 0, r0 = tail ? tail.offsetWidth : 0;
+    const find = tn.querySelector(".tn-find");      // ปุ่มค้นหาท้ายแถบ (แสดงเฉพาะจอ ≤ 900 px) กินที่ด้านขวาต่อจากตัวเลขตำแหน่ง
+    const l0 = lead ? lead.offsetWidth : 0, r0 = (tail ? tail.offsetWidth : 0) + (find && find.offsetWidth ? find.offsetWidth + 6 : 0);
     const want = () => Math.max(0, b.offsetLeft - l0 - (tn.clientWidth - l0 - r0 - b.offsetWidth) / 2);
     tn.scrollTo({ left: want(), behavior: REDUCED ? "auto" : "smooth" });
     S2NAV.settle = setTimeout(() => {                // เลื่อนนุ่มหลายครั้งติดกัน (หัวข้อเติมเป็นช่วง ๆ เส้น IO ขยับบ่อย) อาจหยุดกลางทาง — ถ้าชิปยังไม่อยู่ในแถบ ให้วางตรงที่ทันที
@@ -57053,8 +57061,11 @@ HOOKS.on("subject", (s, deep) => {
   S2NAV.tn = tn;
   tn.setAttribute("aria-label", "หัวข้อในหน้านี้");
   tn.insertAdjacentHTML("afterbegin", '<button type="button" class="tn-toc" aria-haspopup="dialog">☰ สารบัญ</button>');
-  tn.insertAdjacentHTML("beforeend", '<span class="tn-pos" aria-hidden="true"></span>');
+  tn.insertAdjacentHTML("beforeend", '<span class="tn-pos" aria-hidden="true"></span>' +
+    '<button type="button" class="tn-find" aria-label="ค้นหา"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>');
   tn.querySelector(".tn-toc").addEventListener("click", openSheet);
+  tn.querySelector(".tn-find").addEventListener("click", () => focusSearch());
+  document.documentElement.classList.add("s2-onebar");   // จอ ≤ 900 px: ช่องค้นหาพับเก็บ เหลือแถบชิปแถบเดียว (app.css ช่อง S2) — ใส่ตอนวาดหน้า ก่อน go() กระโดดไปหัวข้อ navOffset จึงวัดจากโครงจริง
   chipSet(null);
   if (!window.IntersectionObserver) return;
   S2NAV.io = new IntersectionObserver(es => {
@@ -57063,7 +57074,23 @@ HOOKS.on("subject", (s, deep) => {
   }, { rootMargin: "-25% 0px -74% 0px" });
   view.querySelectorAll("section.topic[id]").forEach(sec => S2NAV.io.observe(sec));
 });
-HOOKS.on("clear", () => { if (S2NAV.io) { S2NAV.io.disconnect(); S2NAV.io = null; } S2NAV.vis.clear(); S2NAV.tn = null; if (TSHEET && TSHEET.open) TSHEET.close(); });
+HOOKS.on("clear", () => { if (S2NAV.io) { S2NAV.io.disconnect(); S2NAV.io = null; } S2NAV.vis.clear(); S2NAV.tn = null; if (TSHEET && TSHEET.open) TSHEET.close(); document.documentElement.classList.remove("s2-onebar"); });
+
+/* ---- หัวหน้าวิชา: ปุ่มหลักสองปุ่ม (จุดเกี่ยว subject-head · ช่องนี้ลงทะเบียนก่อน S6 จึงอยู่เหนือ «เครื่องมือก่อนสอบ»)
+   อ่านต่อ = หัวข้อของวิชานี้ที่เปิดอ่านล่าสุดจากประวัติของ S7 (atlas-recent-v1) — LAST จำได้ที่เดียวทั้งเว็บ และ go() เขียนทับเป็น «ไม่มีหัวข้อ» ทุกครั้งที่เปิดหัวหน้าวิชา
+   ไม่มีประวัติ = หัวข้อแรกที่ยังไม่ติ๊ก ✓
+   ทางลัด: ลิงก์ไปต้นหัวข้อ ไม่คืนระยะที่อ่านค้างในหัวข้อ — ถ้าต้องคืน ให้ผูกคลิกเรียก navTopic(tid, {off, anc, aoff}) จาก LAST แบบ #resumeBtn ของหน้าหลัก ---- */
+HOOKS.html("subject-head", ctx => {
+  if (!ctx.deep) return "";
+  const sid = ctx.s.id, ts = ctx.deep.topics, all = topicsOf(sid);
+  const rec = typeof s7Recent === "function" ? s7Recent().find(x => x.sid === sid) : null;
+  let i = rec ? all.findIndex(t => t.id === rec.tid) : -1;
+  const seen = i >= 0;
+  const u = ts.findIndex(t => !DONE.has("k:" + t.id));   // -1 = ติ๊กครบทุกหัวข้อแล้ว
+  if (!seen) i = Math.max(0, u);
+  return '<p class="s2-acts"><a class="btn" href="#/' + sid + '/' + all[i].id + '">' + (seen || i ? 'อ่านต่อ' : u < 0 ? 'ทบทวน' : 'เริ่มอ่าน') + ' · ' +
+    (i < ts.length ? 'หัวข้อ ' + (i + 1) : 'สรุปทบทวน') + '</a><a class="btn" href="' + practiceHref(sid) + '">ฝึกทบทวน</a></p>';
+});
 
 HOOKS.on("go", st => {                                // «หน้าหลัก» ใน #bbar กลายเป็นปุ่ม «สารบัญ» ในหน้าวิชาที่มีเนื้อหาเต็ม
   const toc = st.v === "subject" && !!DEEP[st.id];
@@ -57202,7 +57229,7 @@ window.addEventListener("resize", () => {
    html.rail-mini = เมนูซ้ายเหลือไอคอน (.rmini: ☰ ขยาย · 5 เมนูหลักชุดเดียวกับ #bbar · วิชานี้ · โหมดอ่าน) — ค่าเดียวใช้ทุกหน้า จำใน UI.railMini
      และย่อเองทุกครั้งที่เปิดวิชาที่มีเนื้อหาเต็ม (เปลี่ยนวิชา/เข้าจากหน้าอื่น — สลับโหมดหรือหัวข้อในวิชาเดิมไม่ย่อซ้ำ)
    html.read-mode = โหมดอ่าน: ซ่อนทั้งเมนูซ้ายและแถบค้นหาบน (เฉพาะหน้าวิชา · ออกเองเมื่อไปหน้าอื่น · กด / ค้นหาแล้วออก) จำใน UI.focus
-     จอ ≤ 900 px ซ่อนแถบชื่อเว็บ แถบค้นหา แถบล่าง #bbar และแถบชิปหัวข้อด้วย · เปิดจากปุ่ม «โหมดอ่าน» ใน #bbar (โผล่เฉพาะหน้าวิชา = ช่องที่ 6)
+     จอ ≤ 900 px ซ่อนแถบชื่อเว็บ แถบค้นหา แถบล่าง #bbar และแถบชิปหัวข้อด้วย · เปิดจากปุ่ม «โหมดอ่าน» ในหัวสารบัญแบบแผ่น (.ts-read · #bbar คง 5 ช่องทุกหน้า)
      ทางออก #readExit มุมซ้ายล่าง (วงกลมไอคอน · บอกป้าย «ออกจากโหมดอ่าน» 2.5 วินาทีตอนเข้าโหมด เพราะจอสัมผัสไม่มีการชี้)
    สารบัญ/แถบข้างของบล็อก v4 โผล่เร็วขึ้นตามที่ที่ได้คืน — ค่าจุดเปลี่ยนใหม่อยู่ใน app.css ช่อง S2 (ไม่แก้บล็อก v4)
    สลับแล้วคงตำแหน่งที่อ่าน (railKeep) · ปุ่มลัด [ = ย่อ/ขยายเมนู · ] = โหมดอ่าน (ใช้ e.code จึงทำงานบนแป้นไทยด้วย) */
@@ -57231,9 +57258,7 @@ function railApply() {
   html.classList.toggle("rail-mini", RAIL.mini);
   html.classList.toggle("read-mode", focus);
   railEl.querySelectorAll("[data-rail=fold]").forEach(b => b.setAttribute("aria-expanded", String(!RAIL.mini)));
-  document.querySelectorAll('[data-rail=read], #bbar [data-bb="read"]').forEach(b => { b.setAttribute("aria-pressed", String(focus)); b.hidden = state.v !== "subject"; });
-  const bb = document.getElementById("bbar");
-  if (bb) bb.classList.toggle("bb6", state.v === "subject");
+  document.querySelectorAll("[data-rail=read]").forEach(b => { b.setAttribute("aria-pressed", String(focus)); b.hidden = state.v !== "subject"; });
 }
 function railSet(mini, focus, keep) {
   if (mini === RAIL.mini && focus === RAIL.focus) return;
@@ -57249,7 +57274,7 @@ function readToggle() {
   railSet(RAIL.mini, on, true);
   const ex = document.getElementById("readExit"), ae = document.activeElement;
   if (!on || !ex) return;
-  if (ae && (railEl.contains(ae) || ae.closest("#bbar"))) ex.focus({ preventScroll: true });   // ปุ่มที่กดถูกซ่อน — โฟกัสไม่หลุดไป body
+  if (ae && (railEl.contains(ae) || ae.closest("#bbar, .topic-nav"))) ex.focus({ preventScroll: true });   // ปุ่มที่กดถูกซ่อน — โฟกัสไม่หลุดไป body
   ex.classList.add("say");
   clearTimeout(RAIL.sayT);
   RAIL.sayT = setTimeout(() => ex.classList.remove("say"), 2500);
@@ -57282,11 +57307,6 @@ function readToggle() {
   exit.setAttribute("aria-label", "ออกจากโหมดอ่าน");
   exit.innerHTML = READ + '<span>ออกจากโหมดอ่าน</span>';
   document.body.appendChild(exit);
-  const bbar = document.getElementById("bbar");     // มือถือ: ช่องที่ 6 ของแถบล่าง (ซ่อนนอกหน้าวิชา)
-  if (bbar) {
-    bbar.insertAdjacentHTML("beforeend", '<button type="button" data-bb="read" aria-pressed="false" hidden>' + READ + 'โหมดอ่าน</button>');
-    bbar.querySelector('[data-bb="read"]').addEventListener("click", readToggle);
-  }
   railEl.addEventListener("click", e => {
     const b = e.target.closest("button");
     if (!b) return;
@@ -57427,7 +57447,7 @@ function offlineCardHtml() {
             '<button type="button" data-offl-upd' + (offlineReady() ? '' : ' disabled title="ต้องเปิดจากเว็บจริงและต่อเน็ต"') + '>อัปเดต</button>' +
             '<button type="button" data-offl-del>ลบ</button></span><span class="m msg" role="status"></span></li>';
         }).join("") + '</ul>'
-      : '<p class="m">ยังไม่ได้เก็บวิชาใดไว้ — เปิดหน้าวิชาที่มีเนื้อหาเต็มแล้วกด «เก็บวิชานี้ไว้อ่านออฟไลน์»</p>') +
+      : '<p class="m">ยังไม่ได้เก็บวิชาใดไว้ — เปิดหน้าวิชาที่มีเนื้อหาเต็ม กด «เครื่องมือก่อนสอบ» แล้วกด «เก็บวิชานี้ไว้อ่านออฟไลน์»</p>') +
     '</section>';
 }
 function offlineCardBind() {
@@ -57701,10 +57721,6 @@ HOOKS.on("fill", (el, t, sid) => {
     qs[qs.length - 1].after(p);
   }
 });
-HOOKS.html("subject-head", ctx => ctx.deep
-  ? '<p class="s5-go s5-head"><a class="btn" href="#/practice/' + ctx.s.id + '">🎯 ฝึกทบทวนวิชานี้</a> <a href="#/oral/' + ctx.s.id + '">ซ้อมปากเปล่า' +
-    (QAIX && QAIX[ctx.s.id] ? ' ' + QAIX[ctx.s.id].n + ' ข้อ' : '') + '</a></p>'
-  : "");
 HOOKS.on("offline", sid => ["data/qa/_index.json?v=" + DATA_VERSION]
   .concat(QAIX && !QAIX[sid] ? [] : ["data/qa/" + sid + ".json?v=" + DATA_VERSION]));   // วิชาที่ไม่มีคำถามปากเปล่าไม่มีไฟล์ (qa.py ไม่เขียน) — 404 ทำให้ปุ่มเก็บออฟไลน์บอกว่าไม่สำเร็จ
 /* ผลควิซ quiz2 ต่อ host (คีย์ตาม id ของ host ไม่ใช่ลำดับ — ตัวรับของ v4 ยังเก็บ atlas-quiz-v1 ตามลำดับเหมือนเดิม) */
@@ -58270,24 +58286,30 @@ function srsPlanCat(keys, get, now, days, final, unseen) {
       '<span class="s6-pend">ค้างทั้งหมด ' + (p.topics.pending + p.oral.pending + p.terms.pending) + ' · แบ่งเท่า ๆ กันจนถึงวันสอบ</span></p>';
   }
 
-  /* ---- หน้าวิชา: แถบของ S6 ใต้หัวหน้าวิชา (HOOKS.html "subject-head") ---- */
+  /* ---- หน้าวิชา: «เครื่องมือก่อนสอบ» ใต้หัวหน้าวิชา (HOOKS.html "subject-head") — <details> เดียว พับไว้ทุกขนาดจอ
+     หัวกล่อง = ชื่อ + ของที่อยู่ข้างในจริง + สถานะสด (ครบกำหนดทวน N · อีก N วัน แทนคำว่า «วันสอบ») · .s6-body: วันสอบ + แผนวันนี้ · คืนก่อนสอบ · ซ้อมปากเปล่า · รายการครบกำหนด/จุดที่ยังอ่อน
+     การ์ดออฟไลน์ของ S3 (#offl) ถูกย้ายมาเป็นลูกตัวท้ายตอนเปิดหน้า — อยู่นอก .s6-body ที่วาดใหม่ทุกครั้งที่ข้อมูลเปลี่ยน ---- */
   const subjDue = (sid, now) => SRS.due("", now).filter(r => sidOf(r.key) === sid);
-  const weakTopics = sid => deepTopics(sid).filter(t => { const r = quizOfTopic(t.id); return r && (r.pct < 80 || !r.full); });
-  function headInner(sid) {
-    const now = Date.now(), e = EXAMS[sid] || {}, d = daysLeft(sid, now);
-    return '<div class="s6-row"><button type="button" class="s6-due" data-s6open aria-expanded="false" aria-controls="s6panel">' +
-      'ครบกำหนดทวน <b>' + subjDue(sid, now).length + '</b> · ยังอ่อน <b>' + weakTopics(sid).length + '</b> <span aria-hidden="true">▾</span></button>' +
-      (d != null && d >= 0 ? '<span class="s6-left s6-left-m' + (d <= 3 ? ' near' : '') + '">' + leftTxt(d) + '</span>'   // จอแคบ: แถววันสอบ/แผนพับอยู่ใน ▾
-        : !e.date ? '<button type="button" class="s6-set" data-s6set>ตั้งวันสอบ</button>' : '') +                            // ยังไม่ตั้ง → ทางเข้าบนจอแคบ
-      '<a class="s6-cram" href="#/cram/' + sid + '"' + (CRAM_OK.has(sid) ? '' : ' hidden') + '>☾ โหมดคืนก่อนสอบ</a></div>' +
-      '<div class="s6-panel" id="s6panel" hidden></div>' +
-      '<div class="s6-row s6-ex"><label>สอบวันที่ <input type="date" data-s6date value="' + escT(e.date || "") + '"></label>' +
-      '<select data-s6kind aria-label="ชนิดการสอบ">' + Object.keys(KINDS).map(k => '<option value="' + k + '"' + ((e.kind || "exam") === k ? ' selected' : '') + '>' + KINDS[k] + '</option>').join("") + '</select>' +
-      (d != null && d >= 0 ? '<span class="s6-left' + (d <= 3 ? ' near' : '') + '">' + leftTxt(d) + '</span>' : '') +
-      (e.date ? '<button type="button" class="s6-clr" data-s6clr>ล้างวันสอบ</button>' : '') + '</div>' +
-      planHtml(examPlan(sid, now));
+  function sumInner(sid) {
+    const now = Date.now(), d = daysLeft(sid, now), n = subjDue(sid, now).length;
+    return '<span class="s6-sum-t">เครื่องมือก่อนสอบ</span><span class="s6-sum-s">' + [
+      n ? '<b>ครบกำหนดทวน ' + n + '</b>' : '',
+      d != null && d >= 0 ? '<b class="s6-left-m' + (d <= 3 ? ' near' : '') + '">' + leftTxt(d) + '</b>' : 'วันสอบ',
+      CRAM_OK.has(sid) ? 'คืนก่อนสอบ' : '', 'ซ้อมปากเปล่า', offlineReady() ? 'ออฟไลน์' : ''].filter(Boolean).join(' · ') + '</span>';
   }
-  HOOKS.html("subject-head", ctx => ctx && ctx.deep ? '<div class="s6-head" data-s6sid="' + ctx.s.id + '">' + headInner(ctx.s.id) + '</div>' : "");
+  function bodyInner(sid) {
+    const now = Date.now(), e = EXAMS[sid] || {}, qn = typeof QAIX !== "undefined" && QAIX && QAIX[sid] && QAIX[sid].n;
+    return '<div class="s6-row s6-ex"><label>สอบวันที่ <input type="date" data-s6date value="' + escT(e.date || "") + '"></label>' +
+      '<select data-s6kind aria-label="ชนิดการสอบ">' + Object.keys(KINDS).map(k => '<option value="' + k + '"' + ((e.kind || "exam") === k ? ' selected' : '') + '>' + KINDS[k] + '</option>').join("") + '</select>' +
+      (e.date ? '<button type="button" class="s6-clr" data-s6clr>ล้างวันสอบ</button>' : '') + '</div>' +
+      planHtml(examPlan(sid, now)) +
+      '<div class="s6-row"><a class="s6-cram" href="#/cram/' + sid + '"' + (CRAM_OK.has(sid) ? '' : ' hidden') + '>☾ โหมดคืนก่อนสอบ</a>' +
+      '<a class="s6-oral" href="' + oralHref(sid) + '">ซ้อมปากเปล่า' + (qn ? ' ' + qn + ' ข้อ' : '') + '</a></div>' +
+      '<div class="s6-panel">' + panelHtml(sid) + '</div>';
+  }
+  const paintHead = (box, sid) => { box.querySelector("summary").innerHTML = sumInner(sid); box.querySelector(".s6-body").innerHTML = bodyInner(sid); bindHead(box, sid); };
+  HOOKS.html("subject-head", ctx => ctx && ctx.deep ? '<details class="s6-head" data-s6sid="' + ctx.s.id + '"><summary data-s6open>' + sumInner(ctx.s.id) +
+    '</summary><div class="s6-body">' + bodyInner(ctx.s.id) + '</div></details>' : "");
   function panelHtml(sid) {                                                        // รายการครบกำหนดของวิชา (รวมต่อหัวข้อ) + «จุดที่ยังอ่อน» ของบล็อก v4
     const byTopic = new Map();
     subjDue(sid, Date.now()).forEach(r => {
@@ -58309,37 +58331,23 @@ function srsPlanCat(keys, get, now, days, final, unseen) {
     return h + '</div><div class="s6-weak"></div>';
   }
   function bindHead(box, sid) {
-    const refresh = open => { box.innerHTML = headInner(sid); box.classList.remove("open"); bindHead(box, sid); if (open) box.querySelector("[data-s6open]").click(); };
-    const btn = box.querySelector("[data-s6open]"), panel = box.querySelector(".s6-panel");
-    btn.addEventListener("click", () => {
-      const open = btn.getAttribute("aria-expanded") !== "true";
-      btn.setAttribute("aria-expanded", String(open));
-      box.classList.toggle("open", open);              // จอ ≤ 600 px: ช่องวันสอบ + แผนวันนี้ แสดงเมื่อเปิด ▾ (ไม่ดันแถบโหมด/หัวข้อแรกลงใต้จอ)
-      panel.hidden = !open;
-      if (!open) { panel.innerHTML = ""; return; }
-      panel.innerHTML = panelHtml(sid);
-      if (TOCX.sid === sid) { try { margWeak(panel.querySelector(".s6-weak")); } catch (e) { /* ของบล็อก v4 — เรียกอ่านอย่างเดียว */ } }
-      panel.querySelectorAll("[data-s6g]").forEach(b => b.addEventListener("click", () => {
-        b.dataset.s6k.split(" ").forEach(k => SRS.grade(k, +b.dataset.s6g));
-        refresh(true);
-      }));
-    });
+    const refresh = () => paintHead(box, sid), panel = box.querySelector(".s6-panel");
+    const again = sel => { const n = box.querySelector(sel) || box.querySelector("summary"); if (n) n.focus(); };   // ตัวควบคุมถูกวาดใหม่หลังใช้ — คืนโฟกัสให้ตัวใหม่ (ไม่หลุดไป body)   // <details> จำสถานะเปิด/ปิดเอง — วาดใหม่เฉพาะหัวกล่องกับ .s6-body
+    if (TOCX.sid === sid) { try { margWeak(panel.querySelector(".s6-weak")); } catch (e) { /* ของบล็อก v4 — เรียกอ่านอย่างเดียว */ } }
+    panel.querySelectorAll("[data-s6g]").forEach(b => b.addEventListener("click", () => {
+      b.dataset.s6k.split(" ").forEach(k => SRS.grade(k, +b.dataset.s6g));
+      refresh(); again("[data-s6g]");
+    }));
     const date = box.querySelector("[data-s6date]"), kind = box.querySelector("[data-s6kind]"), clr = box.querySelector("[data-s6clr]");
     const save = () => {
       if (date.value) EXAMS[sid] = Object.assign({}, EXAMS[sid], { date: date.value, kind: kind.value });
       else delete EXAMS[sid];
       saveExams();
-      refresh(box.classList.contains("open"));          // จอแคบ: ช่องวันสอบอยู่ใน ▾ — เปิดค้างไว้ให้เลือกชนิดการสอบต่อได้
+      refresh();
     };
-    date.addEventListener("change", save);
-    const set = box.querySelector("[data-s6set]");
-    if (set) set.addEventListener("click", () => {
-      if (!box.classList.contains("open")) btn.click();
-      const d2 = box.querySelector("[data-s6date]");
-      if (d2) { d2.focus(); try { d2.showPicker(); } catch (e) { /* เบราว์เซอร์ที่ไม่มี showPicker */ } }
-    });
-    kind.addEventListener("change", () => { if (date.value) save(); });
-    if (clr) clr.addEventListener("click", () => { date.value = ""; save(); });
+    date.addEventListener("change", () => { save(); again("[data-s6date]"); });
+    kind.addEventListener("change", () => { if (date.value) { save(); again("[data-s6kind]"); } });
+    if (clr) clr.addEventListener("click", () => { date.value = ""; save(); again("[data-s6date]"); });
   }
   /* ปุ่มโหมดคืนก่อนสอบเห็นเฉพาะวิชาที่มี .k-sum หรือ details.qa — รู้จากหัวข้อที่เติมแล้ว (hook fill)
      หรือดูไฟล์หัวข้อต้น ๆ ของวิชาหลังเปิดหน้า 1,5 วินาที (แคช dbGet เดียวกับตัวเติมหัวข้อ ไม่โหลดซ้ำ) */
@@ -58347,21 +58355,26 @@ function srsPlanCat(keys, get, now, days, final, unseen) {
   const showCram = sid => {
     CRAM_OK.add(sid);
     const a = view.querySelector('.s6-head[data-s6sid="' + sid + '"] .s6-cram');
-    if (a) a.hidden = false;
+    if (a) { a.hidden = false; a.closest(".s6-head").querySelector("summary").innerHTML = sumInner(sid); }   // หัวกล่องบอกเฉพาะของที่มีอยู่ข้างในจริง
   };
   let PROBE_T = 0;
   HOOKS.on("subject", (s, deep) => {
     const box = deep && view.querySelector('.s6-head[data-s6sid="' + s.id + '"]');
     if (!box) return;
+    const offl = document.getElementById("offl");
+    if (offl) box.appendChild(offl);                    // การ์ดออฟไลน์ของ S3 → แถวท้ายของ «เครื่องมือก่อนสอบ» (นอก .s6-body ที่วาดใหม่)
+    box.addEventListener("toggle", () => { if (box.open && TOCX.sid === s.id) { try { margWeak(box.querySelector(".s6-weak")); } catch (e) { /* ของบล็อก v4 — เรียกอ่านอย่างเดียว */ } } });   // ผลควิซที่ทำหลังเปิดหน้า: «จุดที่ยังอ่อน» คำนวณใหม่ทุกครั้งที่เปิดกล่อง (เดิมแผงวาดตอนกดเปิด)
     bindHead(box, s.id);
+    const orec = offlineReady() && offlineRead()[s.id];
+    if (orec && orec.v && orec.v !== DATA_VERSION) box.open = true;   // สำเนาออฟไลน์เก่ากว่าเนื้อหา — เปิดกล่องให้เห็นแถว «มีเนื้อหารุ่นใหม่กว่า — กดอัปเดต»
     if (EXAMS[s.id] && typeof qaIndex === "function") {   // แผนสอบนับปากเปล่าจากดัชนีของ S5 — จดจำนวนไว้ใน atlas-exam-v1 ให้หน้าแรก/#/cram ใช้เลขเดียวกันแม้ดัชนียังไม่โหลด
       const had = typeof QAIX !== "undefined" && !!QAIX;
       qaIndex().then(() => {
         const n = typeof QAIX !== "undefined" && QAIX && QAIX[s.id] && QAIX[s.id].n, e = EXAMS[s.id];
         const changed = !!(n && e && e.qa !== n);
         if (changed) { e.qa = n; saveExams(); }
-        if ((had && !changed) || !box.isConnected || box.querySelector('[data-s6open][aria-expanded="true"]')) return;
-        box.innerHTML = headInner(s.id); bindHead(box, s.id);
+        if ((had && !changed) || !box.isConnected || box.open) return;   // เปิดอยู่ = ผู้อ่านอาจกำลังกรอกวันสอบ — ไม่วาดทับ
+        paintHead(box, s.id);
       });
     }
     if (CRAM_OK.has(s.id)) return;
@@ -59113,7 +59126,7 @@ const s7Feedback = () => S7_FB || (S7_FB = fetch("data/feedback.json?v=" + DATA_
   .then(r => r.ok ? r.json() : null).then(j => j && typeof j.url === "string" && /^https:\/\//.test(j.url) ? j.url : null).catch(() => null));
 function s7ReportText(sid, tid, id, sel) {
   const s = ALL_SUBJ.find(x => x.id === sid), t = s7Topic(sid, tid);
-  return ["แจ้งจุดผิด · Study Program",
+  return ["แจ้งจุดผิด · Атлас курса",
     "วิชา: " + (s ? s.th + " (" + s.ru + ")" : sid),
     "หัวข้อ: " + (t ? s7Plain(t.th) + " (" + s7Plain(t.ru) + ")" : tid),
     "ลิงก์: " + s7Url(sid, tid, id),
@@ -59313,6 +59326,52 @@ function layerMark(box) {
 HOOKS.on("fill", (el, t, sid) => { if (LAYER_SID[sid]) el.querySelectorAll(".std2").forEach(layerMark); });
 HOOKS.on("reveal", el => { if (LAYER !== "all" && el.closest && el.closest(".lay-on") && !el.getClientRects().length) layerSet("all"); });
 /* ===== SLOT S10 END ===== */
+/* ===== SLOT S11 (หัวหัวข้อ STD2: ชื่อและคำแปลไม่พิมพ์ซ้ำ) BEGIN ===== */
+/* หัวข้อ STD2 มีส่วนหัวของตัวเองในเนื้อหา (header.sec-h#<รหัส>-top) ต่อจากหัวของแอป (.topic-head) ชื่อจึงขึ้นสองรอบ
+   CSS ช่อง S11 ซ่อนชื่อรัสเซียของส่วนหัวไว้ก่อน · ที่นี่คืนให้เฉพาะหัวข้อที่ชื่อนั้นไม่ได้อยู่ในชื่อบนหัวแอป
+   (ราว 1 ใน 4 — ชื่อบรรยายทางการที่ยาวหรือใช้คำต่างจากป้ายสารบัญ) · คำแปลไทยใช้ของส่วนหัวที่เดียว (CSS :has) */
+const s11Norm = s => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+HOOKS.on("fill", el => {
+  const t = el.querySelector(".std2 > .sec-h[id$='-top'] > .sec-t"), sec = el.closest("section.topic");
+  const h2 = sec && sec.querySelector(":scope > .topic-head h2");
+  if (t && h2 && !s11Norm(h2.textContent).includes(s11Norm(t.textContent))) t.classList.add("s11-keep");
+});
+/* ===== SLOT S11 END ===== */
+/* ===== SLOT S12 (ขัดเกลาโครงเดิม ก: สีพื้นหน้าจอ · ขนาดอักษรขั้นต่ำ · ปุ่มแตะ) BEGIN ===== */
+/* ผู้อ่านเลือกสีพื้นเอง: แอตทริบิวต์ data-theme="light|dark" ที่ราก (documentElement) · ไม่มีแอตทริบิวต์ = ตามเครื่อง
+   app.css และตัววาดแบบจำลอง แผนที่ วิดเจ็ตทุกตัวฟังแอตทริบิวต์นี้อยู่แล้ว — ไม่ต้องแก้ที่นั่น
+   ก่อนวาดครั้งแรก: สคริปต์บรรทัดเดียวใน index.html อ่านคีย์เดียวกัน (app.js เป็น defer มาช้ากว่าการวาดโครงหน้า) · themePaint() ตอนเริ่ม = สำรองเมื่อหน้าเก่าในแคชยังไม่มีสคริปต์นั้น
+   ปุ่มคือ [data-s12theme="auto|light|dark"] ที่ใดก็ได้ในหน้า (ตัวจับคลิกอยู่ที่ document) · การ์ดอยู่ใน #/progress
+   พิมพ์: ธีมมืดที่เลือกเองสลับเป็นสว่างชั่วคราว — ตัวอักษรสีอ่อนบนกระดาษขาวอ่านไม่ออก */
+learnerKey("atlas-theme-v1", { kind: "raw", re: /^(light|dark)$/, label: "สีพื้นหน้าจอ", count: v => (v ? 1 : 0) });
+let THEME = "auto";
+try { const v = localStorage.getItem("atlas-theme-v1"); if (v === "light" || v === "dark") THEME = v; } catch (e) {}
+function themePaint(print) {
+  const root = document.documentElement, v = print && THEME === "dark" ? "light" : THEME;
+  if ((root.getAttribute("data-theme") || "auto") !== v) { if (v === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", v); }
+  document.querySelectorAll("[data-s12theme]").forEach(b => {
+    const on = b.dataset.s12theme === THEME;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", String(on));
+  });
+}
+HOOKS.html("progress", () => '<section class="s8card" id="s12theme" aria-labelledby="s12themeH"><h3 id="s12themeH">สีพื้นหน้าจอ</h3>' +
+  '<p>เลือกพื้นสว่างหรือพื้นมืดสำหรับเครื่องนี้ · «ตามเครื่อง» เปลี่ยนตามการตั้งค่าของเครื่อง</p>' +
+  '<div class="qbar" role="group" aria-label="สีพื้นหน้าจอ">' +
+  [["auto", "ตามเครื่อง"], ["light", "สว่าง"], ["dark", "มืด"]].map(([k, th]) =>
+    '<button type="button" data-s12theme="' + k + '" aria-pressed="' + (k === THEME) + '"' + (k === THEME ? ' class="on"' : '') + '>' + th + '</button>').join("") +
+  '</div></section>');
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("[data-s12theme]");
+  if (!b) return;
+  THEME = b.dataset.s12theme;
+  store("atlas-theme-v1", THEME === "auto" ? undefined : THEME);
+  themePaint();
+});
+window.addEventListener("beforeprint", () => themePaint(true));
+window.addEventListener("afterprint", () => themePaint());
+themePaint();
+/* ===== SLOT S12 END ===== */
 /* ===== SLOTS END ===== */
 
 buildNav();

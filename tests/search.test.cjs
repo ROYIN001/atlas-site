@@ -155,23 +155,25 @@ test('glossary filter uses the same aliases and ё=е rule as search', () => {
     hidden: false, classList: { toggle(c, on) { if (c === 'hidden') this.owner.hidden = on; } },
   }));
   cards.forEach(c => { c.classList.owner = c; });
-  const stub = () => ({ classList: { toggle() {} } });
+  const stub = () => ({ classList: { toggle() {} } }), els = {};
   const sandbox = {
     searchEl: { value: '' }, onlyUnknown: false, onlyBM: false, DONE: new Set(), BM: new Set(),
-    MODULES: [{ id: 'nav', terms: [] }],
+    MODULES: [{ id: 'nav', terms: [1, 2, 3] }],
     view: { querySelectorAll: () => cards, querySelector: stub },
-    document: { getElementById: stub },
+    document: { getElementById: id => els[id] || (els[id] = stub()) },
   };
   const filterGloss = vm.runInNewContext(
     section('function searchAliases(', '/* คะแนน: ตรงในชื่อ') +
     section('  function filterGloss() {', '  renderGlossary.filter = filterGloss;') + '\nfilterGloss;', sandbox);
   const visible = q => { sandbox.searchEl.value = q; filterGloss(); return cards.filter(c => !c.hidden).map(c => c.dataset.k); };
   assert.deepEqual(visible('Kalman'), ['g:nav-0'], 'Kalman finds Калман');
+  assert.equal(els.gFiltTxt.textContent, 'กรอง «Kalman» · 1 จาก 3 คำ', 'an active filter says so, with counts');
   assert.deepEqual(visible('คาลมาน'), ['g:nav-0']);
   assert.deepEqual(visible('КАЛЬМАН'), ['g:nav-0']);
   assert.deepEqual(visible('емкость'), ['g:nav-1'], 'е matches ё');
   assert.deepEqual(visible('функция передаточная'), ['g:nav-2'], 'all words in any order');
   assert.deepEqual(visible(''), ['g:nav-0', 'g:nav-1', 'g:nav-2']);
+  assert.equal(els.gFiltTxt.textContent, '', 'no filter, no status text');
   assert.deepEqual(visible('несуществующее'), []);
 });
 

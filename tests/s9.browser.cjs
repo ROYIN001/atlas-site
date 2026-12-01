@@ -146,18 +146,16 @@ const check = (name, ok, info) => { results.push({ name, ok: !!ok }); console.lo
     await pg.close();
   }
 
-  // 5) มือถือ: ยังไม่ตั้งวันสอบ → ปุ่ม «ตั้งวันสอบ» เปิดแผงและโฟกัสช่องวันที่ · เลือกวันแล้วแผงยังเปิด
+  // 5) มือถือ: เปิด «เครื่องมือก่อนสอบ» → เลือกวันสอบ · กล่องยังเปิด เลือกชนิดการสอบต่อได้ · หัวกล่องขึ้น «อีก N วัน»
   {
     const pg = await page({ width: 390, height: 844 });
     await pg.goto(base + '#/tau'); await subj(pg, 'tau'); await idle(pg);
-    const vis = await pg.isVisible('[data-s6set]');
-    await pg.click('[data-s6set]');
+    await pg.click('.s6-head > summary');
     await pg.waitForSelector('[data-s6date]');
-    const foc = await pg.evaluate(() => document.activeElement && document.activeElement.matches('[data-s6date]'));
     await pg.fill('[data-s6date]', new Date(Date.now() + 6 * 864e5).toISOString().slice(0, 10));
     await pg.waitForTimeout(300);
-    const after = await pg.evaluate(() => ({ open: document.querySelector('.s6-head').classList.contains('open'), kind: !!document.querySelector('[data-s6kind]') && getComputedStyle(document.querySelector('.s6-ex')).display !== 'none', sw: document.documentElement.scrollWidth }));
-    check('จอ 390 px: «ตั้งวันสอบ» เห็นได้ → เปิดแผง + โฟกัสช่องวันที่ · เลือกวันแล้วยังเลือกชนิดการสอบต่อได้ · ไม่ล้นจอ', vis && foc && after.open && after.kind && after.sw <= 390, { vis, foc, after });
+    const after = await pg.evaluate(() => ({ open: document.querySelector('.s6-head').open, kind: !!document.querySelector('[data-s6kind]') && getComputedStyle(document.querySelector('.s6-ex')).display !== 'none', left: (document.querySelector('.s6-head > summary .s6-left-m') || {}).textContent || '', sw: document.documentElement.scrollWidth }));
+    check('จอ 390 px: เปิด «เครื่องมือก่อนสอบ» → เลือกวันสอบแล้วกล่องยังเปิด เลือกชนิดการสอบต่อได้ · หัวกล่องขึ้นวันที่เหลือ · ไม่ล้นจอ', after.open && after.kind && !!after.left && after.sw <= 390, after);
     await pg.close();
   }
 

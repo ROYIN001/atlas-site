@@ -107,7 +107,7 @@ const check = (name, ok, info) => { results.push({ name, ok: !!ok }); console.lo
   r = await pg.evaluate(() => ({ mini: getComputedStyle(document.querySelector('.rmini')).display, acts: getComputedStyle(document.querySelector('.rail-acts')).display,
     sw: document.documentElement.scrollWidth, topbar: getComputedStyle(document.querySelector('.topbar')).display }));
   check('จอ 390 px: ไม่มีแถบไอคอน/ปุ่มเมนู · ไม่ล้นจอ (ใช้แถบล่างเหมือนเดิม)', r.mini === 'none' && r.acts === 'none' && r.sw <= 390 && r.topbar !== 'none', r);
-  // มือถือ: ปุ่ม «โหมดอ่าน» ช่องที่ 6 ของแถบล่าง (เฉพาะหน้าวิชา) → ซ่อนแถบชื่อเว็บ แถบค้นหา แถบล่าง แถบชิป · ตำแหน่งที่อ่านอยู่ที่เดิม
+  // มือถือ: แถบล่าง 5 ช่องทุกหน้า · ปุ่ม «โหมดอ่าน» อยู่ในหัวสารบัญแบบแผ่น (.ts-read) → ซ่อนแถบชื่อเว็บ แถบค้นหา แถบล่าง แถบชิป · ตำแหน่งที่อ่านอยู่ที่เดิม
   const MB = () => pg.evaluate(() => { const v = s => { const e = document.querySelector(s); return !!e && getComputedStyle(e).display !== 'none'; };
     return { read: document.documentElement.classList.contains('read-mode'), bars: ['aside.rail', '.topbar', '#bbar', '#view .topic-nav'].filter(v),
       exit: v('#readExit'), btns: [...document.querySelectorAll('#bbar > *')].filter(e => getComputedStyle(e).display !== 'none').map(e => e.textContent.trim()),
@@ -116,9 +116,10 @@ const check = (name, ok, info) => { results.push({ name, ok: !!ok }); console.lo
   await pg.waitForFunction(() => NAVBUSY === 0 && state.topic === 'nav-2', null, { timeout: 30000 });   // รองานกระโดดของ router จบจริง (เวลาเปิดหน้าแกว่ง 0.8–2 วินาที — รอตายตัวไม่พอ)
   await pg.waitForTimeout(400);
   r = await MB();
-  check('จอ 390 px หน้าวิชา: แถบล่าง 6 ช่อง ช่องสุดท้าย «โหมดอ่าน» · ไม่ล้นจอ', r.btns.length === 6 && r.btns[5] === 'โหมดอ่าน' && r.sw <= 390, r);
+  check('จอ 390 px หน้าวิชา: แถบล่าง 5 ช่อง ไม่มี «โหมดอ่าน» · ไม่ล้นจอ', r.btns.length === 5 && !r.btns.includes('โหมดอ่าน') && r.sw <= 390, r);
   const m0 = await pin();
-  await pg.click('#bbar [data-bb="read"]'); await pg.waitForTimeout(400);
+  await pg.click('#bbar [data-bb="toc"]'); await pg.waitForSelector('dialog.tsheet[open]');
+  await pg.click('dialog.tsheet .ts-read'); await pg.waitForTimeout(600);
   r = await MB();
   const m1 = await pinNow();
   check('จอ 390 px: กด «โหมดอ่าน» → ซ่อนทุกแถบ เหลือปุ่มออก · ข้อความที่อ่านอยู่ที่เดิม (±2 px)', r.read && r.bars.length === 0 && r.exit && Math.abs(m1 - m0) <= 2, { r, m0, m1 });

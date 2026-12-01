@@ -123,6 +123,30 @@ const ixOf = u => { const m = /\/data\/ix\/([\w-]+)\.json/.exec(u); return m && 
       await ctx.close();
     }
 
+    // 3b) คำค้นไม่ไหลเข้าคลังศัพท์: ลิงก์ #/glossary เปล่า = ครบทุกคำ · #/glossary/<คำ> = กรอง + บรรทัดบอกจำนวน + ปุ่มล้าง
+    {
+      const { ctx, page } = await newPage();
+      await page.goto(base + '#/search/' + encodeURIComponent('устойчивость'));
+      await page.waitForFunction(() => state.v === 'search' && document.getElementById('search').value);
+      await page.click('#nav a[data-nav="glossary"]');
+      await page.waitForSelector('#gloss .card');
+      let g = await page.evaluate(() => ({ hash: location.hash, box: document.getElementById('search').value,
+        hid: document.querySelectorAll('#gloss .card.hidden').length, bar: document.getElementById('gFilt').classList.contains('hidden'),
+        act: (document.querySelector('#nav .nav-item.active') || { dataset: {} }).dataset.nav }));
+      assert.deepEqual(g, { hash: '#/glossary', box: '', hid: 0, bar: true, act: 'glossary' }, 'plain #/glossary link shows the whole glossary');
+      await page.goBack();
+      await page.waitForFunction(() => state.v === 'search');
+      await page.click('#sxScope a.sx-gl');
+      await page.waitForSelector('#gFilt:not(.hidden)');
+      const txt = await page.textContent('#gFiltTxt');
+      assert.match(txt, /^กรอง «устойчивость» · \d+ จาก \d+ คำ$/);
+      await page.click('#gClear');
+      g = await page.evaluate(() => ({ hash: location.hash, hid: document.querySelectorAll('#gloss .card.hidden').length }));
+      assert.deepEqual(g, { hash: '#/glossary', hid: 0 }, 'the clear button removes the filter and the address segment');
+      ok('ค้นแล้วกด «คลังศัพท์» ในเมนู → ครบทุกคำ · «ดูในคลังศัพท์» → ' + txt + ' · ปุ่มล้างคืนครบ');
+      await ctx.close();
+    }
+
     // 4) Back จากหัวข้อ → คำค้น + ขอบเขต + ชนิดผลคงเดิม · ผลเป็น <a href>
     {
       const { ctx, page } = await newPage();

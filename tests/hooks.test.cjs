@@ -11,7 +11,7 @@ const { execFileSync } = require('node:child_process');
 const ROOT = path.resolve(__dirname, '..');
 const app = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
 const css = fs.readFileSync(path.join(ROOT, 'app.css'), 'utf8');
-const SLOTS = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S10'];
+const SLOTS = ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S10', 'S11', 'S12'];
 
 function section(startMarker, endMarker) {
   const start = app.indexOf(startMarker);
@@ -112,4 +112,20 @@ test('build_data.py runs src/build_steps/*.py through run(ctx)', () => {
   assert.match(src, /build_steps/);
   assert.match(src, /mod\.run\(ctx\)/);
   assert.ok(fs.existsSync(path.join(ROOT, 'src', 'build_steps', 'README.md')));
+});
+
+test('subject head: «อ่านต่อ» = last-read topic of this subject, else the first unticked topic', () => {
+  const src = section('/* ---- หัวหน้าวิชา: ปุ่มหลักสองปุ่ม', '\nHOOKS.on("go", st => {');
+  const run = (recent, done) => {
+    const out = [];
+    vm.runInNewContext(src, { HOOKS: { html: (n, f) => out.push(f) }, DONE: new Set(done), practiceHref: sid => '#/practice/' + sid,
+      topicsOf: () => [{ id: 't1' }, { id: 't2' }, { id: 's1' }], s7Recent: () => recent });
+    return out[0]({ s: { id: 'x' }, deep: { topics: [{ id: 't1' }, { id: 't2' }] } });
+  };
+  assert.match(run([], []), /href="#\/x\/t1">เริ่มอ่าน · หัวข้อ 1</);
+  assert.match(run([], ['k:t1']), /href="#\/x\/t2">อ่านต่อ · หัวข้อ 2</);
+  assert.match(run([{ sid: 'y', tid: 't2' }, { sid: 'x', tid: 't1' }], ['k:t1']), /href="#\/x\/t1">อ่านต่อ · หัวข้อ 1</);
+  assert.match(run([{ sid: 'x', tid: 's1' }], []), /href="#\/x\/s1">อ่านต่อ · สรุปทบทวน</);
+  assert.match(run([], []), /href="#\/practice\/x">ฝึกทบทวน</);
+  assert.match(run([], ['k:t1', 'k:t2']), /href="#\/x\/t1">ทบทวน · หัวข้อ 1</);   // ติ๊กครบ ไม่มีประวัติ — ไม่บอกให้ «เริ่มอ่าน»
 });

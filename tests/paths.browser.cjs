@@ -2,7 +2,7 @@
 //   node tests/paths.browser.cjs                 (ต้องมีแพ็กเกจ playwright ของ Node · ในคลาวด์ใช้ NODE_PATH=$(npm root -g))
 //   node tests/paths.browser.cjs 3 5 --width 390 (เลือกบางเส้นทาง/บางความกว้าง)
 // ทุกเส้นทางรันที่ 390×844 (มือถือ) และ 1280×800 (จอคอม) · context ใหม่ทุกครั้ง (localStorage ว่าง) · เซิร์ฟเวอร์ไฟล์ของตัวเอง (ห้าม file://)
-//   1 ผู้อ่านใหม่: หน้าแรก «เลือกวิชาเพื่อเริ่มเรียน» → เลือกภาค (#/subjects) → วิชาที่มีเนื้อหาเต็ม → หัวข้อแรก (state.topic ถูก · เนื้อหาเติมแล้ว)
+//   1 ผู้อ่านใหม่: หน้าแรก «เลือกวิชาแล้วเริ่มอ่านได้เลย» → เลือกภาค (#/subjects) → วิชาที่มีเนื้อหาเต็ม → หัวข้อแรก (state.topic ถูก · เนื้อหาเติมแล้ว)
 //   2 ผู้อ่านเดิม: «เรียนต่อ» → หัวข้อที่ค้าง → «ฝึกเรื่องนี้» ท้ายหัวข้อ → ตอบปากเปล่า → เห็นผลใน #/progress → Back กลับหัวข้อเดิม
 //   3 ค้นหาคำรัสเซีย → เปิดผลที่เป็นหัวข้อ → คำถูกไฮไลต์ (mark.q-hit) และอยู่บนจอ → Back → คำค้น ขอบเขต ชนิดผลเหมือนเดิม
 //   4 ปากเปล่า: ตอบ 3 ข้อใน #/oral/<วิชา> → รีโหลด → สถานะรายข้อยังอยู่ (atlas-oral-v1 · ตัวเลขบนหน้า · แถบสีในหัวข้อ)
@@ -125,7 +125,7 @@ const PATHS = {
     let r = await pg.evaluate(() => { const c = document.querySelector('#view .s2-cta');
       return { t: c && c.textContent.replace(/\s+/g, ' ').trim(), href: c && c.getAttribute('href'), b: c && Math.round(c.getBoundingClientRect().bottom),
         keys: Object.keys(localStorage).filter(k => /^atlas-(sula|last|mysem|oral|practice|srs)/.test(k)) }; });
-    check('P1 หน้าแรก (ที่เก็บว่าง): «เลือกวิชาเพื่อเริ่มเรียน» อยู่ในจอแรก ลิงก์ไป #/subjects', /เลือกวิชาเพื่อเริ่มเรียน/.test(r.t || '') && r.href === '#/subjects' &&
+    check('P1 หน้าแรก (ที่เก็บว่าง): «เลือกวิชาแล้วเริ่มอ่านได้เลย» อยู่ในจอแรก ลิงก์ไป #/subjects', /เลือกวิชาแล้วเริ่มอ่านได้เลย/.test(r.t || '') && r.href === '#/subjects' &&
       r.b <= vp.ctx.viewport.height && r.keys.length === 0, r);
     await pg.click('#view .s2-cta');
     await pg.waitForFunction(() => state.v === 'subjects' && document.querySelector('#view .mysem [data-mysem]'));
@@ -309,7 +309,7 @@ const PATHS = {
       await pg.goto(B + '#/' + SID + '/full'); await ready(pg);
       await pg.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 30000 })
         .catch(() => pg.reload().then(() => pg.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 30000 })));
-      await pg.waitForSelector('#offlBtn', { timeout: 30000 });
+      await pg.click('.s6-head > summary'); await pg.waitForSelector('#offlBtn', { timeout: 30000 });
       await pg.click('#offlBtn');
       await pg.waitForFunction(() => /เก็บครบ|ไม่สำเร็จ/.test((document.getElementById('offlMsg') || {}).textContent || ''), null, { timeout: 300000 });
       const msg = await pg.$eval('#offlMsg', e => e.textContent);

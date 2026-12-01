@@ -154,6 +154,18 @@ with sync_playwright() as p:
     if found: pg.click("[data-pin3c]"); time.sleep(1.5)
     s1 = pg.evaluate("() => Math.round(document.querySelector('[data-pin3c]').getBoundingClientRect().top)") if found else None
     check("จอ 390 px: หยุดอ่านจนแถบกลับ แล้วกดเปิดเจาะลึก → หัวกล่องอยู่ที่เดิม (±3 px)", ok_bars and abs(s1 - s0) <= 3, {"แถบหลบแล้วกลับ": ok_bars, "หัวกล่อง": [s0, s1]})
+    # 3f) แถบบนแถบเดียว (html.s2-onebar · จอ ≤ 900 px · หน้าเดิมของ 3c): ช่องค้นหาพับเก็บ ไม่บังแถบชิป · navOffset = pinLine = ความสูงแถบชิป + 12
+    #     กดปุ่มค้นหาท้ายแถบชิป → ช่องค้นหาเปิดทับแถบชิปและได้โฟกัส · หน้าไม่เลื่อน เส้นอ่านไม่ขยับ (15 พ.ย. 2026)
+    ob = pg.evaluate("""() => { const tb = document.querySelector('.topbar'), tn = document.querySelector('#view .topic-nav'), hit = document.elementFromPoint(120, 20);
+      return { cls: document.documentElement.classList.contains('s2-onebar'), pos: getComputedStyle(tb).position, hit: !!hit && !!hit.closest('.topic-nav'),
+        top: Math.round(tn.getBoundingClientRect().top), off: navOffset(), pin: pinLine(), want: tn.offsetHeight + 12, y: Math.round(scrollY) }; }""")
+    pg.click("#view .topic-nav .tn-find"); time.sleep(0.5)
+    ob2 = pg.evaluate("""() => { const hit = document.elementFromPoint(120, 20);
+      return { focus: document.activeElement && document.activeElement.id, hit: !!hit && !!hit.closest('.topbar'), y: Math.round(scrollY), off: navOffset() }; }""")
+    pg.keyboard.press("Escape"); time.sleep(0.3)
+    check("จอ 390 px: แถบบนแถบเดียว — ช่องค้นหาพับเก็บ เส้นอ่าน = แถบชิป + 12 · กดปุ่มค้นหาแล้วช่องค้นหาเปิดทับแถบชิป หน้าไม่เลื่อน",
+          ob["cls"] and ob["pos"] == "fixed" and ob["hit"] and ob["top"] == 0 and ob["off"] == ob["want"] and ob["pin"] == ob["want"]
+          and ob2["focus"] == "search" and ob2["hit"] and ob2["y"] == ob["y"] and ob2["off"] == ob["off"], {"ก่อน": ob, "หลัง": ob2})
     ctx.close()
 
     # 3d) แบบ 3c บน Chrome มือถือ 820x1180 (แท็บเล็ต · มือถือแนวนอนก็เป็น): ป้าย .std2 .ed ไม่ตัดบรรทัดที่ 601–900 px หน้าจึงล้นแนวนอน
@@ -211,7 +223,11 @@ with sync_playwright() as p:
         ctx, pg = new_page(b, 1500, 900, errors, external)
         pg.goto(BASE + "#/suka/suka-l7"); idle(pg)
         pg.mouse.move(600, 500); pg.mouse.wheel(0, 3000); time.sleep(1.2)
-        t0 = pg.evaluate(LINE); pg.keyboard.press(key); time.sleep(1.5); t1 = pg.evaluate(REF)
+        t0 = pg.evaluate(LINE)
+        for _ in range(12):                              # จุดวัดตกบนช่องว่างในกล่องสูง (> 500 px) → เลื่อนต่อทีละนิดจนเจอข้อความ (15 พ.ย. 2026)
+            if t0 is not None: break
+            pg.mouse.wheel(0, 45); time.sleep(0.5); t0 = pg.evaluate(LINE)
+        pg.keyboard.press(key); time.sleep(1.5); t1 = pg.evaluate(REF)
         check("ปุ่ม %s คงข้อความที่อ่าน (±3 px)" % key, t0 is not None and t1 is not None and abs(t1 - t0) <= 3, [t0, t1])
         ctx.close()
 

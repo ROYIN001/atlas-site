@@ -58,7 +58,7 @@ async function page(req) {
   } catch (err) {
     return (await c.match(SHELL)) || new Response(
       '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-      '<title>Study Program</title><p style="font:16px sans-serif;padding:32px">ออฟไลน์ และเครื่องนี้ยังไม่เคยเปิดเว็บนี้ — ต่อเน็ตแล้วลองใหม่</p>',
+      '<title>Атлас курса</title><p style="font:16px sans-serif;padding:32px">ออฟไลน์ และเครื่องนี้ยังไม่เคยเปิดเว็บนี้ — ต่อเน็ตแล้วลองใหม่</p>',
       { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } });
   }
 }

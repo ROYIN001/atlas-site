@@ -198,7 +198,7 @@ const TESTS = {
     await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 30000 })
       .catch(() => page.reload().then(() => page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 30000 })));
     await ready(page, SID);
-    await page.waitForSelector('#offlBtn', { timeout: 30000 });
+    await page.click('.s6-head > summary'); await page.waitForSelector('#offlBtn', { timeout: 30000 });
     const t0 = Date.now();
     await page.click('#offlBtn');
     await page.waitForFunction(() => /เก็บครบ|ไม่สำเร็จ/.test((document.getElementById('offlMsg') || {}).textContent || ''), null, { timeout: 300000 });
@@ -252,7 +252,7 @@ const TESTS = {
       await page.goto(base + '#/' + sid + '/full');
       await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 30000 })
         .catch(() => page.reload().then(() => page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 30000 })));
-      await page.waitForSelector('#offlBtn', { timeout: 30000 });
+      await page.click('.s6-head > summary'); await page.waitForSelector('#offlBtn', { timeout: 30000 });
       await page.click('#offlBtn');
       await page.waitForFunction(() => /เก็บครบ|ไม่สำเร็จ/.test((document.getElementById('offlMsg') || {}).textContent || ''), null, { timeout: 300000 });
       return page.evaluate(() => document.getElementById('offlMsg').textContent);
