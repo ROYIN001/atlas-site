@@ -13,7 +13,11 @@
   --s2-mono: "IBM Plex Mono", "IBM Plex Sans Thai", ui-monospace, monospace;
   --s2-math: "Cambria Math", "STIX Two Math", "Latin Modern Math", "Noto Sans Math", math;
   --s2-sum: var(--accent);      --s2-sum-bg: var(--wash);
-  --s2-exp: #2E62A8;            --s2-exp-bg: #E7EEF8;
+  --s2-src: #2E62A8;            --s2-src-bg: #E7EEF8;      /* ถ้อยคำต้นทาง (RU) */
+  --s2-exp: var(--ink-3);       --s2-exp-bg: var(--s2-sunk); /* อธิบาย = สีกลาง */
+  --s2-ed: var(--ink-3);                                     /* ผู้เรียบเรียง = เทา + เส้นประ */
+  --s2-subj: #5C6A14;           --s2-subj-bg: #F1F4E0;       /* สีเฉพาะวิชา (ค่าเริ่มต้น · วิชาทับได้ใน js/subj/<sid>.css) */
+  --s2-okc: #2F7D32;                                         /* ป้ายคำตอบถูก */
   --s2-deep: #6A4CA8;           --s2-deep-bg: #F1EDF9;
   --s2-prac: var(--accent-2);   --s2-prac-bg: var(--wash-2);
   --s2-trap: var(--crit);       --s2-trap-bg: #F9E7E3;
@@ -43,7 +47,9 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .std2 {
-    --s2-exp: #8BB2EC;  --s2-exp-bg: #152338;
+    --s2-src: #8BB2EC;  --s2-src-bg: #152338;
+    --s2-subj: #B9C96A; --s2-subj-bg: #262A12;
+    --s2-okc: #7FC66B;
     --s2-deep: #B9A5F0; --s2-deep-bg: #1F1A33;
     --s2-trap-bg: #37181A;
     --s2-ok-bg: #11301F;
@@ -59,7 +65,9 @@
   }
 }
 :root[data-theme="dark"] .std2 {
-  --s2-exp: #8BB2EC;  --s2-exp-bg: #152338;
+  --s2-src: #8BB2EC;  --s2-src-bg: #152338;
+  --s2-subj: #B9C96A; --s2-subj-bg: #262A12;
+  --s2-okc: #7FC66B;
   --s2-deep: #B9A5F0; --s2-deep-bg: #1F1A33;
   --s2-trap-bg: #37181A;
   --s2-ok-bg: #11301F;
@@ -122,7 +130,7 @@
 .std2 .ed {
   display: inline-block; font: 600 11px/1.65 var(--s2-thai); letter-spacing: 0;
   padding: 0 8px; border-radius: 999px; white-space: nowrap; vertical-align: .08em;
-  background: var(--s2-prac-bg); color: var(--s2-prac);
+  background: transparent; color: var(--ink-2); border: 1px dashed var(--s2-ed);
 }
 
 /* ---------- 4. หัวส่วน (учебный вопрос) ---------- */
@@ -324,8 +332,8 @@
 /* ---------- 8. นิยามรัสเซีย ---------- */
 .std2 .ru-box {
   margin: 18px 0; padding: 14px 18px 14px; border-radius: 12px;
-  background: var(--s2-ru-bg); border: 1px solid color-mix(in srgb, var(--s2-exp) 16%, var(--line));
-  border-left: 3px solid var(--s2-exp);
+  background: var(--s2-ru-bg); border: 1px solid color-mix(in srgb, var(--s2-src) 16%, var(--line));
+  border-left: 3px solid var(--s2-src);
 }
 .std2 .ru-l {
   display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 8px;
@@ -333,12 +341,12 @@
 }
 .std2 .ru-l::before {
   content: "RU"; content: "RU" / ""; padding: 3px 6px 2px; border-radius: 5px; transform: translateY(-1px);
-  font: 600 10px/1 var(--s2-mono); letter-spacing: .12em; background: var(--s2-exp); color: var(--s2-on);
+  font: 600 10px/1 var(--s2-mono); letter-spacing: .12em; background: var(--s2-src); color: var(--s2-on);
 }
 .std2 .ru-box p[lang="ru"] { margin: 0 0 10px; font-size: 15.5px; line-height: 1.68; color: var(--ink); }
 .std2 .ru-box > :last-child { margin-bottom: 0; }
 .std2 .ru-th {
-  margin: 10px 0 0; padding: 9px 0 0; border-top: 1px dashed color-mix(in srgb, var(--s2-exp) 28%, var(--line));
+  margin: 10px 0 0; padding: 9px 0 0; border-top: 1px dashed color-mix(in srgb, var(--s2-src) 28%, var(--line));
   font-size: 14.5px; line-height: 1.7; color: var(--ink-2);
 }
 .std2 .ru-ol { margin: 4px 0 10px; padding-left: 1.5em; font-size: 15px; line-height: 1.65; }
@@ -436,12 +444,13 @@
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 6px;
   font: 600 12.5px/1.5 var(--s2-thai); color: var(--ink-3);
 }
+.std2 .tip-l { color: var(--s2-ed); }
 .std2 .tip p { margin: 6px 0 0; font-size: 14.5px; color: var(--ink-2); }
 .std2 .add {
   margin: 18px 0; padding: 12px 18px 12px; border-radius: 4px 12px 12px 4px;
-  background: var(--s2-prac-bg); border-left: 3px solid var(--s2-prac);
+  background: transparent; border: 1.5px dashed var(--s2-ed); border-left-width: 3px;
 }
-.std2 .add-l { color: var(--s2-prac); }
+.std2 .add-l { color: var(--s2-ed); }
 .std2 .add-l::before {
   content: ""; width: 15px; height: 15px; background: currentColor;
   -webkit-mask: var(--s2-i-pen) center / contain no-repeat; mask: var(--s2-i-pen) center / contain no-repeat;
@@ -450,9 +459,9 @@
 .std2 .add > :last-child { margin-bottom: 0; }
 .std2 .srcnote {
   margin: 18px 0; padding: 12px 16px; border-radius: 12px;
-  background: var(--s2-card); border: 1px dashed color-mix(in srgb, var(--s2-prac) 55%, var(--line-2));
+  background: var(--s2-card); border: 1.5px dashed var(--s2-ed);
 }
-.std2 .srcnote-l { color: var(--s2-prac); }
+.std2 .srcnote-l { color: var(--s2-ed); }
 .std2 .srcnote-l::before {
   content: "SRC ≠"; content: "SRC ≠" / ""; padding: 3px 6px 2px; border-radius: 5px;
   font: 600 10px/1 var(--s2-mono); letter-spacing: .1em; border: 1px solid currentColor;
@@ -486,7 +495,7 @@
   font: 600 11px/1.7 var(--s2-thai);
 }
 .std2 .al-tag.pre { background: var(--s2-sum-bg); color: var(--s2-sum); }
-.std2 .al-tag.meas { background: var(--s2-prac-bg); color: var(--s2-prac); }
+.std2 .al-tag.meas { background: var(--s2-exp-bg); color: var(--s2-exp); }
 .std2 .al-tag.post { background: var(--s2-card); color: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); }
 .std2 ol.feat {
   list-style: none; margin: 8px 0 18px; padding: 0;
@@ -595,7 +604,7 @@
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 8px 0 4px; padding: 10px 14px;
   border-radius: 10px; background: var(--s2-ok-bg); border: 1px solid color-mix(in srgb, var(--ok) 35%, transparent);
 }
-.std2 .ansline .ans-k { margin: 0; background: var(--ok); color: var(--s2-on); box-shadow: none; }
+.std2 .ansline .ans-k { margin: 0; background: var(--s2-okc); color: var(--s2-on); box-shadow: none; }
 .std2 .ansline .ans-v { font: 600 16px/1.5 var(--s2-mono); color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 
 /* ---------- 17. ส่วนฝึกสอบ (การ์ดแถบสีส้ม) ---------- */
@@ -720,11 +729,11 @@
   margin: 0; padding: 4px 16px 16px; border: 0; font-size: 16px; color: var(--ink);
 }
 .std2 .ans-ru {
-  padding: 14px 16px; border-radius: 12px; background: var(--s2-ru-bg); border-left: 3px solid var(--s2-exp);
+  padding: 14px 16px; border-radius: 12px; background: var(--s2-ru-bg); border-left: 3px solid var(--s2-src);
 }
 .std2 .ans-ru .ans-l::before {
   content: "RU"; content: "RU" / ""; padding: 3px 6px 2px; border-radius: 5px; transform: translateY(-1px);
-  font: 600 10px/1 var(--s2-mono); letter-spacing: .12em; background: var(--s2-exp); color: var(--s2-on);
+  font: 600 10px/1 var(--s2-mono); letter-spacing: .12em; background: var(--s2-src); color: var(--s2-on);
 }
 .std2 .ans-ru p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.8; }
 .std2 .ans-ru > :last-child, .std2 .ans-th > :last-child { margin-bottom: 0; }
@@ -750,7 +759,7 @@
 .std2 .lg.dot::before { width: 9px; height: 9px; border: 0; border-radius: 50%; background: var(--c); }
 .std2 .lg-ref { --c: var(--accent); }     /* ค่าที่จุดอ้างอิง */
 .std2 .lg-meas { --c: var(--accent-2); }  /* ค่าที่วัด */
-.std2 .lg-lin { --c: var(--s2-exp); }     /* ค่าประมาณเชิงเส้น */
+.std2 .lg-lin { --c: var(--s2-src); }     /* ค่าประมาณเชิงเส้น */
 .std2 .lg-new { --c: var(--s2-new); }     /* ผลลัพธ์ใหม่ */
 .std2 .anim-ctrl {
   display: flex; align-items: center; gap: 10px; padding: 10px 12px;
@@ -845,9 +854,9 @@
 }
 .std2 p.src::before {
   content: "SRC"; content: "SRC" / ""; display: inline-block; margin-right: 8px; padding: 2px 6px 1px; border-radius: 5px;
-  font: 600 10px/1.3 var(--s2-mono); letter-spacing: .12em; color: var(--accent-2); border: 1px solid currentColor; vertical-align: .1em;
+  font: 600 10px/1.3 var(--s2-mono); letter-spacing: .12em; color: var(--s2-src); border: 1px solid currentColor; vertical-align: .1em;
 }
-.std2 p.src b { color: var(--accent-2); font-weight: 500; }
+.std2 p.src b { color: var(--s2-src); font-weight: 500; }
 
 /* ---------- 23. จอแคบ (อิงความกว้างของ .std2 เอง ไม่ใช่ของหน้าจอ) ---------- */
 @container std2 (max-width: 760px) {
