@@ -33,6 +33,8 @@ js/subj/<วิชา>.js|.css          10 วิชา (tau surn suka asu intel
 src/build_data.py               สร้าง data/ix + manifest จาก data/t · เขียน ?v= ใน index.html + DATA_VERSION · รัน src/build_steps/*.py
 src/build_steps/                figdim.py · qa.py · rel.py + README.md — ขั้นเพิ่มเติม run(ctx) (หัวข้อ 14)
 src/buildlib.py                 stable_id() (= stableId ใน app.js · qa.py ใช้ · tests/hooks ตรวจ) · plain() ยังไม่มีขั้นไหนใช้ (ไม่เท่ากับ plain ของ build_data)
+tools/std2/                      ชุดกลาง STD2: std2.css · js/core.js · js/quiz.js · tools/*.py · คู่มือ (หัวข้อ 9) — แก้บล็อกใน app.css/app.js ผ่านนี่เท่านั้น
+claude/มาตรฐาน-วิชาใหม่.md        มาตรฐานสร้างวิชาใหม่ 1.0: แกน · ภาษาสี · โปรไฟล์ · 11 ขั้น · การอ่านต้นทาง (คู่กับ tools/std2/NOTES-GUIDE.md · PLAN-TEMPLATE.md)
 src/verify.py                   ตรวจทั้งเว็บด้วย Playwright ตามหัวข้อ 4
 src/counts.py + counts-baseline.json   ด่าน «จำนวนต้องไม่ลดลง» (หัวข้อ 4)
 src/blocks.py + blocks.json     sha1 ของบล็อกที่ประกอบอัตโนมัติ — ห้ามแก้บล็อกมือ (หัวข้อ 4)
@@ -79,9 +81,9 @@ _work/                          (อยู่ใน .gitignore — บนเค�
 | `/* ---- router (v5)` | ที่อยู่ `#/…` · `go` `navTopic` `scrollToTopic` `scrollToTarget` · งานกระโดด `NAVBUSY` (หัวข้อ 13, 14) |
 | `/* ---- search ---- */` | ค้นหา: ดัชนีโหลดทีละวิชา `IXST` `loadIndex` `ixUrl` · หน้าผล `#/search/…` (หัวข้อ 14.4) |
 | `function buildIndex` | สร้างดัชนีค้นหาจาก `IXHAY` ที่โหลดมาจาก `data/ix/` |
-| `/* ===== ТАУ: демонстрации (window.TAUDEMOS)` | **ย้ายออกจาก app.js แล้ว (14 ต.ค. 2026)** — บล็อกเดิม 30 ฟังก์ชัน (Т.6–Т.11) อยู่ใน `js/subj/tau.js` ต่อจากแอนิเมชัน STD2 ของ ТАУ · ต้นฉบับ `_work/taustd2/demos/tau-legacy.js` (บล็อกเดิมทั้งก้อน + `Object.assign(DEMOS, window.TAUDEMOS …)`) ประกอบด้วย `python _work/std2/tools/assemble.py _work/taustd2/assemble.json` · **ห้ามรัน `_work/demos/assemble.py` รุ่นเดิม** (บล็อกไม่อยู่ใน app.js แล้ว · แก้ที่ tau-legacy.js) · `tests/audit-integrity` หาเครื่องหมายบล็อกใน js/subj/tau.js · CSS `.tau` ยังอยู่ใน app.css |
-| `/* ===== СН ЛА (ฉบับยกระดับ): демонстрации (window.NAVDEMOS)` | เดโมของ СН ЛА ทั้งวิชา (ครบ 22 หัวข้อในมาตรฐานกลาง v2 · 27 ก.ย. 2026) — 54 ฟังก์ชัน: แอนิเมชันทีละขั้น 41 ตัว (`nav<N>-*`, `navapp-*`) + แบบจำลองเดิมฉบับแก้ 13 ตัว `legacy-<key>.js` ที่**ทับ key เดิมใน DEMOS** (sphereparts, culm, celest, kepler, starpair, trassa, refr, euler, bins, filterconv, mnk, gdop, atmo — ฟังก์ชัน `demoX` เดิมใน app.js ไม่ถูกเรียกแล้ว) · วางหลังบล็อก STD2 ก่อน `/* ================= APP` — ต้นฉบับ `_work/navpilot/demos/<key>.js` ประกอบด้วย `_work/navpilot/build.py` (รัน `_work/std2/tools/integrate.py` ก่อน แล้วแทนที่เฉพาะบล็อกนี้ + entry `nav` ของ DEEP) · เนื้อหา `_work/navpilot/v2/src/*.src.html` → `build_topic.py` → `v2/out` → `data/t/nav__*.json` · สถานะและรายการค้าง `_work/navpilot/R-STATUS.md` |
-| `/* ===== STD2 JS BEGIN` · `/* ===== STD2 CSS BEGIN` | **มาตรฐานกลาง v2 ของทุกวิชา** (ดูหัวข้อ 9) — เอนจินแอนิเมชันทีละขั้น `window.STEPS2` + ปุ่ม `data-jump2` + ควิซ `DEMOS["quiz2"]` · CSS namespace `.std2` · **ห้ามแก้ในบล็อกโดยตรง** แก้ที่ `_work/std2/` แล้วรัน `python3 _work/std2/tools/integrate.py` |
+| `/* ===== ТАУ: демонстрации (window.TAUDEMOS)` | **ย้ายออกจาก app.js แล้ว (14 ต.ค. 2026)** — บล็อกเดิม 30 ฟังก์ชัน (Т.6–Т.11) อยู่ใน `js/subj/tau.js` ต่อจากแอนิเมชัน STD2 ของ ТАУ · ต้นฉบับ `_work/taustd2/demos/tau-legacy.js` (บล็อกเดิมทั้งก้อน + `Object.assign(DEMOS, window.TAUDEMOS …)`) ประกอบด้วย `python tools/std2/tools/assemble.py _work/taustd2/assemble.json` · **ห้ามรัน `_work/demos/assemble.py` รุ่นเดิม** (บล็อกไม่อยู่ใน app.js แล้ว · แก้ที่ tau-legacy.js) · `tests/audit-integrity` หาเครื่องหมายบล็อกใน js/subj/tau.js · CSS `.tau` ยังอยู่ใน app.css |
+| `/* ===== СН ЛА (ฉบับยกระดับ): демонстрации (window.NAVDEMOS)` | เดโมของ СН ЛА ทั้งวิชา (ครบ 22 หัวข้อในมาตรฐานกลาง v2 · 27 ก.ย. 2026) — 54 ฟังก์ชัน: แอนิเมชันทีละขั้น 41 ตัว (`nav<N>-*`, `navapp-*`) + แบบจำลองเดิมฉบับแก้ 13 ตัว `legacy-<key>.js` ที่**ทับ key เดิมใน DEMOS** (sphereparts, culm, celest, kepler, starpair, trassa, refr, euler, bins, filterconv, mnk, gdop, atmo — ฟังก์ชัน `demoX` เดิมใน app.js ไม่ถูกเรียกแล้ว) · วางหลังบล็อก STD2 ก่อน `/* ================= APP` — ต้นฉบับ `_work/navpilot/demos/<key>.js` ประกอบด้วย `_work/navpilot/build.py` (รัน `tools/std2/tools/integrate.py` ก่อน แล้วแทนที่เฉพาะบล็อกนี้ + entry `nav` ของ DEEP) · เนื้อหา `_work/navpilot/v2/src/*.src.html` → `build_topic.py` → `v2/out` → `data/t/nav__*.json` · สถานะและรายการค้าง `_work/navpilot/R-STATUS.md` |
+| `/* ===== STD2 JS BEGIN` · `/* ===== STD2 CSS BEGIN` | **มาตรฐานกลาง v2 ของทุกวิชา** (ดูหัวข้อ 9) — เอนจินแอนิเมชันทีละขั้น `window.STEPS2` + ปุ่ม `data-jump2` + ควิซ `DEMOS["quiz2"]` · CSS namespace `.std2` · **ห้ามแก้ในบล็อกโดยตรง** แก้ที่ `tools/std2/` → `python tools/std2/tools/integrate.py` → `python src/blocks.py --update std2-css std2-js` |
 
 **ลำดับการทำงานเวลาผู้อ่านเปิดวิชา**
 `go({v:"subject", id})` → `renderSubject()` วาดหัวข้อทั้งหมดแต่ใส่แค่กล่องว่าง (+ `HOOKS.render("subject-head"/"subject-end")` → `HOOKS.run("subject")`)
@@ -93,6 +95,8 @@ _work/                          (อยู่ใน .gitignore — บนเค�
 ระหว่างที่ยังไม่มา การค้นหาจะเจอแค่ชื่อวิชา ชื่อหัวข้อ และคำศัพท์ แล้วหน้าผลค้นหาเติมเองทุกครั้งที่วิชาหนึ่งมาถึง (หัวข้อ 14.4)
 
 ## 3. เพิ่มวิชาใหม่ — เช็กลิสต์
+
+**วิชาใหม่ทั้งวิชา: อ่าน `claude/มาตรฐาน-วิชาใหม่.md` ก่อน** (ขั้นตอน 11 ขั้น · ด่านเจ้าของงาน) — เช็กลิสต์ล่างคือส่วนประกอบไฟล์
 
 1. `data/t/<วิชา>__<หัวข้อ>.json` หนึ่งไฟล์ต่อหนึ่งหัวข้อ รูปแบบ `{"html": "…"}`
    — ทั้งหัวข้อเนื้อหา (`topics`) และบล็อกสรุป (`summary`) ใช้โฟลเดอร์เดียวกัน
@@ -223,7 +227,7 @@ session หลักรันด้วย **fable** ทำหน้าที่�
   สั่ง «เขียนรายงาน/แก้ก่อนเทิร์นที่ 18» และให้รายการแก้แบบ old→new ชี้จุด ห้ามให้ agent ไป
   grep ค้นเองกว้าง ๆ (เคยหมด 40 เทิร์นไปกับ grep โดยไม่ได้แก้อะไร) · ถ้าล้ม retry ได้ 1 ครั้ง
 - ก่อน lang-review ให้ถอดแท็ก html เป็น `_work/review/<วิชา>__<หัวข้อ>.txt` ก่อน ประหยัดเทิร์นมาก
-- demo-writer หลายตัวเขียน `_work/demos/<key>.js` แยกไฟล์ แล้ว Fable ประกอบด้วย `assemble.py` (วิธีเดิมของ ТАУ — ปัจจุบันใช้ `_work/<วิชา>std2/demos/` + `_work/std2/tools/assemble.py` · หัวข้อ 2, 15)
+- demo-writer หลายตัวเขียน `_work/demos/<key>.js` แยกไฟล์ แล้ว Fable ประกอบด้วย `assemble.py` (วิธีเดิมของ ТАУ — ปัจจุบันใช้ `_work/<วิชา>std2/demos/` + `tools/std2/tools/assemble.py` · หัวข้อ 2, 15)
   (ดูหัวข้อ 2) — ห้ามให้ agent แก้ app.js ตรง ๆ · เดโมทุกตัวห้ามมีข้อความบนจอที่อ้าง
   «ดูคอมเมนต์ในโค้ด/หัวไฟล์/ให้ reviewer ตรวจ» เพราะผู้อ่านไม่เห็น
 - ตรวจอักษรไทยติดซีริลลิกในคำเดียว (เช่น «สл.», «сูตร») ด้วย regex
@@ -255,9 +259,9 @@ session หลักรันด้วย **fable** ทำหน้าที่�
 ## 9. มาตรฐานกลาง v2 (STD2) — รูปแบบหัวข้อของทุกวิชาต่อจากนี้ (เพิ่ม 23 ก.ย. 2026)
 
 เจ้าของงานอนุมัติรูปแบบ «ผสม» (แบบ 4) จาก СН ЛА nav-7, nav-12 แล้วตัดสินว่า **«เอาเป็นมาตรฐานกลางสำหรับการทำทุกวิชา»** — วิชาที่ยกระดับต่อจากนี้ใช้ชุดเดียวกัน ไม่โคลน CSS/JS ต่อวิชา
-- **อ่าน `_work/std2/README.md` ก่อนเริ่มยกระดับวิชาใด ๆ** (ที่มา · โครงหัวข้อ · เป้าหมายที่วัดได้ · ลำดับงาน · บทเรียน) · สเปก html ตรงตัว `_work/std2/COMPONENTS.md` · แม่แบบคำสั่ง `WRITER.md` / `REVIEW.md`
+- **อ่าน `tools/std2/README.md` ก่อนเริ่มยกระดับวิชาใด ๆ** (ที่มา · โครงหัวข้อ · เป้าหมายที่วัดได้ · ลำดับงาน · บทเรียน) · สเปก html ตรงตัว `tools/std2/COMPONENTS.md` · แม่แบบคำสั่ง `WRITER.md` / `REVIEW.md`
 - โครงหนึ่งส่วน (учебный вопрос): หัวส่วน `.sec-h` → สรุป 1 นาที `.k-sum` → แผนที่ย่อ `nav.tmap` → การ์ดหัวข้อย่อย `section.sub` (`.lead` ใจความ → `.k-exp` อธิบาย → `details.deep` เจาะลึกพับเก็บ) → กับดักข้อสอบ `.k-trap` กล่องเดียว → ฝึกสอบ `section.sub.prac` (ควิซ `quiz2` + ปุ่มไปคำถามสอบ/โจทย์) · ท้ายหัวข้อ: ฝึกสอบรวม (`details.qa` ปากเปล่า) + สรุปก่อนสอบ · ทั้งหัวข้อครอบ `<div class="std2">` · สูตรเป็น MathML
-- ชุดกลาง (`_work/std2/`, บนเครื่องเท่านั้น): `std2.css` · `js/core.js` (`window.STEPS2`) · `js/quiz.js` · `tools/` (`integrate.py` เขียนบล็อก STD2 เข้า app.css/app.js · `build_topic.py` แปลง `$…$` เป็น MathML · `check.py` · `coverage.py` · `preview.py` · `demotest.py --steps` · `siteshot.py` · `mml.py`)
+- ชุดกลาง (`tools/std2/` ใน repo · เดิมอยู่ที่ `tools/std2/`): `std2.css` · `js/core.js` (`window.STEPS2`) · `js/quiz.js` · `tools/` (`integrate.py` เขียนบล็อก STD2 เข้า app.css/app.js · `build_topic.py` แปลง `$…$` เป็น MathML · `check.py` · `coverage.py` · `preview.py` · `demotest.py --steps` · `siteshot.py` · `mml.py`)
 - ของแต่ละวิชา: เนื้อหา `data/t/` + เดโมเฉพาะวิชาในบล็อก `window.<วิชา>DEMOS` ของวิชานั้น (เรียก `window.STEPS2` ได้เลย) + สคริปต์ประกอบของวิชา (แบบ `_work/navpilot/build.py`)
 - แก้ชุดกลางแล้ว **ทุกวิชาที่ใช้ `.std2` เปลี่ยนตาม** — รัน `src/verify.py` ทุกวิชานั้น · หน้าที่ยาวมากใช้ `--timeout 240`
 - ข้อควรระวังที่เจอแล้ว: รูปจากสไลด์ห้ามอยู่ใน `details.deep` (verify ได้ `nosrc`) · โค้ดระดับบนสุดของเดโมที่แตะ `document` ต้องเช็ก `typeof document` (tests รัน app.js ใน vm) · กระโดดภายในหัวข้อใช้ `data-jump2` · ลิงก์ข้ามหัวข้อ/วิชาใช้ `<a href="#/<วิชา>/<หัวข้อ>[/<id>]">` (หัวข้อ 13 · tests ตรวจว่าปลายทางมีจริง)
@@ -274,7 +278,7 @@ session หลักรันด้วย **fable** ทำหน้าที่�
 → `totxt.py` → ผู้ตรวจเทคนิค + ภาษา **แยกกัน** (หัวข้อยาวแบ่งครึ่ง a/b) → ผู้ควบคุมตัดสิน (ตรวจซ้ำทุกข้อ «เอกสารภาควิชาน่าจะผิด» ด้วยตาจากต้นทาง) → `applyfix.py` + แก้มือ → `rebalance.py` (ถ้า check เตือน) → สร้าง/ตรวจซ้ำ
 → **ใต้ล็อก:** `assemble.py` (หัวข้อ/วิชาใหม่ `insert` พร้อม `chk: false` · ตั้ง `chk: true` + `rev` หลังผ่านผู้ตรวจทั้งสอง) → `python src/build_data.py` → `python src/counts.py --update` (อ่าน diff · ลด = ต้องอธิบาย) → ratchet `tests/content-allow.json` + `CAP` ถ้าหัวข้อเดิมอยู่ในรายการ → `node --test tests/*.test.cjs` → `python src/verify.py --subject <วิชา> --mobile --no-throttle --timeout 240` PASS → คืนล็อก → `siteshot.py --subject <วิชา> --prefix <p>` ดูภาพจากเว็บจริง
 
-### ส่วนกลางที่ใช้ร่วม (เจ้าของชุดกลาง = เซสชัน A · แก้ `_work/std2/**` ใต้ล็อกเท่านั้น)
+### ส่วนกลางที่ใช้ร่วม (เจ้าของชุดกลาง = เซสชัน A · แก้ `tools/std2/**` แล้วรัน integrate)
 - `tools/assemble.py <_work/<วิชา>std2/assemble.json>` — ประกอบหัวข้อ STD2 ของวิชาหนึ่ง: แทนที่เฉพาะ entry `"<sid>"` ของ `DEEP` (assert ไบต์นอก entry ไม่เปลี่ยน · `insert` หัวข้อใหม่ · `set`/`drop` ฟิลด์ เช่น `chk` `rev` `src` `lec` · ลบ `demo` ที่ย้ายเข้าเนื้อหา) + `data/t` + `js/subj/<sid>.js|.css` (ต่อจาก `demos/*.js`) + รูป (≤ 780 px) + `node --check` + ตรวจ key/รูปที่วาง · ต้องมีโฟลเดอร์ล็อก · ไม่รัน build_data
 - `tools/totxt.py` (ต้นฉบับ → ข้อความมีเลขบรรทัดให้ผู้ตรวจ · แท็กกลายเป็นช่องว่าง — OLD ของผู้ตรวจที่คัดจาก .txt บางข้อจึงหาไม่เจอใน src) · `tools/vis.py` (ข้อความ «เห็นทันที» ต่อส่วน — ไม่นับ `details.deep/qa/sol` ควิซ สูตร · ใส่ JSON ฉบับเดิมเพื่อได้ %)
 - `tools/applyfix.py <รายงาน.md> --dir <งานวิชา> --file <src ปริยาย> [--skip/--only/--dry]` — ใช้คู่ OLD/NEW ที่พบครั้งเดียวพอดี · ไฟล์จากหัวรายการ · คู่หลายคู่ในบรรทัดเดียว «- OLD: `a` → NEW: `b`» · บรรทัดที่มีข้อความต่อท้ายพร้อม backtick อีกคู่ใช้คู่แรกเท่านั้นและเตือน ⚠
@@ -284,7 +288,7 @@ session หลักรันด้วย **fable** ทำหน้าที่�
 - **คำถามปากเปล่าใหม่ใส่ `id` เองเสมอ** (`<prefix>-oral<N>`) — ถ้าข้อความซ้ำกับหัวข้อสรุป s4 แล้วไม่ใส่ id, `qa.py` จะให้ id ฐานแก่หัวข้อที่เรียงก่อนและต่อท้าย id ของ s4 → ผลซ้อม/SRS ของผู้อ่านหาย
 - Windows: ตั้ง `PYTHONIOENCODING=utf-8` ก่อนรันเครื่องมือทุกตัว · ไฟล์ใน working tree เป็น CRLF (`core.autocrlf`) ทำให้ `practice.test.cjs` «compact JSON … trailing newline» ตกในเครื่อง (CI บน Linux ไม่ตก) · Git Bash แปลงอาร์กิวเมนต์ที่ขึ้นต้น `/` เป็นพาธ (`#/tau/sum` ไม่โดน แต่ `/tau/sum` โดน) → `MSYS_NO_PATHCONV=1` · heredoc ของ Git Bash ยุบ `\\` → สคริปต์ที่มีแบ็กสแลชเขียนเป็นไฟล์ก่อน
 - รูปจาก PDF: เรนเดอร์ด้วย pymupdf ที่ `C:\Users\Royin\kb\.packages` (`PYTHONPATH` ชี้ไปที่นั่น) · เครื่องมือ Read เปิด PDF ไม่ได้ในเครื่องนี้ (ไม่มี pdftoppm)
-- **วิธีรัน workflow ยกระดับทั้งวิชา (เจ้าของงานสั่งให้ใช้กับทุกวิชาต่อจากนี้ · 14 ต.ค. 2026) — อ่าน `_work/std2/WORKFLOW.md` ก่อนเขียนสคริปต์ทุกครั้ง** · สรุป: คิวมีลำดับความสำคัญ (ขั้นหลังก่อน) · ผู้สร้างใส่ `errors: ""` เมื่อไม่มีข้อผิดพลาด และสั่งแก้เฉพาะ ✗/ข้อผิดพลาดจริง · แผน ≤ 30 K · งบ «เห็นทันที» ต่อส่วนเป็นเพดานแข็ง + **ย่ออัตโนมัติ (ย้ายเข้า details.deep) ก่อนตรวจเมื่อเกิน × 1,15** · ผู้ตรวจภาษาทีละช่วง ≤ 300 บรรทัด ห้าม Grep ยืนยัน OLD/ค้นหัวข้ออื่น ส่งผลภายในเทิร์นที่ 15 · ผู้ตรวจ/ผู้หักล้างลองใหม่อัตโนมัติ 1 ครั้งเมื่อไม่มีผล · ข้อมูลใหญ่ส่งเป็นไฟล์ · ทำต่อด้วย `from`/`gaps` ไม่ใช่ resumeFromRunId · เครื่องมือกลาง `_work/std2/tools/wfapply.py` `wfleftover.py` `wfwatch.py` `wfstate.py` `wfbuildinfo.py` (`--dir _work/<วิชา>std2`) · ตัวอย่าง `_work/sukastd2/wf-suka-v2.js` (+ `mkv2.py`)
+- **วิธีรัน workflow ยกระดับทั้งวิชา (เจ้าของงานสั่งให้ใช้กับทุกวิชาต่อจากนี้ · 14 ต.ค. 2026) — อ่าน `tools/std2/WORKFLOW.md` ก่อนเขียนสคริปต์ทุกครั้ง** · สรุป: คิวมีลำดับความสำคัญ (ขั้นหลังก่อน) · ผู้สร้างใส่ `errors: ""` เมื่อไม่มีข้อผิดพลาด และสั่งแก้เฉพาะ ✗/ข้อผิดพลาดจริง · แผน ≤ 30 K · งบ «เห็นทันที» ต่อส่วนเป็นเพดานแข็ง + **ย่ออัตโนมัติ (ย้ายเข้า details.deep) ก่อนตรวจเมื่อเกิน × 1,15** · ผู้ตรวจภาษาทีละช่วง ≤ 300 บรรทัด ห้าม Grep ยืนยัน OLD/ค้นหัวข้ออื่น ส่งผลภายในเทิร์นที่ 15 · ผู้ตรวจ/ผู้หักล้างลองใหม่อัตโนมัติ 1 ครั้งเมื่อไม่มีผล · ข้อมูลใหญ่ส่งเป็นไฟล์ · ทำต่อด้วย `from`/`gaps` ไม่ใช่ resumeFromRunId · เครื่องมือกลาง `tools/std2/tools/wfapply.py` `wfleftover.py` `wfwatch.py` `wfstate.py` `wfbuildinfo.py` (`--dir _work/<วิชา>std2`) · ตัวอย่าง `_work/sukastd2/wf-suka-v2.js` (+ `mkv2.py`)
 - **workflow ตรวจเทคนิคที่ได้ผล:** ผู้ตรวจส่งผลเป็นข้อมูลโครงสร้าง (schema) แบ่งหัวข้อเป็นชิ้น ~120–320 บรรทัดของ .txt แล้วมีผู้ตรวจอีกตัว «พยายามหักล้าง» ทุกข้อ (confirmed / modify + new_fixed / refuted) — ผู้ตรวจที่ต้องเขียนไฟล์เองหมดเทิร์นบ่อยกับส่วนยาว
 - **subagent:** `lang-reviewer` มักไม่ยอมเขียนไฟล์รายงาน .md (รายงานอยู่ในผลลัพธ์ — ผู้ควบคุมบันทึกลง `review/` เอง) · ผู้เขียน/ผู้ตรวจที่หมดเทิร์นจะจบโดยไม่รายงาน → สั่ง «เขียนไฟล์ภายในเทิร์นที่ 8» และห้ามอ่าน app.js · NEW ในรายงานบางข้อมี `\t` กลายเป็นอักขระ tab (เช่น `$R_{	{кр}}$`) → ตรวจก่อนใช้
 
