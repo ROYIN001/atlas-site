@@ -11,7 +11,7 @@ Read [workflow-contract.md](references/workflow-contract.md) for ownership/hando
 
 ## Start from the actual project
 1. Read the applicable repository instructions and current subject/topic source. Establish repository revision, user request, available originals and authorization already given.
-2. Detect direct-source versus assembled STD2 authoring. Read applicable local workflow/status/locks. If required sources or tools are absent, create a useful source map, draft or diagnostic and mark the dependent integration blocked.
+2. For STD2 subject work follow claude/มาตรฐาน-วิชาใหม่.md (§2–§4, colour language) and tools/std2/README.md. Detect direct-source versus assembled STD2 authoring. Read applicable local workflow/status/locks. If required sources or tools are absent, create a useful source map, draft or diagnostic and mark the dependent integration blocked.
 3. Reuse existing glossary, questions, visuals, SRS and frontend conventions. Resolve subject abbreviations from the project, never from an assumed expansion.
 4. For a coordinated task, instantiate [handoff-template.json](assets/handoff-template.json) in a private run directory and assign one owner per exact file. Do not add this envelope to lesson JSON.
 

@@ -10,7 +10,7 @@ Produce a learning packet that the editor can integrate without rewriting the un
 ## Read and establish scope
 
 1. Read [workflow-contract.md](references/workflow-contract.md) for shared ownership, artifact versions, gates, and handoff rules. It is authoritative for the shared envelope; do not invent a competing workflow.
-2. Read [repo-adapter.md](references/repo-adapter.md) and the current repository instructions. Relevant `CLAUDE.md` sections are 5, 9, 14, and 15. Read `_work/std2/README.md`, `COMPONENTS.md`, and the applicable subject guide when designing for STD2. Missing local material is a recorded limitation, not permission to invent its contents.
+2. Read [repo-adapter.md](references/repo-adapter.md) and the current repository instructions. Relevant `CLAUDE.md` sections are 5, 9, 14, and 15. Read `claude/มาตรฐาน-วิชาใหม่.md` (§2–§4, colour language), `tools/std2/README.md`, `COMPONENTS.md`, and the applicable subject guide when designing for STD2. Missing local material is a recorded limitation, not permission to invent its contents.
 3. Read [learning-design.md](references/learning-design.md) when writing activities. Start from [learning-packet.json](assets/learning-packet.json); it is a template, not validated evidence or a website data schema.
 4. Identify the requested subject and topics from the repository registry. Do not infer a subject's meaning from its abbreviation. Record scope, source versions, existing activity IDs, and the editor's exact writable output path.
 

@@ -12,7 +12,7 @@ Deliver a review whose scope, evidence, limitations, and reviewed revision are e
 1. Read the target repository's current `CLAUDE.md`, especially sections 4, 5, 7, 14, and 15, plus applicable `AGENTS.md` and subject instructions. Reconcile old descriptive notes against current code; do not copy historical counts as today's acceptance criteria.
 2. Read [workflow-contract.md](references/workflow-contract.md) and [repo-adapter.md](references/repo-adapter.md). Use their handoff schema, snapshot rules, stage names, and command adapter. Do not invent a second handoff format.
 3. Read [review-rubric.md](references/review-rubric.md) for checks and severity definitions. Read the canonical Russian–Thai terminology decisions in `.claude/skills/russian-thai-translate/references/glossary.md` when terminology is in scope. If that source is elsewhere, resolve the repository's pointer; do not create a rival glossary.
-4. For a whole-subject STD2 upgrade, also read `_work/std2/WORKFLOW.md` and current subject status/coordination files. These local sources may be absent from a public checkout; record what is unavailable.
+4. For a whole-subject STD2 upgrade, also read `claude/มาตรฐาน-วิชาใหม่.md` and `tools/std2/WORKFLOW.md` and current subject status/coordination files. These local sources may be absent from a public checkout; record what is unavailable.
 
 ## Responsibility and boundaries
 
