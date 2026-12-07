@@ -949,7 +949,7 @@ function FIGS_LOAD() {
    จัดการแคชเอง — หน้าเว็บจึงเบาและเพิ่มวิชาได้ไม่จำกัด                  */
 // Keep lesson and search data aligned with this application release.
 // DATA_VERSION เขียนโดย python src/build_data.py (hash ของ app.js + app.css + manifest) — ห้ามแก้มือ
-const DATA_VERSION = "72485464d5";
+const DATA_VERSION = "e20ee13b36";
 const DBCACHE = new Map();             // เรียงจากใช้ล่าสุดไปเก่าสุด (ลบแล้วใส่ใหม่ทุกครั้งที่ใช้)
 const DB_KEEP = 40;                    // หัวข้อ (data/t) ที่เก็บในหน่วยความจำ — มือถือแรมน้อยเปิดหลายวิชาในเซสชันเดียว
 let DB_FAILED = false;
@@ -59259,16 +59259,16 @@ function s8Bind() {
 }
 HOOKS.on("go", st => { if (st.v === "progress") s8Bind(); });
 /* ===== SLOT S8 END ===== */
-/* ===== SLOT S10 (ชั้นสีและตัวกรองการอ่าน: ВИ · История) BEGIN ===== */
-/* เนื้อหาสองวิชาประวัติศาสตร์แบ่งเป็นสี่ชั้นด้วยสี: แนวสอบ (เขียว) · จุดเสี่ยงสอบ (แดง) · มุมมองสากล (น้ำเงิน) · เกร็ด (ส้ม)
+/* ===== SLOT S10 (ชั้นสีและตัวกรองการอ่าน: ทุกวิชา STD2) BEGIN ===== */
+/* หัวข้อ STD2 ทุกวิชาแบ่งเป็นชั้นด้วยสี: แนวสอบ · จุดเสี่ยงสอบ · มุมมองสากล (เฉพาะ hist/vhist) · เกร็ด/ความรู้เสริม (กล่องเสริมของผู้เรียบเรียง)
    ตัวกรองซ่อนด้วย CSS ตาม html[data-layer] บนกล่อง .std2.lay-on เท่านั้น เนื้อหายังอยู่ในหน้าครบ · ค่าเริ่มต้น all ไม่ซ่อนอะไร
    จัดชั้นจากฉลากของกล่อง .add/.tip ตอนใส่เนื้อหา จึงไม่ต้องแก้ data/t · หน้าสรุปและแผนที่วิชาไม่มีแถบนี้
    (ใช้กับหัวข้อที่มีทั้ง details.deep และ .k-trap) · .k-trap ทุกกล่องเป็นลูกตรงของ .std2 ตัวกรอง risk จึงใช้ selector ลูกตรงได้
    ปลายทางของลิงก์อยู่ในส่วนที่ซ่อน → จุดเกี่ยว reveal ใน scrollToTarget ปิดตัวกรองก่อนเลื่อน */
-const LAYER_SID = { hist: 1, vhist: 1 };
+const LAYER_INTL = { hist: 1, vhist: 1 };   // เฉพาะสองวิชานี้: .add ที่ฉลากมี «มุมมอง» = มุมมองสากล · วิชาอื่นเป็นความรู้เสริมทั้งหมด
 const LAYER_NOTE = {
   all: "",
-  exam: "ซ่อนกล่องเจาะลึก มุมมองสากล และเกร็ดไว้ กด «อ่านเต็ม» เพื่อดูทั้งหมด",
+  exam: "ซ่อนกล่องเจาะลึกและความรู้เสริมไว้ กด «อ่านเต็ม» เพื่อดูทั้งหมด",
   risk: "แสดงเฉพาะกล่องกับดักข้อสอบของหน้านี้ กด «อ่านเต็ม» เพื่อดูทั้งหมด"
 };
 learnerKey("atlas-layer-v1", { kind: "raw", re: /^(exam|risk)$/, label: "ตัวกรองการอ่าน", count: v => (v ? 1 : 0), temp: true });
@@ -59294,24 +59294,25 @@ function layerPick(v, bar) {                      // ผู้อ่านกด
   if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: "instant" });
   pinPick();
 }
-function layerBar() {
+function layerBar(box, sid) {
+  const intl = box.querySelector(".lay-intl"), fun = box.querySelector(".lay-fun");
   const bar = document.createElement("div");
   bar.className = "lay-bar";
   bar.innerHTML = '<div class="lay-pick" role="group" aria-label="เลือกวิธีอ่านหน้านี้"><span class="lay-t">อ่านแบบ</span>' +
     '<button type="button" data-lay="all">อ่านเต็ม</button><button type="button" data-lay="exam">เฉพาะแนวสอบ</button><button type="button" data-lay="risk">เฉพาะจุดเสี่ยงสอบ</button></div>' +
-    '<div class="lay-leg"><span><i class="k-e"></i>แนวสอบ</span><span><i class="k-r"></i>จุดเสี่ยงสอบ</span><span><i class="k-i"></i>มุมมองสากล</span><span><i class="k-f"></i>เกร็ด</span></div>' +
+    '<div class="lay-leg"><span><i class="k-e"></i>แนวสอบ</span><span><i class="k-r"></i>จุดเสี่ยงสอบ</span>' + (intl ? '<span><i class="k-i"></i>มุมมองสากล</span>' : "") + (fun ? '<span><i class="k-f"></i>' + (LAYER_INTL[sid] ? "เกร็ด" : "ความรู้เสริม") + "</span>" : "") + '</div>' +
     '<p class="lay-note"></p>';
   bar.addEventListener("click", e => { const b = e.target.closest("[data-lay]"); if (b) layerPick(b.dataset.lay, bar); });
   return bar;
 }
-function layerMark(box) {
+function layerMark(box, sid) {
   if (box.classList.contains("lay-on")) return;
   const kids = Array.from(box.children), first = kids.find(k => k.matches("header.sec-h"));
   if (!first || !kids.some(k => k.classList.contains("k-trap")) || !box.querySelector("details.deep")) return;
   box.classList.add("lay-on");
   box.querySelectorAll(".add").forEach(a => {
     const l = a.querySelector(".add-l");
-    a.classList.add(l && /มุมมอง/.test(l.textContent) ? "lay-intl" : "lay-fun");
+    a.classList.add(LAYER_INTL[sid] && l && /มุมมอง/.test(l.textContent) ? "lay-intl" : "lay-fun");
   });
   box.querySelectorAll(".tip").forEach(a => a.classList.add("lay-fun"));
   let head = null, dry = true;                    // ส่วนที่ไม่มีกับดักข้อสอบ: ซ่อนหัวส่วนด้วยในตัวกรอง risk
@@ -59320,10 +59321,10 @@ function layerMark(box) {
     else if (k.classList.contains("k-trap")) dry = false;
   });
   if (head && dry) head.classList.add("lay-dry");
-  first.after(layerBar());
+  first.after(layerBar(box, sid));
   layerPaint();
 }
-HOOKS.on("fill", (el, t, sid) => { if (LAYER_SID[sid]) el.querySelectorAll(".std2").forEach(layerMark); });
+HOOKS.on("fill", (el, t, sid) => { el.querySelectorAll(".std2").forEach(b => layerMark(b, sid)); });
 HOOKS.on("reveal", el => { if (LAYER !== "all" && el.closest && el.closest(".lay-on") && !el.getClientRects().length) layerSet("all"); });
 /* ===== SLOT S10 END ===== */
 /* ===== SLOT S11 (หัวหัวข้อ STD2: ชื่อและคำแปลไม่พิมพ์ซ้ำ) BEGIN ===== */
