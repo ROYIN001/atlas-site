@@ -949,7 +949,7 @@ function FIGS_LOAD() {
    จัดการแคชเอง — หน้าเว็บจึงเบาและเพิ่มวิชาได้ไม่จำกัด                  */
 // Keep lesson and search data aligned with this application release.
 // DATA_VERSION เขียนโดย python src/build_data.py (hash ของ app.js + app.css + manifest) — ห้ามแก้มือ
-const DATA_VERSION = "a966808f7b";
+const DATA_VERSION = "1e505aa663";
 const DBCACHE = new Map();             // เรียงจากใช้ล่าสุดไปเก่าสุด (ลบแล้วใส่ใหม่ทุกครั้งที่ใช้)
 const DB_KEEP = 40;                    // หัวข้อ (data/t) ที่เก็บในหน่วยความจำ — มือถือแรมน้อยเปิดหลายวิชาในเซสชันเดียว
 let DB_FAILED = false;
@@ -35022,9 +35022,9 @@ try { if (typeof DEMOS !== "undefined") Object.assign(DEMOS, window.IHDEMOS || {
 
 ;
 
-/* ===== STD2 JS BEGIN (มาตรฐานกลาง v2: window.STEPS2 · quiz2 · data-jump2 · ต้นฉบับ _work/std2/js/ — แก้ที่นั่นแล้วรัน _work/std2/tools/integrate.py) ===== */
-/* --- _work/std2/js/core.js --- */
-/* STD2 core — ตัวช่วยร่วมของมาตรฐานกลาง v2 (namespace .std2 · แบบ 4 «ผสม») ใช้ร่วมกันทุกวิชา · ประกอบเข้า app.js ด้วย _work/std2/tools/integrate.py
+/* ===== STD2 JS BEGIN (มาตรฐานกลาง v2: window.STEPS2 · quiz2 · data-jump2 · ต้นฉบับ tools/std2/js/ — แก้ที่นั่นแล้วรัน tools/std2/tools/integrate.py) ===== */
+/* --- tools/std2/js/core.js --- */
+/* STD2 core — ตัวช่วยร่วมของมาตรฐานกลาง v2 (namespace .std2 · แบบ 4 «ผสม») ใช้ร่วมกันทุกวิชา · ประกอบเข้า app.js ด้วย tools/std2/tools/integrate.py
    1) window.STEPS2(host, spec) — เปลือก DOM ของแอนิเมชันทีละขั้นตาม COMPONENTS.md ภาคผนวก A
         spec = {
           label:   "แอนิเมชันทีละขั้น",                 ป้ายเล็กหัววิดเจ็ต (ต่อท้ายด้วยป้าย «ผู้เรียบเรียงทำ» เสมอ · เปลี่ยนคำด้วย spec.ed)
@@ -35321,7 +35321,7 @@ window.STD2DEMOS = window.STD2DEMOS || {};
     });
   }
 })();
-/* --- _work/std2/js/quiz.js --- */
+/* --- tools/std2/js/quiz.js --- */
 /* quiz2 — ควิซในเนื้อหา มาตรฐานกลาง v2 (namespace .std2) ใช้ร่วมกันทุกวิชา · data-demo="quiz2"
    อ่านข้อมูลจาก <script type="application/json"> ที่เป็นลูกของ host แล้วสร้าง DOM ตาม COMPONENTS.md §21
    รูปแบบ JSON: [{ q, type: "mc"|"num", options, answer, tol, explain, why?, unit?, hints?, wrong?, placeholder? }]

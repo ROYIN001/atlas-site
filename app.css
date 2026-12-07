@@ -2300,11 +2300,11 @@
   .vhr-lec { margin-top: 8px; font-size: 13px; color: var(--ink-2); }
 
 /* ===== ВИ CSS END ===== */
-/* ===== STD2 CSS BEGIN (มาตรฐานกลาง v2 · namespace .std2 · ต้นฉบับ _work/std2/std2.css — แก้ที่นั่นแล้วรัน _work/std2/tools/integrate.py) ===== */
+/* ===== STD2 CSS BEGIN (มาตรฐานกลาง v2 · namespace .std2 · ต้นฉบับ tools/std2/std2.css — แก้ที่นั่นแล้วรัน tools/std2/tools/integrate.py) ===== */
 /* =====================================================================
    มาตรฐานกลาง v2 (STD2) · namespace .std2 · แบบ 4 «ผสม» — ใช้ร่วมกันทุกวิชา (อนุมัติ 23 ก.ย. 2026 · เริ่มจาก СН ЛА nav-7, nav-12)
    (โครงการ์ดความรู้จากแบบ 2 + รายละเอียดแผงวิศวกรรมจากแบบ 3)
-   ต้นฉบับ: _work/std2/std2.css · สเปกชิ้นส่วน: _work/std2/COMPONENTS.md · ประกอบเข้า app.css ด้วย _work/std2/tools/integrate.py
+   ต้นฉบับ: tools/std2/std2.css · สเปกชิ้นส่วน: tools/std2/COMPONENTS.md · ประกอบเข้า app.css ด้วย tools/std2/tools/integrate.py
    ต้องวาง «ต่อท้าย» app.css (กฎพื้นฐานบางข้อชนะกันด้วยลำดับ เช่น .topic p)
    ทุกกฎอยู่ใต้ .std2 · ไม่มี #figlb / #bbar / #topBtn / main.stage
    ===================================================================== */

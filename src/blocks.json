@@ -53,9 +53,9 @@
    "file": "app.js",
    "start": "/* ===== STD2 JS BEGIN",
    "end": "/* ===== STD2 JS END ===== */",
-   "source": "_work/std2/js/",
-   "build": "python3 _work/std2/tools/integrate.py",
-   "sha1": "f519fbc5a863"
+   "source": "tools/std2/js/",
+   "build": "python tools/std2/tools/integrate.py",
+   "sha1": "ce5ac3b1a09c"
   },
   "nav-demos": {
    "file": "app.js",
@@ -77,9 +77,9 @@
    "file": "app.css",
    "start": "/* ===== STD2 CSS BEGIN",
    "end": "/* ===== STD2 CSS END ===== */",
-   "source": "_work/std2/std2.css",
-   "build": "python3 _work/std2/tools/integrate.py",
-   "sha1": "4644365b2ee8"
+   "source": "tools/std2/std2.css",
+   "build": "python tools/std2/tools/integrate.py",
+   "sha1": "a928c4448957"
   },
   "hist-css": {
    "file": "app.css",
