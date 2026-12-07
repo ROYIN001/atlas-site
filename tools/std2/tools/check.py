@@ -94,6 +94,19 @@ def check(fn):
         try:
             q = json.loads(src)
             assert isinstance(q, list) and all('q' in x and 'type' in x for x in q)
+            for i, x in enumerate(q, 1):
+                t = x['type']
+                if t not in ('mc', 'num', 'order', 'match'): probs.append(f'ควิซข้อ {i}: type «{t}» ไม่รู้จัก (mc num order match)')
+                elif t == 'order':
+                    it = x.get('items')
+                    if not (isinstance(it, list) and 3 <= len(it) <= 8 and all(isinstance(a, str) and a.strip() for a in it)): probs.append(f'ควิซข้อ {i} (order): items ต้อง 3–8 ข้อความไม่ว่าง')
+                elif t == 'match':
+                    pr = x.get('pairs')
+                    if not (isinstance(pr, list) and 3 <= len(pr) <= 8 and all(isinstance(a, list) and len(a) == 2 and all(isinstance(b, str) and b.strip() for b in a) for a in pr)): probs.append(f'ควิซข้อ {i} (match): pairs ต้อง 3–8 คู่ [ซ้าย, ขวา] ไม่ว่าง')
+                    else:
+                        rt = [a[1] for a in pr]
+                        if any('<' in r or '$' in r for r in rt): probs.append(f'ควิซข้อ {i} (match): ด้านขวาต้องเป็นข้อความล้วน (ห้ามมี < หรือ $)')
+                        if len(set(rt)) != len(rt): probs.append(f'ควิซข้อ {i} (match): ด้านขวาซ้ำกัน')
             pos += [x['answer'] for x in q if x.get('type') == 'mc' and isinstance(x.get('answer'), int)]
         except Exception as e:
             probs.append(f'JSON ควิซผิดรูป: {str(e)[:80]}')

@@ -1,6 +1,7 @@
 /* quiz2 — ควิซในเนื้อหา มาตรฐานกลาง v2 (namespace .std2) ใช้ร่วมกันทุกวิชา · data-demo="quiz2"
    อ่านข้อมูลจาก <script type="application/json"> ที่เป็นลูกของ host แล้วสร้าง DOM ตาม COMPONENTS.md §21
    รูปแบบ JSON: [{ q, type: "mc"|"num", options, answer, tol, explain, why?, unit?, hints?, wrong?, placeholder? }]
+     · {type:"order", q, items:[html…ลำดับที่ถูก 3–8], explain, wrong?} · {type:"match", q, pairs:[[ซ้าย html, ขวา ข้อความล้วน]…3–8], explain, wrong?}
    - สร้าง <canvas> หนึ่งอันทันที (วงแหวนคะแนน) เพื่อให้ src/verify.py นับ canvas = data-demo ได้ตรง
    - สีอ่านจาก getComputedStyle(canvas) ภายใน draw() ทุกครั้ง (เห็นทั้งโทเคนของเว็บและ --s2-* ของ namespace)
    - ห้ามประกาศ global อื่นนอกจาก window.STD2DEMOS */
@@ -44,6 +45,20 @@ window.STD2DEMOS = window.STD2DEMOS || {};
     if (html !== undefined) e.innerHTML = html;
     return e;
   }
+
+  /* ลำดับสลับคงที่ต่อ seed (FNV-1a → mulberry32 → Fisher–Yates) · n ≥ 2 ไม่คืนลำดับเดิม */
+  function shuffle(n, seed) {
+    let h = 2166136261;
+    const t = String(seed);
+    for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); }
+    let a = h >>> 0;
+    const rnd = () => { a = (a + 0x6D2B79F5) >>> 0; let x = Math.imul(a ^ (a >>> 15), 1 | a); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+    const p = Array.from({ length: n }, (_, i) => i);
+    for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const v = p[i]; p[i] = p[j]; p[j] = v; }
+    if (n >= 2 && p.every((v, i) => v === i)) p.push(p.shift());
+    return p;
+  }
+  const grade = a => { const right = a.filter((v, i) => v === i).length; return { ok: right === a.length, right: right }; };
 
   function ring(cv, done, ok, total) {
     const s = 46, d = Math.min(window.devicePixelRatio || 1, 2);
@@ -115,7 +130,7 @@ window.STD2DEMOS = window.STD2DEMOS || {};
 
     const qEls = Q.map((item, qi) => {
       const q = el("div", "q");
-      q.dataset.type = item.type === "num" ? "num" : "mc";
+      q.dataset.type = ["num", "order", "match"].indexOf(item.type) >= 0 ? item.type : "mc";
       q.appendChild(el("div", "q-t", '<span class="q-n">' + (qi + 1) + "</span>" + (item.q || "")));
       if (q.dataset.type === "mc") {
         const opts = el("div", "q-opts");
@@ -142,6 +157,68 @@ window.STD2DEMOS = window.STD2DEMOS || {};
           opts.appendChild(b);
         });
         q.appendChild(opts);
+      } else if (q.dataset.type === "order") {
+        const n = (item.items || []).length, init = shuffle(n, item.q);
+        let cur = init.slice(), locked = false;
+        const ol = el("ol", "q-ord");
+        const chk = el("button", "q-check", "ตรวจคำตอบ"); chk.type = "button";
+        const draw = () => {
+          ol.innerHTML = "";
+          cur.forEach((o, pos) => {
+            const li = el("li", "", '<span class="o-t">' + item.items[o] + '</span><span class="o-mv"></span>');
+            li.dataset.i = String(o);
+            [["▲", "เลื่อนขึ้น", -1], ["▼", "เลื่อนลง", 1]].forEach(d => {
+              const b = el("button", "q-mv", d[0]); b.type = "button";
+              b.setAttribute("aria-label", d[1] + ": ข้อ " + (pos + 1));
+              b.disabled = locked || pos + d[2] < 0 || pos + d[2] >= n;
+              b.addEventListener("click", () => {
+                const t = cur[pos]; cur[pos] = cur[pos + d[2]]; cur[pos + d[2]] = t;
+                draw(); const nb = ol.children[pos + d[2]].querySelectorAll("button")[d[2] < 0 ? 0 : 1]; if (!nb.disabled) nb.focus();
+              });
+              li.querySelector(".o-mv").appendChild(b);
+            });
+            ol.appendChild(li);
+          });
+        };
+        draw();
+        q.appendChild(ol); q.appendChild(chk);
+        chk.addEventListener("click", () => {
+          const g = gradeOrder(cur);
+          if (state[qi] === undefined) state[qi] = g.ok;
+          if (g.ok) { locked = true; draw(); ol.querySelectorAll("li").forEach(li => li.classList.add("right")); chk.disabled = true; feedback(q, true, item.explain || ""); }
+          else {
+            ol.querySelectorAll("li").forEach((li, pos) => { if (cur[pos] !== pos) li.classList.add("wrong"); });
+            feedback(q, false, "ถูกตำแหน่ง " + g.right + " จาก " + n + (item.wrong ? " · " + item.wrong : " · สลับลำดับแล้วตรวจใหม่"));
+          }
+          update();
+        });
+        q._reset = () => { cur = init.slice(); locked = false; chk.disabled = false; draw(); };
+      } else if (q.dataset.type === "match") {
+        const P = item.pairs || [], n = P.length, order = shuffle(n, item.q);
+        const box2 = el("div", "q-match");
+        const sels = P.map((pr, i) => {
+          const row = el("div", "q-mrow", '<div class="q-ml">' + pr[0] + "</div>");
+          const sel = el("select"); sel.setAttribute("aria-label", "จับคู่ข้อ " + (i + 1));
+          sel.appendChild(new Option("— เลือก —", "-1"));
+          order.forEach(k => sel.appendChild(new Option(P[k][1], String(k))));
+          sel.addEventListener("change", () => row.classList.remove("wrong"));
+          row.appendChild(sel); box2.appendChild(row);
+          return sel;
+        });
+        const chk = el("button", "q-check", "ตรวจคำตอบ"); chk.type = "button";
+        q.appendChild(box2); q.appendChild(chk);
+        chk.addEventListener("click", () => {
+          const picks = sels.map(s => Number(s.value)), g = gradeMatch(picks);
+          if (state[qi] === undefined) state[qi] = g.ok;
+          const rows = box2.children;
+          if (g.ok) { sels.forEach(s => { s.disabled = true; }); chk.disabled = true; Array.prototype.forEach.call(rows, r => r.classList.add("right")); feedback(q, true, item.explain || ""); }
+          else {
+            picks.forEach((v, i) => rows[i].classList.toggle("wrong", v !== i));
+            feedback(q, false, "ถูกจับคู่ " + g.right + " จาก " + n + (item.wrong ? " · " + item.wrong : " · แก้แถวที่ขีดแดงแล้วตรวจใหม่"));
+          }
+          update();
+        });
+        q._reset = () => { sels.forEach(s => { s.value = "-1"; s.disabled = false; }); chk.disabled = false; Array.prototype.forEach.call(box2.children, r => r.classList.remove("right", "wrong")); };
       } else {
         const id = "std2-q-" + (++seq);
         const row = el("div", "q-num",
@@ -182,6 +259,7 @@ window.STD2DEMOS = window.STD2DEMOS || {};
       qEls.forEach(q => {
         q.querySelectorAll(".q-opts button").forEach(x => { x.disabled = false; x.classList.remove("right", "wrong", "dim"); });
         const fb = q.querySelector(".q-fb"); fb.hidden = true; fb.innerHTML = "";
+        if (q._reset) q._reset();
         const inp = q.querySelector("input");
         if (inp) { inp.disabled = false; inp.value = ""; q.querySelector(".q-check").disabled = false; }
       });
@@ -191,6 +269,8 @@ window.STD2DEMOS = window.STD2DEMOS || {};
     return rec;
   }
 
+  const gradeOrder = grade, gradeMatch = grade;
   mount.redraw = redrawAll;
+  mount.shuffle = shuffle; mount.gradeOrder = gradeOrder; mount.gradeMatch = gradeMatch;
   window.STD2DEMOS["quiz2"] = mount;
 })();

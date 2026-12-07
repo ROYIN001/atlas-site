@@ -55,7 +55,7 @@
    "end": "/* ===== STD2 JS END ===== */",
    "source": "tools/std2/js/",
    "build": "python tools/std2/tools/integrate.py",
-   "sha1": "ce5ac3b1a09c"
+   "sha1": "46e4511a389f"
   },
   "nav-demos": {
    "file": "app.js",
@@ -79,7 +79,7 @@
    "end": "/* ===== STD2 CSS END ===== */",
    "source": "tools/std2/std2.css",
    "build": "python tools/std2/tools/integrate.py",
-   "sha1": "5b85787bfd40"
+   "sha1": "482a688b7b1b"
   },
   "hist-css": {
    "file": "app.css",
