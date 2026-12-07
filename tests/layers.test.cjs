@@ -49,8 +49,9 @@ with sync_playwright() as p:
         out["reveal"] = pg.evaluate('document.documentElement.dataset.layer')
     pg.evaluate('localStorage.removeItem("atlas-layer-v1")')
     pg.goto(BASE + "#/vhist/vhist-l12")
-    pg.wait_for_selector(".std2.lay-on > .lay-bar", timeout=120000)
-    out["vh"] = pg.evaluate('({ i: document.querySelectorAll(".lay-leg .k-i").length, f: [...document.querySelectorAll(".lay-leg")].map(l => l.textContent).join("|") })')
+    VB = '(document.getElementById("vhist-l12") || document.createElement("i")).querySelector(".std2.lay-on > .lay-bar")'
+    pg.wait_for_function(VB, timeout=120000)    # แถบของกล่อง vhist-l12 เอง ไม่ใช่แถบแรกที่เจอในหน้า
+    out["vh"] = pg.evaluate('(() => { const l = ' + VB + '.querySelector(".lay-leg"); return { i: l.querySelectorAll(".k-i").length, f: l.textContent }; })()')
     pg.goto(BASE + "#/elob/elob-1")
     pg.wait_for_selector("#view .topic-head, #view .tbody, #view h2", timeout=120000)
     pg.wait_for_timeout(2500)
@@ -83,7 +84,7 @@ test('browser: filter bar on every STD2 subject · persists · reveals link targ
   assert.equal(r.reload, 'exam', 'filter survives reload');
   assert.ok(r.tid, 'tau-3 has an id on or inside details.deep');
   assert.equal(r.reveal, 'all', 'link into hidden part resets filter');
-  assert.ok(r.vh.i >= 1, 'vhist legend has «มุมมองสากล»');
+  assert.equal(r.vh.i, 1, 'vhist-l12 legend has «มุมมองสากล»');
   assert.match(r.vh.f, /เกร็ด/);
   assert.doesNotMatch(r.vh.f, /ความรู้เสริม|ผู้เรียบเรียง/);
   assert.equal(r.elob, 0, 'legacy-format topic has no bar');
