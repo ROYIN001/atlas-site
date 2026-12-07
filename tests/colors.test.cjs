@@ -51,6 +51,7 @@ test('role labels meet 4.5:1 on their own background', t => {
   const r = roles(t); if (!r) return;
   for (const mode of ['light', 'dark'])
     for (const [k, v] of Object.entries(r[mode])) {
+      if (k[0] === '_') continue;
       const c = ratio(v.text, v.bg);
       assert.ok(c >= 4.5, `${mode}: ${k} label contrast ${c.toFixed(2)} < 4.5`);
     }
@@ -60,4 +61,10 @@ test('editor boxes are dashed', t => {
   const r = roles(t); if (!r) return;
   assert.equal(r.light.ed.border, 'dashed');
   assert.equal(r.dark.ed.border, 'dashed');
+});
+
+test('chart colour token --s2-exp stays blue for demo consumers', t => {
+  const r = roles(t); if (!r) return;
+  assert.deepEqual(r.light._exp_token, [0x2E, 0x62, 0xA8]);
+  assert.deepEqual(r.dark._exp_token, [0x8B, 0xB2, 0xEC]);
 });

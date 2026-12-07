@@ -57,6 +57,8 @@ JS = '''(roles) => {
     const bg = bgOf(el, pseudo);
     out[k] = { border: getComputedStyle(root).borderLeftStyle, mode, text: text.slice(0,3), bg: bg.slice(0,3), color: (mode === 'chip' ? bg : text).slice(0,3) };
   }
+  const t = document.querySelector('#rc'); cx.clearRect(0,0,1,1); cx.fillStyle = '#000'; cx.fillStyle = getComputedStyle(t).getPropertyValue('--s2-exp').trim(); cx.fillRect(0,0,1,1);
+  out._exp_token = Array.from(cx.getImageData(0,0,1,1).data).slice(0,3);
   return out;
 }'''
 
