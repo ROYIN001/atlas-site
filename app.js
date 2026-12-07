@@ -949,7 +949,7 @@ function FIGS_LOAD() {
    จัดการแคชเอง — หน้าเว็บจึงเบาและเพิ่มวิชาได้ไม่จำกัด                  */
 // Keep lesson and search data aligned with this application release.
 // DATA_VERSION เขียนโดย python src/build_data.py (hash ของ app.js + app.css + manifest) — ห้ามแก้มือ
-const DATA_VERSION = "ff6535c0f6";
+const DATA_VERSION = "6dd94e8b1e";
 const DBCACHE = new Map();             // เรียงจากใช้ล่าสุดไปเก่าสุด (ลบแล้วใส่ใหม่ทุกครั้งที่ใช้)
 const DB_KEEP = 40;                    // หัวข้อ (data/t) ที่เก็บในหน่วยความจำ — มือถือแรมน้อยเปิดหลายวิชาในเซสชันเดียว
 let DB_FAILED = false;
@@ -55063,7 +55063,7 @@ function renderSubject() {
 /* ---- v4: สารบัญยกระดับ + แถบข้าง (โครงหน้าวิชา 3 คอลัมน์ .sgrid) ----
    ต้นฉบับ _work/layout/layout.js · ใส่ด้วย _work/layout/patch_layout.py (วางก่อน «router»)
    ข้อมูลที่ใช้มีอยู่แล้วทั้งหมด: DONE (atlas-sula-v1) · BM (atlas-bm-v1) · MODULES (คลังศัพท์) · DOM ของหัวข้อ (.sec-h / h3 / .k-sum / .k-trap / quiz2)
-   ใหม่: QUIZ (atlas-quiz-v1) — ผลควิซ quiz2 ต่อหัวข้อ รับจากเหตุการณ์ "std2:quiz" ที่ _work/std2/js/quiz.js ส่งขึ้นมา */
+   ใหม่: QUIZ (atlas-quiz-v1) — ผลควิซ quiz2 ต่อหัวข้อ รับจากเหตุการณ์ "std2:quiz" ที่ tools/std2/js/quiz.js ส่งขึ้นมา */
 const QKEY = "atlas-quiz-v1";
 let QUIZ = {};
 try { const r = localStorage.getItem(QKEY); if (r) QUIZ = JSON.parse(r) || {}; } catch (e) {}
@@ -59349,6 +59349,7 @@ const LAYER_INTL = { hist: 1, vhist: 1 };   // เฉพาะสองวิช
 const LAYER_NOTE = {
   all: "",
   exam: "ซ่อนกล่องเจาะลึกและความรู้เสริมไว้ กด «อ่านเต็ม» เพื่อดูทั้งหมด",
+  examHist: "ซ่อนกล่องเจาะลึก มุมมองสากล และเกร็ดไว้ กด «อ่านเต็ม» เพื่อดูทั้งหมด",
   risk: "แสดงเฉพาะกล่องกับดักข้อสอบของหน้านี้ กด «อ่านเต็ม» เพื่อดูทั้งหมด"
 };
 learnerKey("atlas-layer-v1", { kind: "raw", re: /^(exam|risk)$/, label: "ตัวกรองการอ่าน", count: v => (v ? 1 : 0), temp: true });
@@ -59357,7 +59358,7 @@ try { const v = localStorage.getItem("atlas-layer-v1"); if (v === "exam" || v ==
 function layerPaint() {
   document.documentElement.dataset.layer = LAYER;
   document.querySelectorAll(".lay-bar [data-lay]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lay === LAYER ? "true" : "false"));
-  document.querySelectorAll(".lay-note").forEach(n => { n.textContent = LAYER_NOTE[LAYER]; });
+  document.querySelectorAll(".lay-note").forEach(n => { n.textContent = LAYER === "exam" && LAYER_INTL[n.dataset.sid] ? LAYER_NOTE.examHist : LAYER_NOTE[LAYER]; });
 }
 function layerSet(v) {
   LAYER = v;
@@ -59381,7 +59382,7 @@ function layerBar(box, sid) {
   bar.innerHTML = '<div class="lay-pick" role="group" aria-label="เลือกวิธีอ่านหน้านี้"><span class="lay-t">อ่านแบบ</span>' +
     '<button type="button" data-lay="all">อ่านเต็ม</button><button type="button" data-lay="exam">เฉพาะแนวสอบ</button><button type="button" data-lay="risk">เฉพาะจุดเสี่ยงสอบ</button></div>' +
     '<div class="lay-leg"><span><i class="k-e"></i>แนวสอบ</span><span><i class="k-r"></i>จุดเสี่ยงสอบ</span>' + (intl ? '<span><i class="k-i"></i>มุมมองสากล</span>' : "") + (fun ? '<span><i class="k-f"></i>' + (LAYER_INTL[sid] ? "เกร็ด" : "ความรู้เสริม") + "</span>" : "") + '</div>' +
-    '<p class="lay-note"></p>';
+    '<p class="lay-note" data-sid="' + sid + '"></p>';
   bar.addEventListener("click", e => { const b = e.target.closest("[data-lay]"); if (b) layerPick(b.dataset.lay, bar); });
   return bar;
 }
@@ -59390,6 +59391,7 @@ function layerMark(box, sid) {
   const kids = Array.from(box.children), first = kids.find(k => k.matches("header.sec-h"));
   if (!first || !kids.some(k => k.classList.contains("k-trap")) || !box.querySelector("details.deep")) return;
   box.classList.add("lay-on");
+  if (LAYER_INTL[sid]) box.classList.add("lay-hist");
   box.querySelectorAll(".add").forEach(a => {
     const l = a.querySelector(".add-l");
     a.classList.add(LAYER_INTL[sid] && l && /มุมมอง/.test(l.textContent) ? "lay-intl" : "lay-fun");

@@ -52,6 +52,8 @@ with sync_playwright() as p:
     VB = '(document.getElementById("vhist-l12") || document.createElement("i")).querySelector(".std2.lay-on > .lay-bar")'
     pg.wait_for_function(VB, timeout=120000)    # แถบของกล่อง vhist-l12 เอง ไม่ใช่แถบแรกที่เจอในหน้า
     out["vh"] = pg.evaluate('(() => { const l = ' + VB + '.querySelector(".lay-leg"); return { i: l.querySelectorAll(".k-i").length, f: l.textContent }; })()')
+    pg.evaluate('(() => { ' + VB + '.querySelector("[data-lay=exam]").click(); })()')
+    out["vhNote"] = pg.evaluate('(() => ' + VB + '.querySelector(".lay-note").textContent)()')
     pg.goto(BASE + "#/elob/elob-1")
     pg.wait_for_selector("#view .topic-head, #view .tbody, #view h2", timeout=120000)
     pg.wait_for_timeout(2500)
@@ -79,7 +81,7 @@ test('browser: filter bar on every STD2 subject · persists · reveals link targ
   assert.match(r.tauLeg.f, /ความรู้เสริม/);
   assert.equal(r.exam.deep, 0, 'exam hides details.deep');
   assert.ok(r.exam.trap > 0, 'exam keeps .k-trap');
-  assert.ok(r.exam.note.length > 0, 'note shown');
+  assert.match(r.exam.note, /ความรู้เสริม/, 'non-history exam note says «ความรู้เสริม»');
   assert.equal(r.exam.ls, 'exam');
   assert.equal(r.reload, 'exam', 'filter survives reload');
   assert.ok(r.tid, 'tau-3 has an id on or inside details.deep');
@@ -87,5 +89,6 @@ test('browser: filter bar on every STD2 subject · persists · reveals link targ
   assert.equal(r.vh.i, 1, 'vhist-l12 legend has «มุมมองสากล»');
   assert.match(r.vh.f, /เกร็ด/);
   assert.doesNotMatch(r.vh.f, /ความรู้เสริม|ผู้เรียบเรียง/);
+  assert.match(r.vhNote, /มุมมองสากล/, 'history exam note mentions «มุมมองสากล»');
   assert.equal(r.elob, 0, 'legacy-format topic has no bar');
 });

@@ -79,7 +79,7 @@
    "end": "/* ===== STD2 CSS END ===== */",
    "source": "tools/std2/std2.css",
    "build": "python tools/std2/tools/integrate.py",
-   "sha1": "482a688b7b1b"
+   "sha1": "622bc8f0d64d"
   },
   "hist-css": {
    "file": "app.css",

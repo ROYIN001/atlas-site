@@ -18,8 +18,10 @@ function roles(t) {
     raw = execFileSync(py, [path.join('tools', 'std2', 'tools', 'rolecheck.py')], {
       cwd: ROOT, encoding: 'utf8', timeout: 180000, maxBuffer: 1 << 24, env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
     });
-  } catch (e) { t.skip('no playwright: ' + String(e.message).slice(0, 120)); return null; }
-  cache = JSON.parse(raw.trim().split('\n').pop());
+  } catch (e) { if (e.code === 'ENOENT') { t.skip('no python'); return null; } throw e; }
+  const j = JSON.parse(raw.trim().split('\n').pop());
+  if (j.skip) { t.skip(j.skip); return null; }
+  cache = j;
   return cache;
 }
 

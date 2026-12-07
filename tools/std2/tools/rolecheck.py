@@ -4,7 +4,10 @@
 import json, sys
 sys.path.insert(0, __file__.rsplit('tools', 1)[0] + 'tools')
 from _common import serve, route_app
-from playwright.sync_api import sync_playwright
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:
+    print(json.dumps({"skip": "no playwright"})); sys.exit(0)
 
 HTML = '''
 <div class="std2 lay-on" id="rc" style="max-width:900px;margin:0 auto">
@@ -67,7 +70,10 @@ def main():
     srv, port = serve()
     res = {}
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        try:
+            b = p.chromium.launch()
+        except Exception as e:
+            print(json.dumps({"skip": "no chromium: " + str(e)[:100]})); return
         for scheme in ('light', 'dark'):
             ctx = b.new_context(viewport={'width': 1200, 'height': 900}, color_scheme=scheme)
             route_app(ctx)

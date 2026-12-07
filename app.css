@@ -2744,7 +2744,7 @@
 
 /* ---------- 12. กล่องเสริม: สูตรช่วย · ผู้เรียบเรียงเสริม · หมายเหตุต้นฉบับ · กับดักในเนื้อหา ---------- */
 .std2 .tip {
-  margin: 18px 0; padding: 12px 16px 12px; border: 1px dashed var(--line-2); border-radius: 12px; background: transparent;
+  margin: 18px 0; padding: 12px 16px 12px; border: 1.5px dashed var(--s2-ed); border-left-width: 3px; border-radius: 4px 12px 12px 4px; background: transparent;
 }
 .std2 .tip-l, .std2 .add-l, .std2 .srcnote-l, .std2 .trap-l, .std2 .ans-l {
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 6px;
@@ -4229,12 +4229,11 @@ details.cr-miss { border-left: 3px solid var(--crit); }
 .s8card ul.s8list { margin: 0 0 12px; padding-left: 20px; font-size: 13.5px; color: var(--ink-2); }
 /* ===== SLOT S8 END ===== */
 /* ===== SLOT S10 BEGIN ===== */
-/* ชั้นสีและตัวกรองการอ่านของ ВИ · История + โหมดดูทีละฉากของแผนที่ — โค้ดอยู่ในช่อง S10 ของ app.js และเอนจิน VHMAP */
+/* ชั้นสีและตัวกรองการอ่านของทุกวิชา STD2 (กติกาเกร็ด/มุมมองสากลเฉพาะ ВИ · История) + โหมดดูทีละฉากของแผนที่ — โค้ดอยู่ในช่อง S10 ของ app.js และเอนจิน VHMAP */
 .std2.lay-on { --lay-intl: var(--s2-subj); --lay-intl-bg: var(--s2-subj-bg); }   /* สีเฉพาะวิชา · ความรู้เสริมใช้รูปแบบผู้เรียบเรียง (เส้นประ) */
 .std2.lay-on .add.lay-intl { background: var(--lay-intl-bg); border: 0; border-left: 3px solid var(--lay-intl); }
 .std2.lay-on .add.lay-intl .add-l { color: var(--lay-intl); }
-.std2.lay-on .add-l::before { display: none; }
-.std2.lay-on .tip.lay-fun { background: transparent; border: 1.5px dashed var(--s2-ed); border-left-width: 3px; border-radius: 4px 12px 12px 4px; }
+.std2.lay-on.lay-hist .add-l::before { display: none; }   /* ประวัติศาสตร์ไม่แสดงไอคอนปากกา (ไม่มีป้าย «ผู้เรียบเรียง») */
 .std2.lay-on .vhm-intl { border-left-color: var(--lay-intl); }
 .std2.lay-on .vhm-intl b { color: var(--lay-intl); }
 

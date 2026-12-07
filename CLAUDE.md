@@ -196,7 +196,7 @@ session หลักรันด้วย **fable** ทำหน้าที่�
 
 | ขั้นตอน | subagent | โมเดล |
 |---|---|---|
-| สกัดบันทึกจากสไลด์/PDF ทีละช่วง → `_work/notes/` | `notes` (หลายตัวขนาน คนละไฟล์) | sonnet |
+| สกัดบันทึกจากสไลด์/PDF ทีละช่วง → `_work/<sid>std2/notes/` | `notes` (หลายตัวขนาน คนละไฟล์) | sonnet |
 | ตัดรูปจาก pptx → `figs/` | สั่ง `builder` รันสคริปต์ หรือทำเองถ้าต้องดูรูปด้วยตา | haiku |
 | เขียน/เติมหัวข้อ → `data/t/` หรือต้นฉบับใน `_work/` (หัวข้อ 15) | `topic-writer` | sonnet |
 | แบบจำลองโต้ตอบ → `js/subj/<วิชา>.js` หรือ `_work/<วิชา>std2/demos/` (หัวข้อ 13, 15) | `demo-writer` | sonnet |
@@ -261,7 +261,7 @@ session หลักรันด้วย **fable** ทำหน้าที่�
 เจ้าของงานอนุมัติรูปแบบ «ผสม» (แบบ 4) จาก СН ЛА nav-7, nav-12 แล้วตัดสินว่า **«เอาเป็นมาตรฐานกลางสำหรับการทำทุกวิชา»** — วิชาที่ยกระดับต่อจากนี้ใช้ชุดเดียวกัน ไม่โคลน CSS/JS ต่อวิชา
 - **อ่าน `tools/std2/README.md` ก่อนเริ่มยกระดับวิชาใด ๆ** (ที่มา · โครงหัวข้อ · เป้าหมายที่วัดได้ · ลำดับงาน · บทเรียน) · สเปก html ตรงตัว `tools/std2/COMPONENTS.md` · แม่แบบคำสั่ง `WRITER.md` / `REVIEW.md`
 - โครงหนึ่งส่วน (учебный вопрос): หัวส่วน `.sec-h` → สรุป 1 นาที `.k-sum` → แผนที่ย่อ `nav.tmap` → การ์ดหัวข้อย่อย `section.sub` (`.lead` ใจความ → `.k-exp` อธิบาย → `details.deep` เจาะลึกพับเก็บ) → กับดักข้อสอบ `.k-trap` กล่องเดียว → ฝึกสอบ `section.sub.prac` (ควิซ `quiz2` + ปุ่มไปคำถามสอบ/โจทย์) · ท้ายหัวข้อ: ฝึกสอบรวม (`details.qa` ปากเปล่า) + สรุปก่อนสอบ · ทั้งหัวข้อครอบ `<div class="std2">` · สูตรเป็น MathML
-- ชุดกลาง (`tools/std2/` ใน repo · เดิมอยู่ที่ `tools/std2/`): `std2.css` · `js/core.js` (`window.STEPS2`) · `js/quiz.js` · `tools/` (`integrate.py` เขียนบล็อก STD2 เข้า app.css/app.js · `build_topic.py` แปลง `$…$` เป็น MathML · `check.py` · `coverage.py` · `preview.py` · `demotest.py --steps` · `siteshot.py` · `mml.py`)
+- ชุดกลาง (`tools/std2/` ใน repo · เดิมอยู่ที่ `_work/std2/`): `std2.css` · `js/core.js` (`window.STEPS2`) · `js/quiz.js` · `tools/` (`integrate.py` เขียนบล็อก STD2 เข้า app.css/app.js · `build_topic.py` แปลง `$…$` เป็น MathML · `check.py` · `coverage.py` · `preview.py` · `demotest.py --steps` · `siteshot.py` · `mml.py`)
 - ของแต่ละวิชา: เนื้อหา `data/t/` + เดโมเฉพาะวิชาในบล็อก `window.<วิชา>DEMOS` ของวิชานั้น (เรียก `window.STEPS2` ได้เลย) + สคริปต์ประกอบของวิชา (แบบ `_work/navpilot/build.py`)
 - แก้ชุดกลางแล้ว **ทุกวิชาที่ใช้ `.std2` เปลี่ยนตาม** — รัน `src/verify.py` ทุกวิชานั้น · หน้าที่ยาวมากใช้ `--timeout 240`
 - ข้อควรระวังที่เจอแล้ว: รูปจากสไลด์ห้ามอยู่ใน `details.deep` (verify ได้ `nosrc`) · โค้ดระดับบนสุดของเดโมที่แตะ `document` ต้องเช็ก `typeof document` (tests รัน app.js ใน vm) · กระโดดภายในหัวข้อใช้ `data-jump2` · ลิงก์ข้ามหัวข้อ/วิชาใช้ `<a href="#/<วิชา>/<หัวข้อ>[/<id>]">` (หัวข้อ 13 · tests ตรวจว่าปลายทางมีจริง)
