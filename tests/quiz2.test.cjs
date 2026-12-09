@@ -84,10 +84,19 @@ with sync_playwright() as p:
     texts = lambda: o.locator("li .o-t").all_inner_texts()
     out["order_init"] = texts()
     out["order_ends_disabled"] = [o.locator("li").first.locator("button").nth(0).is_disabled(), o.locator("li").last.locator("button").nth(1).is_disabled()]
+    out["order_misplaced"] = sum(1 for i, x in enumerate(out["order_init"]) if int(x.split()[1]) != i + 1)
     o.locator(".q-check").click()
     out["order_wrong_fb"] = o.locator(".q-fb").get_attribute("class")
     out["order_wrong_rows"] = o.locator("li.wrong").count()
+    out["order_wrong_sr"] = o.locator("li.wrong .sr").count()
+    out["order_wrong_mark"] = o.locator("li.wrong").first.evaluate("e => getComputedStyle(e, '::before').content")
     out["order_wrong_msg"] = o.locator(".q-fb").inner_text()
+    # โฟกัสหลังเลื่อนถึงหัว/ท้ายรายการ: ปุ่มทิศเดิมปิด → ต้องไปอยู่ปุ่มอีกปุ่มของแถวเดียวกัน
+    where = 'document.activeElement.classList.contains("q-mv") ? [...document.activeElement.closest("ol").children].indexOf(document.activeElement.closest("li")) + ":" + document.activeElement.textContent : "none"'
+    o.locator("li").nth(1).locator("button").nth(0).click()
+    out["focus_top"] = pg.evaluate(where)
+    o.locator("li").nth(2).locator("button").nth(1).click()
+    out["focus_bottom"] = pg.evaluate(where)
     # เรียงด้วยปุ่ม (bubble sort ตามเลขในข้อความ)
     for _ in range(30):
         t = texts(); idx = [int(x.split()[1]) for x in t]
@@ -100,6 +109,7 @@ with sync_playwright() as p:
     o.locator(".q-check").click()
     out["order_ok_fb"] = o.locator(".q-fb").get_attribute("class")
     out["order_locked"] = o.locator("li button:not(:disabled)").count()
+    out["order_chk_disabled"] = o.locator(".q-check").is_disabled()
     # match: ผิดครั้งแรก (เลือกสลับ) → ถ่ายภาพ → ตั้งใหม่ให้ถูก
     m = qs.nth(3)
     sels = m.locator("select")
@@ -108,17 +118,27 @@ with sync_playwright() as p:
     out["opt_count"] = sels.first.locator("option").count()
     labels = sels.first.locator("option").all_inner_texts()
     def pick(i, k): sels.nth(i).select_option(label=[x for x in labels if ("หมายเลข %d" % (k + 1)) in x][0])
-    pick(0, 1); pick(1, 0); pick(2, 3); pick(3, 2)
+    # ตรวจโดยยังไม่เลือกครบ → บอกให้เลือกให้ครบ ไม่นับเป็นคำตอบแรก
+    m.locator(".q-check").click()
+    out["match_empty_msg"] = m.locator(".q-fb").inner_text()
+    out["match_empty_rows"] = m.locator(".q-mrow.wrong").count()
+    out["match_empty_last"] = last()
+    pick(0, 0); pick(1, 2); pick(2, 3); pick(3, 1)
     m.locator(".q-check").click()
     out["match_wrong_fb"] = m.locator(".q-fb").get_attribute("class")
     out["match_wrong_rows"] = m.locator(".q-mrow.wrong").count()
+    out["match_invalid"] = m.locator('select[aria-invalid="true"]').count()
+    out["match_mark"] = m.locator(".q-mrow.wrong .q-ml").first.evaluate("e => getComputedStyle(e, '::before').content")
     out["after_wrong_enabled"] = sels.first.is_enabled()
     out["sw"] = pg.evaluate("document.documentElement.scrollWidth")
     pg.screenshot(path=os.path.join(FIX, "quiz2-360.png"), full_page=True)
+    pick(1, 1)
+    out["match_invalid_after_change"] = m.locator('select[aria-invalid="true"]').count()
     for k in range(4): pick(k, k)
     m.locator(".q-check").click()
     out["match_ok_fb"] = m.locator(".q-fb").get_attribute("class")
     out["match_locked"] = sels.first.is_disabled()
+    out["match_chk_disabled"] = m.locator(".q-check").is_disabled()
     out["last"] = last()
     out["sw2"] = pg.evaluate("document.documentElement.scrollWidth")
     # ลองใหม่
@@ -130,6 +150,12 @@ with sync_playwright() as p:
     out["reset_num"] = [qs.nth(1).locator("input").input_value(), qs.nth(1).locator("input").is_disabled()]
     out["reset_fb_hidden"] = pg.locator(".q-fb:visible").count()
     out["last_reset"] = last()
+    # หลังลองใหม่: ตรวจจับคู่ตอนยังว่างไม่กินคำตอบแรก → ตอบถูกครั้งถัดไปนับเป็นถูก
+    m.locator(".q-check").click()
+    out["last_empty_after_reset"] = last()
+    for k in range(4): pick(k, k)
+    m.locator(".q-check").click()
+    out["last_after_correct"] = last()
     out["errors"] = errors
 print(json.dumps(out, ensure_ascii=False))
 `;
@@ -151,19 +177,30 @@ test('browser: order + match flows, first-answer scoring, reset, 360 px layout',
   assert.match(r.mc, /ok/); assert.match(r.num, /ok/);
   assert.notDeepEqual(r.order_init, ['ขั้นที่ 1 ตั้งค่า', 'ขั้นที่ 2 วัดค่า', 'ขั้นที่ 3 คำนวณ', 'ขั้นที่ 4 รายงาน']);
   assert.deepEqual(r.order_ends_disabled, [true, true]);
-  assert.match(r.order_wrong_fb, /no/); assert.ok(r.order_wrong_rows >= 2);
+  assert.match(r.order_wrong_fb, /no/);
+  assert.equal(r.order_wrong_rows, r.order_misplaced, 'only misplaced rows are marked');
+  assert.equal(r.order_wrong_sr, r.order_wrong_rows, 'each wrong row carries screen-reader text');
+  assert.match(r.order_wrong_mark, /✗/, 'wrong rows show a glyph, not colour only');
   assert.match(r.order_wrong_msg, /ถูกตำแหน่ง \d จาก 4/); assert.match(r.order_wrong_msg, /ลำดับยังไม่ตรง/);
+  assert.equal(r.focus_top, '0:▼', 'focus stays on the row that reached the top');
+  assert.equal(r.focus_bottom, '3:▲', 'focus stays on the row that reached the bottom');
   assert.deepEqual(r.order_sorted.map(x => x.split(' ')[1]), ['1', '2', '3', '4']);
   assert.ok(r.btn_h >= 44, 'move button ' + r.btn_h);
-  assert.match(r.order_ok_fb, /ok/); assert.equal(r.order_locked, 0);
+  assert.match(r.order_ok_fb, /ok/); assert.equal(r.order_locked, 0); assert.equal(r.order_chk_disabled, true);
   assert.ok(r.sel_h >= 44, 'select ' + r.sel_h); assert.equal(r.sel_font, '16px'); assert.equal(r.opt_count, 5);
-  assert.match(r.match_wrong_fb, /no/); assert.equal(r.match_wrong_rows, 4); assert.equal(r.after_wrong_enabled, true);
+  assert.match(r.match_empty_msg, /เลือกคู่ให้ครบ/); assert.equal(r.match_empty_rows, 0);
+  assert.deepEqual(r.match_empty_last, { done: 3, ok: 1, total: 4 }, 'empty check is not an answer');
+  assert.match(r.match_wrong_fb, /no/); assert.equal(r.match_wrong_rows, 3, 'only wrong pairs are marked');
+  assert.equal(r.match_invalid, 3); assert.match(r.match_mark, /✗/); assert.equal(r.match_invalid_after_change, 2);
+  assert.equal(r.after_wrong_enabled, true);
   assert.ok(r.sw <= 360, 'overflow ' + r.sw); assert.ok(r.sw2 <= 360);
-  assert.match(r.match_ok_fb, /ok/); assert.equal(r.match_locked, true);
+  assert.match(r.match_ok_fb, /ok/); assert.equal(r.match_locked, true); assert.equal(r.match_chk_disabled, true);
   // ครั้งแรก: mc ผิด · num ถูก · order ผิด · match ผิด → ถูก 1 จาก 4
   assert.deepEqual(r.last, { done: 4, ok: 1, total: 4 });
   assert.deepEqual(r.reset_order, r.order_init);
   assert.deepEqual(r.reset_sel, ['-1', '-1', '-1', '-1']); assert.equal(r.reset_sel_enabled, true);
   assert.equal(r.reset_mc, 0); assert.deepEqual(r.reset_num, ['', false]); assert.equal(r.reset_fb_hidden, 0);
   assert.deepEqual(r.last_reset, { done: 0, ok: 0, total: 4 });
+  assert.deepEqual(r.last_empty_after_reset, { done: 0, ok: 0, total: 4 });
+  assert.deepEqual(r.last_after_correct, { done: 1, ok: 1, total: 4 });
 });

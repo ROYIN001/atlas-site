@@ -949,7 +949,7 @@ function FIGS_LOAD() {
    จัดการแคชเอง — หน้าเว็บจึงเบาและเพิ่มวิชาได้ไม่จำกัด                  */
 // Keep lesson and search data aligned with this application release.
 // DATA_VERSION เขียนโดย python src/build_data.py (hash ของ app.js + app.css + manifest) — ห้ามแก้มือ
-const DATA_VERSION = "6dd94e8b1e";
+const DATA_VERSION = "4543c00301";
 const DBCACHE = new Map();             // เรียงจากใช้ล่าสุดไปเก่าสุด (ลบแล้วใส่ใหม่ทุกครั้งที่ใช้)
 const DB_KEEP = 40;                    // หัวข้อ (data/t) ที่เก็บในหน่วยความจำ — มือถือแรมน้อยเปิดหลายวิชาในเซสชันเดียว
 let DB_FAILED = false;
@@ -35490,14 +35490,16 @@ window.STD2DEMOS = window.STD2DEMOS || {};
           ol.innerHTML = "";
           cur.forEach((o, pos) => {
             const li = el("li", "", '<span class="o-t">' + item.items[o] + '</span><span class="o-mv"></span>');
-            li.dataset.i = String(o);
             [["▲", "เลื่อนขึ้น", -1], ["▼", "เลื่อนลง", 1]].forEach(d => {
               const b = el("button", "q-mv", d[0]); b.type = "button";
               b.setAttribute("aria-label", d[1] + ": ข้อ " + (pos + 1));
               b.disabled = locked || pos + d[2] < 0 || pos + d[2] >= n;
               b.addEventListener("click", () => {
                 const t = cur[pos]; cur[pos] = cur[pos + d[2]]; cur[pos + d[2]] = t;
-                draw(); const nb = ol.children[pos + d[2]].querySelectorAll("button")[d[2] < 0 ? 0 : 1]; if (!nb.disabled) nb.focus();
+                draw();
+                // ถึงหัว/ท้ายรายการแล้วปุ่มทิศเดิมปิด → โฟกัสปุ่มอีกปุ่มของแถวเดิม ไม่ให้โฟกัสหลุดไป <body>
+                const bs = ol.children[pos + d[2]].querySelectorAll("button"), nb = bs[d[2] < 0 ? 0 : 1];
+                (nb.disabled ? bs[d[2] < 0 ? 1 : 0] : nb).focus();
               });
               li.querySelector(".o-mv").appendChild(b);
             });
@@ -35511,7 +35513,9 @@ window.STD2DEMOS = window.STD2DEMOS || {};
           if (state[qi] === undefined) state[qi] = g.ok;
           if (g.ok) { locked = true; draw(); ol.querySelectorAll("li").forEach(li => li.classList.add("right")); chk.disabled = true; feedback(q, true, item.explain || ""); }
           else {
-            ol.querySelectorAll("li").forEach((li, pos) => { if (cur[pos] !== pos) li.classList.add("wrong"); });
+            ol.querySelectorAll("li").forEach((li, pos) => {
+              if (cur[pos] !== pos) { li.classList.add("wrong"); li.appendChild(el("span", "sr", "ตำแหน่งยังไม่ถูก")); }
+            });
             feedback(q, false, "ถูกตำแหน่ง " + g.right + " จาก " + n + (item.wrong ? " · " + item.wrong : " · สลับลำดับแล้วตรวจใหม่"));
           }
           update();
@@ -35525,24 +35529,30 @@ window.STD2DEMOS = window.STD2DEMOS || {};
           const sel = el("select"); sel.setAttribute("aria-label", "จับคู่ข้อ " + (i + 1));
           sel.appendChild(new Option("— เลือก —", "-1"));
           order.forEach(k => sel.appendChild(new Option(P[k][1], String(k))));
-          sel.addEventListener("change", () => row.classList.remove("wrong"));
+          sel.addEventListener("change", () => { row.classList.remove("wrong"); sel.removeAttribute("aria-invalid"); });
           row.appendChild(sel); box2.appendChild(row);
           return sel;
         });
         const chk = el("button", "q-check", "ตรวจคำตอบ"); chk.type = "button";
         q.appendChild(box2); q.appendChild(chk);
         chk.addEventListener("click", () => {
-          const picks = sels.map(s => Number(s.value)), g = gradeMatch(picks);
+          const picks = sels.map(s => Number(s.value));
+          // ยังเลือกไม่ครบ = ยังไม่ใช่คำตอบ (เหมือนข้อตัวเลขที่พิมพ์ไม่เป็นตัวเลข) — ไม่นับเป็นคำตอบแรก
+          if (picks.indexOf(-1) >= 0) { feedback(q, false, "เลือกคู่ให้ครบทุกข้อก่อนตรวจ"); return; }
+          const g = gradeMatch(picks);
           if (state[qi] === undefined) state[qi] = g.ok;
           const rows = box2.children;
           if (g.ok) { sels.forEach(s => { s.disabled = true; }); chk.disabled = true; Array.prototype.forEach.call(rows, r => r.classList.add("right")); feedback(q, true, item.explain || ""); }
           else {
-            picks.forEach((v, i) => rows[i].classList.toggle("wrong", v !== i));
+            picks.forEach((v, i) => {
+              rows[i].classList.toggle("wrong", v !== i);
+              if (v !== i) sels[i].setAttribute("aria-invalid", "true"); else sels[i].removeAttribute("aria-invalid");
+            });
             feedback(q, false, "ถูกจับคู่ " + g.right + " จาก " + n + (item.wrong ? " · " + item.wrong : " · แก้แถวที่ขีดแดงแล้วตรวจใหม่"));
           }
           update();
         });
-        q._reset = () => { sels.forEach(s => { s.value = "-1"; s.disabled = false; }); chk.disabled = false; Array.prototype.forEach.call(box2.children, r => r.classList.remove("right", "wrong")); };
+        q._reset = () => { sels.forEach(s => { s.value = "-1"; s.disabled = false; s.removeAttribute("aria-invalid"); }); chk.disabled = false; Array.prototype.forEach.call(box2.children, r => r.classList.remove("right", "wrong")); };
       } else {
         const id = "std2-q-" + (++seq);
         const row = el("div", "q-num",

@@ -3004,7 +3004,7 @@
 .std2 .q-ord { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
 .std2 .q-ord li {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 10px; min-width: 0;
-  padding: 8px 8px 8px 12px; border-radius: 12px; border: 1.5px solid var(--line-2); background: var(--s2-card);
+  margin: 0; padding: 8px 8px 8px 12px; border-radius: 12px; border: 1.5px solid var(--line-2); background: var(--s2-card);
   font: 400 15px/1.45 var(--s2-sans); color: var(--ink);
 }
 .std2 .q-ord .o-t { flex: 1 1 180px; min-width: 0; overflow-wrap: anywhere; }
@@ -3018,6 +3018,11 @@
 .std2 .q-mv:disabled { cursor: default; opacity: .35; }
 .std2 .q-ord li.right, .std2 .q-mrow.right { border-color: var(--ok); background: var(--s2-ok-bg); }
 .std2 .q-ord li.wrong, .std2 .q-mrow.wrong { border-color: var(--s2-trap); background: var(--s2-trap-bg); }
+/* เครื่องหมายผล ✓ ✗ ให้ผู้ที่แยกสีไม่ได้ · ผู้ใช้โปรแกรมอ่านจอได้ .sr / aria-invalid จาก quiz.js */
+.std2 .q-ord li.right::before, .std2 .q-ord li.wrong::before,
+.std2 .q-mrow.right .q-ml::before, .std2 .q-mrow.wrong .q-ml::before { margin-right: 6px; font-weight: 700; }
+.std2 .q-ord li.right::before, .std2 .q-mrow.right .q-ml::before { content: "✓"; color: var(--ok); }
+.std2 .q-ord li.wrong::before, .std2 .q-mrow.wrong .q-ml::before { content: "✗"; color: var(--s2-trap); }
 .std2 .q-match { display: grid; gap: 8px; margin: 0 0 12px; }
 .std2 .q-mrow {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: center; gap: 8px 12px; min-width: 0;
