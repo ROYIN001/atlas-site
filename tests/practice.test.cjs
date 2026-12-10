@@ -83,7 +83,7 @@ test('quiz2 counts in _index match data/t', () => {
 });
 
 test('build output is compact JSON with sorted subjects and a trailing newline (deterministic re-runs)', () => {
-  const raw = fs.readFileSync(path.join(QA, '_index.json'), 'utf8');
+  const raw = fs.readFileSync(path.join(QA, '_index.json'), 'utf8').replace(/\r\n/g, '\n');   // Windows เช็กเอาต์เป็น CRLF — เทียบแบบ LF เหมือนด่านอื่น
   assert.ok(raw.endsWith('\n'));
   const o = JSON.parse(raw);
   assert.equal(raw.length, JSON.stringify(o).length + 1, 'compact separators');   // JS reorders integer-like keys, so compare length

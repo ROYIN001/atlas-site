@@ -3,3 +3,5 @@
 
 # แบบจำลอง 3 มิติ: เก็บไบต์ตรงตามไฟล์ส่งมอบ (README ระบุ sha256)
 models/** -text
+# git hook ต้องเป็น LF เสมอ ไม่งั้น sh บน Windows อ่านบรรทัดแรกไม่ได้
+.githooks/* text eol=lf

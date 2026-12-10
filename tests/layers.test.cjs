@@ -41,7 +41,9 @@ with sync_playwright() as p:
     pg.reload()
     pg.wait_for_selector(".std2.lay-on > .lay-bar", timeout=120000)
     out["reload"] = pg.evaluate('document.documentElement.dataset.layer')
-    tid = pg.evaluate('''() => { const d = document.querySelector(".std2.lay-on details.deep[id], .std2.lay-on details.deep [id]"); return d && d.id; }''')
+    # เลือก id ในกล่องของ tau-3 เท่านั้น — เดิมเลือกจาก .std2 ตัวแรกของทั้งหน้า: ถ้ากล่อง tau-1/tau-2 (อยู่เหนือ tau-3) เติมเสร็จก่อนบรรทัดนี้
+    # จะได้ id ของหัวข้ออื่น แล้ว #/tau/tau-3/<id นั้น> ไม่มีปลายทาง ตัวกรองจึงไม่เปลี่ยนและเทสต์รอจนหมดเวลา (ตกเป็นพัก ๆ ตามจังหวะโหลด · แก้ 10 ธ.ค. 2026)
+    tid = pg.evaluate('''() => { const d = document.querySelector("#tau-3 .std2.lay-on details.deep[id], #tau-3 .std2.lay-on details.deep [id]"); return d && d.id; }''')
     out["tid"] = tid
     if tid:
         pg.evaluate("i => { location.hash = '#/tau/tau-3/' + i; }", tid)

@@ -1,0 +1,14 @@
+#!/bin/sh
+# ด่านกันไฟล์เว็บหายจำนวนมากหลุดเข้า commit (เหตุ 1 ธ.ค. 2026 — commit ede7aeb ลบ 2 092 ไฟล์)
+# ตั้งใจลบจริง: ตั้งตัวแปร ATLAS_ALLOW_DELETE=1 ก่อน commit
+# เปิดใช้ครั้งเดียวต่อเครื่อง: git config core.hooksPath .githooks
+[ "$ATLAS_ALLOW_DELETE" = "1" ] && exit 0
+LIMIT=25
+n=$(git diff --cached -M --name-only --diff-filter=D -- data figs fonts icons js models | wc -l | tr -d ' ')
+if [ "$n" -gt "$LIMIT" ]; then
+  echo "STOP: this commit deletes $n site files (data / figs / fonts / icons / js / models)."
+  echo "หยุด: commit นี้ลบไฟล์ของเว็บ $n ไฟล์ — น่าจะเป็นไฟล์หายจากเครื่อง ไม่ใช่การลบโดยตั้งใจ"
+  echo "ยังไม่ได้ commit · ปิดหน้าต่างนี้ แล้วแจ้งผู้ช่วย (Claude) ให้ตรวจโฟลเดอร์ data และ figs ก่อน"
+  exit 1
+fi
+exit 0

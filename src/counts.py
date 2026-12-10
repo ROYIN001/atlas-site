@@ -2,7 +2,8 @@
 """นับเนื้อหาต่อวิชาจากไฟล์จริง แล้วเทียบกับ src/counts-baseline.json — ด่าน «ของหายต้องรู้»
 
     python src/counts.py            # ตรวจ: จำนวนใดต่ำกว่า baseline = ตก (exit 1)
-    python src/counts.py --update   # ตั้งใจเพิ่ม/ลดเนื้อหา: พิมพ์ diff แล้วเขียน baseline ใหม่
+    python src/counts.py --update   # เพิ่มเนื้อหา/วิชาใหม่: พิมพ์ diff แล้วเขียน baseline ใหม่ (จำนวนลด = ไม่เขียน)
+    python src/counts.py --update --allow-drop   # ตั้งใจลดเนื้อหา: เขียน baseline แม้จำนวนลดลง
     python src/counts.py --json     # พิมพ์ค่าที่นับได้ตอนนี้เป็น JSON
 
 ผู้อ่าน baseline: tests/audit-integrity.test.cjs (นับจากไฟล์แบบเดียวกันนี้ — แก้วิธีนับต้องแก้ทั้งสองที่)
@@ -55,9 +56,12 @@ def registry():
         out = subprocess.run([node, str(ROOT / "src" / "registry.cjs")], capture_output=True,
                              check=True, timeout=120).stdout
         return json.loads(out.decode("utf-8"))
-    except Exception as e:                 # app.js พัง — ให้ tests เป็นคนบอกรายละเอียด
-        print(f"  ! อ่านทะเบียน app.js ไม่ได้: {e}", file=sys.stderr)
-        return None
+    except Exception as e:                 # node มี แต่ registry.cjs ล้ม — ห้ามถอยไปใช้ค่า baseline เงียบ ๆ
+        detail = getattr(e, "stderr", None)
+        if detail:
+            detail = detail.decode("utf-8", "replace").strip()
+        print(f"  ! อ่านทะเบียน app.js ไม่ได้: {e}" + (f"\n{detail}" if detail else ""), file=sys.stderr)
+        sys.exit(1)
 
 
 def count(reg=None, base=None):
@@ -98,13 +102,15 @@ def count(reg=None, base=None):
 
 
 def compare(cur, base):
-    """คืน (ตก, เพิ่มขึ้น) — รายการข้อความ"""
-    fails, grew = [], []
+    """คืน (ตก, เพิ่มขึ้น, วิชาใหม่) — รายการข้อความ · วิชาใหม่อยู่ใน ตก ด้วย (โหมดตรวจตก) แต่ไม่ใช่การลดลง"""
+    fails, grew, new = [], [], []
     rows = [("_site", cur["_site"], base.get("_site") or {})]
     rows += [(sid, v, (base.get("subjects") or {}).get(sid)) for sid, v in cur["subjects"].items()]
     for sid, v, b in rows:
         if b is None:
-            fails.append(f"{sid}: ไม่มีใน counts-baseline (วิชาใหม่? รัน python src/counts.py --update)")
+            msg = f"{sid}: ไม่มีใน counts-baseline (วิชาใหม่? รัน python src/counts.py --update)"
+            fails.append(msg)
+            new.append(msg)
             continue
         for k, x in v.items():
             bx = b.get(k)
@@ -118,7 +124,7 @@ def compare(cur, base):
     for sid in (base.get("subjects") or {}):
         if sid not in cur["subjects"]:
             fails.append(f"{sid}: อยู่ใน baseline แต่ไม่มีไฟล์ใน data/t แล้ว")
-    return fails, grew
+    return fails, grew, new
 
 
 def main():
@@ -126,18 +132,24 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--update", action="store_true", help="เขียน baseline ใหม่จากไฟล์ตอนนี้ (พิมพ์ diff ก่อน)")
     ap.add_argument("--json", action="store_true", help="พิมพ์ค่าที่นับได้เป็น JSON")
+    ap.add_argument("--allow-drop", action="store_true", help="ใช้กับ --update: ยอมเขียน baseline แม้จำนวนลดลง")
+    ap.add_argument("--baseline", default=str(BASELINE), help="ไฟล์ baseline (ปริยาย src/counts-baseline.json · ใช้ทดสอบ)")
     args = ap.parse_args()
 
-    base = json.loads(BASELINE.read_text(encoding="utf-8")) if BASELINE.exists() else {}
+    baseline = pathlib.Path(args.baseline)
+    base = json.loads(baseline.read_text(encoding="utf-8")) if baseline.exists() else {}
     reg = registry()
     if reg is None:
         print("  ! ไม่พบ node — meta_demos/demo_keys/demo_functions ใช้ค่าเดิมใน baseline", file=sys.stderr)
     cur = count(reg, base)
+    if not cur["subjects"]:
+        print("ไม่พบวิชาใน data/t — โฟลเดอร์ data ว่างหรือหาย")
+        return 1
     if args.json:
         print(json.dumps(cur, ensure_ascii=False, indent=1, sort_keys=True))
         return 0
 
-    fails, grew = compare(cur, base) if base else ([], [])
+    fails, grew, new = compare(cur, base) if base else ([], [], [])
     keys = list(next(iter(cur["subjects"].values())).keys())
     print(f"{'วิชา':8} " + " ".join(f"{k:>10}" for k in keys))
     for sid, v in cur["subjects"].items():
@@ -153,10 +165,21 @@ def main():
             print("  + " + m)
         if base and not fails and not grew:
             print("ไม่มีอะไรเปลี่ยน")
+        drops = [m for m in fails if m not in new]
+        if drops and not args.allow_drop:
+            print("ไม่ได้เขียน baseline — จำนวนลดลง ถ้าตั้งใจลดให้ใส่ --allow-drop")
+            return 1
+        if not args.allow_drop:            # html_kb ลดในเกณฑ์ 5 % ไม่ตก แต่ห้ามเขียนทับให้ไหลลง
+            for sid, v in cur["subjects"].items():
+                old = ((base.get("subjects") or {}).get(sid) or {}).get("html_kb")
+                if old is not None and v["html_kb"] < old:
+                    print(f"  = {sid}: html_kb คงค่า baseline {old} (ตอนนี้ {v['html_kb']})")
+                    v["html_kb"] = old
         out = {"_about": "สร้างโดย python src/counts.py --update — ห้ามแก้มือ · จำนวนใดต่ำกว่านี้ tests/verify ตก",
                "_site": cur["_site"], "subjects": cur["subjects"]}
-        BASELINE.write_text(json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-        print(f"เขียน src/{BASELINE.name} แล้ว ({len(cur['subjects'])} วิชา)")
+        baseline.write_text(json.dumps(out, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        shown = "src/counts-baseline.json" if baseline == BASELINE else args.baseline
+        print(f"เขียน {shown} แล้ว ({len(cur['subjects'])} วิชา)")
         return 0
 
     if not base:

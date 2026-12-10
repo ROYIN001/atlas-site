@@ -949,7 +949,7 @@ function FIGS_LOAD() {
    จัดการแคชเอง — หน้าเว็บจึงเบาและเพิ่มวิชาได้ไม่จำกัด                  */
 // Keep lesson and search data aligned with this application release.
 // DATA_VERSION เขียนโดย python src/build_data.py (hash ของ app.js + app.css + manifest) — ห้ามแก้มือ
-const DATA_VERSION = "4543c00301";
+const DATA_VERSION = "6ceafe9140";
 const DBCACHE = new Map();             // เรียงจากใช้ล่าสุดไปเก่าสุด (ลบแล้วใส่ใหม่ทุกครั้งที่ใช้)
 const DB_KEEP = 40;                    // หัวข้อ (data/t) ที่เก็บในหน่วยความจำ — มือถือแรมน้อยเปิดหลายวิชาในเซสชันเดียว
 let DB_FAILED = false;
@@ -979,6 +979,8 @@ function dbGet(coll, name) {
     .then(r => r.ok ? r.json() : null)
     .catch(() => { DB_FAILED = true; return null; });
   DBCACHE.set(key, p);
+  // ผลที่ล้ม (null) ไม่จำ — ครั้งหน้าโหลดใหม่ · ลบเฉพาะเมื่อรายการในแคชยังเป็น promise ตัวนี้ (กันลบรายการใหม่ของคำขอรอบหลัง)
+  p.then(v => { if (v == null && DBCACHE.get(key) === p) DBCACHE.delete(key); });
   if (coll === "t") {                                  // เกิน DB_KEEP หัวข้อ ทิ้งหัวข้อที่ไม่ได้ใช้นานที่สุด (ดัชนี ix ไม่นับ)
     const topics = [...DBCACHE.keys()].filter(k => k.startsWith("t/"));
     for (let i = 0; i < topics.length - DB_KEEP; i++) DBCACHE.delete(topics[i]);
@@ -1000,6 +1002,10 @@ function figDims() {                                 // โหลดครั้
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(d => (FIGDIM = d || {}))
     .catch(() => { FIGDIM_P = null; return {}; }));
+}
+/* ไฟล์ขนาดรูปค้าง = คิวเติมเนื้อหาและรูปต้องไปต่อได้ — รอไม่เกิน 1,5 วินาที ครบแล้วไปต่อโดยไม่มีขนาด (รูปทำงานแบบเดิมที่ไม่มีขนาด) */
+function figDimsSoon() {
+  return Promise.race([figDims(), new Promise(res => setTimeout(res, 1500))]);
 }
 function figSize(fg) {
   const img = fg.querySelector("img"), wh = FIGDIM && FIGDIM[fg.dataset.fig];
@@ -1031,7 +1037,7 @@ window.SUKAFIG = function (root) {
   // (ไม่มี layout shift · ตำแหน่งหัวข้อด้านล่างถูกตั้งแต่แรก) · โหลดไฟล์ครั้งเดียวต่อเซสชัน · รูปที่ไม่มีในไฟล์ทำงานแบบเดิม
   const figs = [...root.querySelectorAll("figure.ifig[data-fig]")];
   const sizeAll = () => figs.forEach(figSize);
-  if (FIGDIM) sizeAll(); else if (figs.length) figDims().then(sizeAll);
+  if (FIGDIM) sizeAll(); else if (figs.length) figDimsSoon().then(sizeAll);
   const io = new IntersectionObserver(es => {
     es.forEach(e => {
       if (!e.isIntersecting) return;
@@ -1039,7 +1045,7 @@ window.SUKAFIG = function (root) {
       io.unobserve(fg);
       if (!img || img.src) return;
       const put = () => { figSize(fg); if (!img.src) img.src = "figs/" + id + ".webp"; };
-      if (FIGDIM) put(); else figDims().then(put);
+      if (FIGDIM) put(); else figDimsSoon().then(put);
     });
   }, { rootMargin: "800px 0px" });
   figs.forEach(fg => {
@@ -55077,6 +55083,14 @@ function renderSubject() {
 const QKEY = "atlas-quiz-v1";
 let QUIZ = {};
 try { const r = localStorage.getItem(QKEY); if (r) QUIZ = JSON.parse(r) || {}; } catch (e) {}
+// ผู้อ่านที่เคยทำควิซครบแล้วกลับมากดตอบข้อเดียว — คงผลรอบครบไว้ ไม่ทับด้วยรอบที่ทำค้าง (จำนวนข้อต้องตรงกัน)
+function quizKeep(prev, d) {
+  const fresh = { done: d.done, ok: d.ok, n: d.total, t: Date.now() };
+  if (!prev || typeof prev !== "object") return fresh;
+  const prevFull = prev.n > 0 && prev.done >= prev.n;
+  const nowFull = d.total > 0 && d.done >= d.total;
+  return prevFull && prev.n === d.total && !nowFull ? prev : fresh;
+}
 const saveQuiz = () => store(QKEY, QUIZ);
 let SUB_IO = null;
 const TOCX = { sid: "", mode: "full", items: [], cur: null, unit: null };
@@ -55139,7 +55153,7 @@ function quizOfTopic(tid) {
   const r = QUIZ[tid];
   if (!r) return null;
   let ok = 0, done = 0, n = 0;
-  Object.values(r).forEach(x => { ok += x.ok || 0; done += x.done || 0; n += x.n || 0; });
+  Object.values(r).forEach(x => { if (x && typeof x === "object") { ok += x.ok || 0; done += x.done || 0; n += x.n || 0; } });
   if (!done) return null;
   return { ok, done, n, full: done >= n, pct: Math.round(100 * ok / done) };
 }
@@ -55394,7 +55408,8 @@ document.addEventListener("std2:quiz", e => {
   const d = e.detail || {};
   if (!sec || !d.done) return;
   const k = [...sec.querySelectorAll('[data-demo="quiz2"]')].indexOf(host);
-  (QUIZ[sec.id] = QUIZ[sec.id] || {})[k] = { done: d.done, ok: d.ok, n: d.total, t: Date.now() };
+  const qz = (QUIZ[sec.id] = QUIZ[sec.id] || {});
+  qz[k] = quizKeep(qz[k], d);
   saveQuiz(); tocMarks();
   if (sec.id === TOCX.cur) margRefresh();
 });
@@ -56645,7 +56660,8 @@ searchEl.addEventListener("input", () => {
   }, 160);
 });
 document.addEventListener("keydown", e => {
-  if (e.key === "/" && document.activeElement !== searchEl) { e.preventDefault(); searchEl.focus(); }
+  const t = e.target, typing = !!t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName || ""));   // กำลังพิมพ์ในช่องใดอยู่ — ไม่แย่งปุ่ม
+  if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); searchEl.focus(); }
   else if (e.key === "Escape" && document.activeElement === searchEl) { searchEl.value = ""; searchEl.blur(); if (state.v === "search") go({ v: "overview" }, { replace: true }); }
 });
 function searchPlaceholder(st) {                  // ช่องเดียวกันทำสองหน้าที่ — บอกให้ชัดว่าตอนนี้ค้นหาหรือกรอง
@@ -57614,7 +57630,7 @@ async function fillChunks(el, html, tail) {
   mark.textContent = "กำลังโหลดหัวข้อ…";
   el.replaceChildren(mark);
   const dst = wrap ? el.insertBefore(wrap.cloneNode(false), mark) : null;
-  if (html.includes("data-fig=")) await figDims();   // ขนาดรูปมาก่อน (ไฟล์เดียวทั้งเซสชัน — ปกติมีแล้วตั้งแต่หัวข้อแรก)
+  if (html.includes("data-fig=")) await figDimsSoon();   // ขนาดรูปมาก่อน (ไฟล์เดียวทั้งเซสชัน — ปกติมีแล้วตั้งแต่หัวข้อแรก)
   let i = 0, orphan = false;
   while (i < items.length) {
     const f = document.createDocumentFragment(), batch = [];
@@ -57819,7 +57835,8 @@ document.addEventListener("std2:quiz", e => {
   const sec = host && host.closest("section.topic[id]");
   const d = e.detail || {};
   if (!sec || !host.id || !d.done) return;
-  (PRAC[sec.id] = PRAC[sec.id] || {})[host.id] = { done: d.done, ok: d.ok, n: d.total, t: Date.now() };
+  const pz = (PRAC[sec.id] = PRAC[sec.id] || {});
+  pz[host.id] = quizKeep(pz[host.id], d);
   savePrac();
 });
 let S5TIMER = 0, S5TOK = 0;
@@ -57921,8 +57938,8 @@ function practiceModes(o, ix) {
   // 2 ควิซในหัวข้อ (quiz2)
   if (o.sid) {
     const Z = (X && X.z) || {}, deep = DEEP[o.sid];
-    const doneOf = tid => { const r = PRAC[tid] || {}; return Object.keys(r).filter(k => r[k].done >= r[k].n).length; };
-    const pctOf = tid => { const r = Object.values(PRAC[tid] || {}); let a = 0, b = 0; r.forEach(x => { a += x.ok || 0; b += x.done || 0; }); return b ? Math.round(100 * a / b) : null; };
+    const doneOf = tid => { const r = PRAC[tid] || {}; return Object.keys(r).filter(k => r[k] && typeof r[k] === "object" && r[k].done >= r[k].n).length; };
+    const pctOf = tid => { const r = Object.values(PRAC[tid] || {}); let a = 0, b = 0; r.forEach(x => { if (x && typeof x === "object") { a += x.ok || 0; b += x.done || 0; } }); return b ? Math.round(100 * a / b) : null; };
     let target = null, why = "";
     if (T) { if (Z[o.tid]) { target = T; why = "ทำแล้ว " + doneOf(o.tid) + "/" + Z[o.tid] + " ชุด"; } }
     else if (X) {

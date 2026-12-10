@@ -44,6 +44,7 @@ src/fetch_fonts.py              ดึงฟอนต์ชุดนั้นจ
 tests/                          *.test.cjs 12 ไฟล์ (node --test · 103 เทสต์) · *.browser.cjs 8 ไฟล์ + pin.browser.py (Playwright รันมือ) · content-allow.json (หัวข้อ 4, 14)
 .github/workflows/check.yml     CI: tests + verify รายวิชาทุก PR/push เข้า main · กลางคืน --mobile ทั้งเว็บ (หัวข้อ 4) · PR: เตือนเมื่อตัวตนผู้เรียนต่างจาก merge base (หัวข้อ 16)
 .github/workflows/atlas-skills.yml  CI ของสกิล Atlas: mirror + unittest บน Linux/Windows (หัวข้อ 16)
+.githooks/pre-commit            ด่านก่อน commit: หยุด commit ที่ลบไฟล์เว็บเกิน 25 ไฟล์ (หัวข้อ 4 · ต้องตั้ง `git config core.hooksPath .githooks` ต่อ clone)
 preview.bat + preview.ps1       เซิร์ฟเวอร์เล็ก ๆ ไว้ดูในเครื่อง (ไม่มี dependency)
 requirements.txt                playwright · python-pptx (pip install -r requirements.txt)
 robots.txt · .nojekyll          ห้ามเสิร์ชเอนจินทำดัชนี · ห้าม Jekyll แปลงไฟล์ — ห้ามลบ
@@ -131,12 +132,14 @@ _work/                          (อยู่ใน .gitignore — บนเค�
 **ด่านอัตโนมัติ (S1 · 28 ก.ย. 2026)** — ลำดับก่อน commit ทุกครั้ง: `python src/build_data.py` → `node --test tests/*.test.cjs` → `python src/verify.py …`
 - **จำนวนต้องไม่ลดลง: `src/counts-baseline.json`** (ไฟล์เดียว ใช้ทั้ง tests และ verify · แทน MINIMUM เดิมและ `src/verify-baseline.json` ที่ลบแล้ว)
   นับต่อวิชาจากไฟล์: หัวข้อ · บล็อกสรุป · ช่อง data-demo · เดโมใน DEEP · คีย์ DEMOS · ช่อง data-fig · ไฟล์รูป · id · ขนาด html (ลดได้ ≤ 5 %)
-  · วิชาใน manifest ที่ไม่มีใน baseline หรือจำนวนใดต่ำกว่า = ตก · ตั้งใจเพิ่ม/ลดเนื้อหา: `python src/counts.py --update` (พิมพ์ diff ก่อนเขียน) แล้ว commit baseline
+  · วิชาใน manifest ที่ไม่มีใน baseline หรือจำนวนใดต่ำกว่า = ตก · ตั้งใจเพิ่มเนื้อหาหรือเพิ่มวิชา: `python src/counts.py --update` (พิมพ์ diff ก่อนเขียน) แล้ว commit baseline
+  · **ตั้งใจลดเนื้อหา: `python src/counts.py --update --allow-drop`** (10 ธ.ค. 2026) — ไม่ใส่ `--allow-drop` แล้วมีจำนวนลดหรือวิชาหาย = ไม่เขียน baseline และจบด้วยรหัส 1 · `html_kb` ที่ลดในเกณฑ์ 5 % คงค่าเดิมใน baseline (ไม่ไหลลงทีละรอบ) · ห้ามใส่ `--allow-drop` เป็นนิสัย: เห็นจำนวนลดโดยไม่ได้ตั้งใจให้หยุดแล้วตรวจว่าไฟล์หายหรือไม่
   · verify เทียบสิ่งที่หน้าเว็บวาด (สองโหมดรวม) กับ baseline เดียวกัน
 - **เลขเวอร์ชันแคชไม่ต้องแก้มือแล้ว** — `build_data.py` เขียน hash ลง `app.css?v=` / `app.js?v=` ใน index.html และ `DATA_VERSION` · `manifest.subjects.<วิชา>.v` = ?v= ของ data/t, data/ix ของวิชานั้น (ลืมรัน build_data → tests ตก «รัน python src/build_data.py»)
 - **กติกาเนื้อหา `tests/content-rules.test.cjs`**: ไทยติดซีริลลิก · บรรทัดอ้างอิงต้นทางท้ายหัวข้อ · id ซ้ำในวิชา · ข้อความถึงเจ้าของงาน/อ้างโฟลเดอร์หรือไฟล์ .pptx/.docx/.pdf ในเครื่อง
   — เนื้อหาเดิมที่ยังผิดอยู่ใน `tests/content-allow.json` (ลดได้เท่านั้น · ดูรายการด้วย `node tests/content-rules.test.cjs --list 2> ค้าง.json`)
 - **บล็อกประกอบอัตโนมัติ `src/blocks.json`** — แก้ในบล็อกตรง ๆ แล้ว `tests/blocks.test.cjs` ตก พร้อมบอกต้นฉบับใน `_work/` · หลังรันสคริปต์ประกอบจริง: `python src/blocks.py --update <ชื่อบล็อก>`
+- **ด่านก่อน commit `.githooks/pre-commit`** (10 ธ.ค. 2026 · หลังเหตุไฟล์หาย 1 ธ.ค.): commit ที่ลบไฟล์ใต้ `data figs fonts icons js models` เกิน 25 ไฟล์ถูกหยุดก่อนเกิด commit (GitHub Desktop แสดงข้อความ «หยุด: commit นี้ลบไฟล์ของเว็บ N ไฟล์») · ทำงานเฉพาะ clone ที่ตั้ง `git config core.hooksPath .githooks` แล้ว — **clone ใหม่ต้องตั้งซ้ำ** · ตั้งใจลบจริง: commit จากเทอร์มินัลด้วยตัวแปร `ATLAS_ALLOW_DELETE=1` เมื่อเจ้าของงานสั่งเท่านั้น · ไม่กัน `git merge`/pull ที่ไม่ชนกัน · เทสต์ `tests/githook.test.cjs`
 - **CI `.github/workflows/check.yml`**: ทุก PR/push เข้า main รัน tests + verify `--no-throttle --timeout 240` รายวิชา (PR = วิชาที่ diff แตะ + toe) · กลางคืนรัน `--mobile` ทั้งเว็บ · ผลอยู่ในแท็บ Actions ของ PR
 - **ตรวจรับในเบราว์เซอร์แบบรันมือ** `tests/*.browser.cjs` 8 ไฟล์ (shell · rail · search · practice · perf · navstate · paths · s9 — ไม่อยู่ใน `--test` และ CI) + `python tests/pin.browser.py` (คงตำแหน่งที่อ่าน · Playwright ของ Python) · ในคลาวด์ `NODE_PATH=$(npm root -g) node tests/<ชื่อ>.browser.cjs` · รายละเอียดในหัวข้อ 14 «ชุดตรวจ»
 
@@ -276,7 +279,7 @@ session หลักรันด้วย **fable** ทำหน้าที่�
 แผนวิชา `_work/<วิชา>std2/PLAN.md` → บันทึกต้นทาง `notes/` → ผู้เขียน `src/<tid>[.a|.b].src.html` (คำสั่ง `WRITER-<SID>.md` มี «งบความยาว» ต่อส่วน) + เดโม `demos/<key>.js` (คำสั่ง `DEMO-<SID>.md`)
 → `build_topic.py src out` → `check.py out/<tid>.html --prefix <p> --demos demos --figs figs` → `vis.py` → `coverage.py <ฉบับเดิม> out/<tid>.html` → `demotest.py <keys> --demos demos --steps` (ดูภาพทุกขั้นด้วยตา)
 → `totxt.py` → ผู้ตรวจเทคนิค + ภาษา **แยกกัน** (หัวข้อยาวแบ่งครึ่ง a/b) → ผู้ควบคุมตัดสิน (ตรวจซ้ำทุกข้อ «เอกสารภาควิชาน่าจะผิด» ด้วยตาจากต้นทาง) → `applyfix.py` + แก้มือ → `rebalance.py` (ถ้า check เตือน) → สร้าง/ตรวจซ้ำ
-→ **ใต้ล็อก:** `assemble.py` (หัวข้อ/วิชาใหม่ `insert` พร้อม `chk: false` · ตั้ง `chk: true` + `rev` หลังผ่านผู้ตรวจทั้งสอง) → `python src/build_data.py` → `python src/counts.py --update` (อ่าน diff · ลด = ต้องอธิบาย) → ratchet `tests/content-allow.json` + `CAP` ถ้าหัวข้อเดิมอยู่ในรายการ → `node --test tests/*.test.cjs` → `python src/verify.py --subject <วิชา> --mobile --no-throttle --timeout 240` PASS → คืนล็อก → `siteshot.py --subject <วิชา> --prefix <p>` ดูภาพจากเว็บจริง
+→ **ใต้ล็อก:** `assemble.py` (หัวข้อ/วิชาใหม่ `insert` พร้อม `chk: false` · ตั้ง `chk: true` + `rev` หลังผ่านผู้ตรวจทั้งสอง) → `python src/build_data.py` → `python src/counts.py --update` (อ่าน diff · ลด = ต้องอธิบาย และต้องใส่ `--allow-drop` จึงเขียน — หัวข้อ 4) → ratchet `tests/content-allow.json` + `CAP` ถ้าหัวข้อเดิมอยู่ในรายการ → `node --test tests/*.test.cjs` → `python src/verify.py --subject <วิชา> --mobile --no-throttle --timeout 240` PASS → คืนล็อก → `siteshot.py --subject <วิชา> --prefix <p>` ดูภาพจากเว็บจริง
 
 ### ส่วนกลางที่ใช้ร่วม (เจ้าของชุดกลาง = เซสชัน A · แก้ `tools/std2/**` แล้วรัน integrate)
 - `tools/assemble.py <_work/<วิชา>std2/assemble.json>` — ประกอบหัวข้อ STD2 ของวิชาหนึ่ง: แทนที่เฉพาะ entry `"<sid>"` ของ `DEEP` (assert ไบต์นอก entry ไม่เปลี่ยน · `insert` หัวข้อใหม่ · `set`/`drop` ฟิลด์ เช่น `chk` `rev` `src` `lec` · ลบ `demo` ที่ย้ายเข้าเนื้อหา) + `data/t` + `js/subj/<sid>.js|.css` (ต่อจาก `demos/*.js`) + รูป (≤ 780 px) + `node --check` + ตรวจ key/รูปที่วาง · ต้องมีโฟลเดอร์ล็อก · ไม่รัน build_data
