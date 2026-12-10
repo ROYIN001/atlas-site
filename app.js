@@ -949,7 +949,7 @@ function FIGS_LOAD() {
    จัดการแคชเอง — หน้าเว็บจึงเบาและเพิ่มวิชาได้ไม่จำกัด                  */
 // Keep lesson and search data aligned with this application release.
 // DATA_VERSION เขียนโดย python src/build_data.py (hash ของ app.js + app.css + manifest) — ห้ามแก้มือ
-const DATA_VERSION = "6ceafe9140";
+const DATA_VERSION = "1443c4554b";
 const DBCACHE = new Map();             // เรียงจากใช้ล่าสุดไปเก่าสุด (ลบแล้วใส่ใหม่ทุกครั้งที่ใช้)
 const DB_KEEP = 40;                    // หัวข้อ (data/t) ที่เก็บในหน่วยความจำ — มือถือแรมน้อยเปิดหลายวิชาในเซสชันเดียว
 let DB_FAILED = false;
@@ -57739,12 +57739,21 @@ window.SAY = (function () {
     if (ok) { try { speechSynthesis.cancel(); } catch (e) {} }
     const f = onEnd; onEnd = null; if (f) f();
   }
+  /* ตัดหลัง . ! ? … ; ที่ตามด้วยช่องว่าง (ช่องว่างทิ้ง เครื่องหมายอยู่ท้ายชิ้น) — ผลเท่ากับ split ด้วย lookbehind เดิม
+     ไม่ใช้ lookbehind เพราะ Safari/iOS ก่อน 16.4 อ่านไวยากรณ์นั้นไม่ได้ ทั้งไฟล์จะไม่ทำงาน (tests/syntax-floor.test.cjs) */
+  function saySplit(text) {
+    const out = [], rx = /[.!?…;]\s+/g;
+    let k = 0, m;
+    while ((m = rx.exec(text))) { out.push(text.slice(k, m.index + 1)); k = rx.lastIndex; }
+    out.push(text.slice(k));
+    return out;
+  }
   function speak(text, rate, done) {
     stop();
     text = String(text || "").replace(/\s+/g, " ").trim();
     if (!ok || !text || !(voice || pick())) return false;
     const parts = [];                               // แบ่งเป็นประโยค ≤ ~220 ตัว — ข้อความยาวก้อนเดียวบางเบราว์เซอร์หยุดกลางทาง
-    text.split(/(?<=[.!?…;])\s+/).forEach(s => { const L = parts.length - 1; if (L >= 0 && parts[L].length + s.length < 220) parts[L] += " " + s; else parts.push(s); });
+    saySplit(text).forEach(s => { const L = parts.length - 1; if (L >= 0 && parts[L].length + s.length < 220) parts[L] += " " + s; else parts.push(s); });
     onEnd = done || null;
     parts.forEach((p, i) => {
       const u = new SpeechSynthesisUtterance(p);
@@ -58829,8 +58838,10 @@ const S7_LECFIX = {
   // วิชาที่หัวข้อเรียงตามเรื่อง ไม่ใช่ตามบรรยาย
   surn: { L: {} }, toe: { L: {} },
 };
-/* คำขึ้นต้น + เลข (+ ช่วง «–M») · คำรัสเซียต้องไม่ติดท้ายอักษรอื่น (กัน «сл.» «т. е.» ฯลฯ) · ภาษาไทยไม่เว้นวรรคจึงไม่ตรวจ */
-const S7_LEC_RX = /(บรรยายที่|(?<![А-Яа-яЁёA-Za-z0-9])(?:Лекци[яи]|Л\.|Т\.))\s?№?\s?(\d{1,2})(?!\d)(?:\s?[–-]\s?(\d{1,2})(?!\d))?/dgu;
+/* คำขึ้นต้น + เลข (+ ช่วง «–M») · คำรัสเซียต้องไม่ติดท้ายอักษรอื่น (กัน «сл.» «т. е.» ฯลฯ — ตรวจใน s7LecScan ด้วย S7_LEC_GLUE) · ภาษาไทยไม่เว้นวรรคจึงไม่ตรวจ
+   ไม่ใช้ lookbehind และแฟล็ก d เพราะ Safari/iOS รุ่นเก่าอ่านไวยากรณ์นั้นไม่ได้ ทั้งไฟล์จะไม่ทำงาน (tests/syntax-floor.test.cjs) */
+const S7_LEC_RX = /(บรรยายที่|Лекци[яи]|Л\.|Т\.)\s?№?\s?(\d{1,2})(?!\d)(?:\s?[–-]\s?(\d{1,2})(?!\d))?/gu;
+const S7_LEC_GLUE = /[А-Яа-яЁёA-Za-z0-9]/;
 const S7_SERIES2 = /ชุดที่\s?สอง|2-я|втор(?:ой|ая)\s+сер/;
 const S7_TITLE = /^\s*(?:[—–:.]\s*|«)([А-Яа-яЁё][^»(·;]{3,})/;
 const s7Stems = s => (String(s).toLowerCase().replace(/ё/g, "е").match(/[а-я]{5,}/g) || []).map(w => w.slice(0, 5));
@@ -58867,7 +58878,9 @@ function s7LecScan(text, sid, idx) {
   S7_LEC_RX.lastIndex = 0;
   let m;
   while ((m = S7_LEC_RX.exec(text))) {
+    if (m[1] !== "บรรยายที่" && m.index > 0 && S7_LEC_GLUE.test(text[m.index - 1])) { S7_LEC_RX.lastIndex = m.index + 1; continue; }
     const end = m.index + m[0].length, rest = text.slice(end, end + 90);
+    const n1 = m.index + m[0].indexOf(m[2], m[1].length);            // ต้นเลขตัวแรก — ระหว่างคำขึ้นต้นกับเลข (\s?№?\s?) ไม่มีตัวเลข
     const kind = m[1] === "Т." ? "T" : "L";
     const near = rest.slice(0, 30).split(/บรรยายที่|Лекци|Л\.|Т\./)[0];     // ข้อความถึงคำขึ้นต้นถัดไป
     const map = kind === "L" && S7_SERIES2.test(near) ? X.L2 : X[kind];
@@ -58881,9 +58894,9 @@ function s7LecScan(text, sid, idx) {
       if (best > 0) a = a.filter((_, k) => sc[k] === best);
       else if (X.strict) continue;
     }
-    out.push({ i: m.index, j: m.indices[2][1], n: +m[2], tids: a });
+    out.push({ i: m.index, j: n1 + m[2].length, n: +m[2], tids: a });
     const b = m[3] && +m[3] > +m[2] ? map[+m[3]] || [] : [];        // ช่วง «N–M» → ลิงก์ที่ M ด้วย (ถ้าไปหัวข้ออื่น)
-    if (b.some(tid => !a.includes(tid))) out.push({ i: m.indices[3][0], j: m.indices[3][1], n: +m[3], tids: b.slice() });
+    if (b.some(tid => !a.includes(tid))) out.push({ i: end - m[3].length, j: end, n: +m[3], tids: b.slice() });   // กลุ่ม 3 อยู่ท้ายสุดของ m[0] ((?!\d) ไม่กินตัวอักษร)
   }
   return out;
 }
