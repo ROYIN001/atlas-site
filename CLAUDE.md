@@ -8,7 +8,7 @@
 Можайского เว็บนี้คือคลังความรู้ทุกวิชาที่เขาเรียบเรียงไว้ให้รุ่นน้อง
 
 **เว็บจริง:** https://royin001.github.io/atlas-site/ · repo `ROYIN001/atlas-site`
-(public, GitHub Pages deploy จาก branch `main` โฟลเดอร์ root)
+(public · GitHub Pages เผยแพร่จากงาน `deploy` ใน `.github/workflows/check.yml` หลังงาน `tests` ผ่าน และเฉพาะไฟล์ของเว็บ — หัวข้อ 4 · ตั้งแต่ ธ.ค. 2026 · เดิม deploy จาก branch `main` โฟลเดอร์ root)
 
 ---
 
@@ -57,7 +57,7 @@ _work/                          (อยู่ใน .gitignore — บนเค�
                                 run directory ของสกิล `atlas-workflow/<run-id>/` (handoff.json + หลักฐาน · หัวข้อ 16)
 ```
 
-ทั้ง repo ใน git ราว 1 900 ไฟล์ (21 ต.ค. 2026 · working tree เครื่องหลัก: data 424 ไฟล์ · figs 1 457 · fonts 33 · สกิล .claude/.agents 60 · ตอนปิดรุ่น v6 1 656 ไฟล์ 102 MB) — GitHub Pages เผยแพร่ทั้งโฟลเดอร์ root
+ทั้ง repo ใน git ราว 1 900 ไฟล์ (21 ต.ค. 2026 · working tree เครื่องหลัก: data 424 ไฟล์ · figs 1 457 · fonts 33 · สกิล .claude/.agents 60 · ตอนปิดรุ่น v6 1 656 ไฟล์ 102 MB) — GitHub Pages เผยแพร่เฉพาะไฟล์ของเว็บ (`index.html app.css app.js sw.js manifest.webmanifest robots.txt data figs fonts icons js models`) · เอกสารและเครื่องมือภายในไม่ขึ้นเว็บ
 
 ## 2. app.js ทำงานอย่างไร
 
@@ -140,6 +140,10 @@ _work/                          (อยู่ใน .gitignore — บนเค�
   — เนื้อหาเดิมที่ยังผิดอยู่ใน `tests/content-allow.json` (ลดได้เท่านั้น · ดูรายการด้วย `node tests/content-rules.test.cjs --list 2> ค้าง.json`)
 - **บล็อกประกอบอัตโนมัติ `src/blocks.json`** — แก้ในบล็อกตรง ๆ แล้ว `tests/blocks.test.cjs` ตก พร้อมบอกต้นฉบับใน `_work/` · หลังรันสคริปต์ประกอบจริง: `python src/blocks.py --update <ชื่อบล็อก>`
 - **ด่านก่อน commit `.githooks/pre-commit`** (10 ธ.ค. 2026 · หลังเหตุไฟล์หาย 1 ธ.ค.): commit ที่ลบไฟล์ใต้ `data figs fonts icons js models` เกิน 25 ไฟล์ถูกหยุดก่อนเกิด commit (GitHub Desktop แสดงข้อความ «หยุด: commit นี้ลบไฟล์ของเว็บ N ไฟล์») · ทำงานเฉพาะ clone ที่ตั้ง `git config core.hooksPath .githooks` แล้ว — **clone ใหม่ต้องตั้งซ้ำ** · ตั้งใจลบจริง: commit จากเทอร์มินัลด้วยตัวแปร `ATLAS_ALLOW_DELETE=1` เมื่อเจ้าของงานสั่งเท่านั้น · ไม่กัน `git merge`/pull ที่ไม่ชนกัน · เทสต์ `tests/githook.test.cjs`
+- **การเผยแพร่ผูกกับผลตรวจ (T02 · ธ.ค. 2026):** push เข้า `main` → งาน `tests` (เทสต์ล้วน + ด่าน counts) ผ่าน → งาน `deploy` เผยแพร่ · เทสต์ตก = ไม่เผยแพร่ เว็บค้างที่รุ่นล่าสุดที่เผยแพร่ได้ และงาน `alert` เปิด Issue «CI ตก» · เว็บจริงเปลี่ยนหลัง push ราว 2–4 นาที
+  · งาน `deploy` ข้ามเมื่อ commit ของ run ไม่ใช่ปลายของ `main` แล้ว (push สองครั้งติดกัน: ครั้งหลังเป็นผู้เผยแพร่ · กด Re-run ของ run เก่าไม่ย้อนเว็บ — ย้อนเว็บด้วย commit ที่ย้อนการแก้) · เผยแพร่ซ้ำโดยไม่มี commit ใหม่: แท็บ Actions → check → Run workflow บน `main`
+  · **ห้ามใส่ `[skip ci]` `[ci skip]` `[skip actions]` ในข้อความ commit** (ไม่มี run = ไม่เผยแพร่ และไม่มีอะไรแจ้ง) · เพิ่มไฟล์หรือโฟลเดอร์ระดับบนสุดต้องตัดสินใน `tests/publish.test.cjs` ว่าเผยแพร่ (เพิ่มในบรรทัด `cp -r` ของงาน `deploy`) หรือภายใน (เพิ่มใน `INTERNAL`)
+  · ต้องตั้ง Settings → Pages → Source = **GitHub Actions** · ถอยกลับ: ตั้งเป็น Deploy from a branch (`main` / root) — ไฟล์ภายในจะเปิดได้จากที่อยู่ของเว็บอีกครั้ง
 - **CI `.github/workflows/check.yml`**: ทุก PR/push เข้า main รัน tests + verify `--no-throttle --timeout 240` รายวิชา (PR = วิชาที่ diff แตะ + toe) · กลางคืนรัน `--mobile` ทั้งเว็บ · ผลอยู่ในแท็บ Actions ของ PR
 - **ตรวจรับในเบราว์เซอร์แบบรันมือ** `tests/*.browser.cjs` 8 ไฟล์ (shell · rail · search · practice · perf · navstate · paths · s9 — ไม่อยู่ใน `--test` และ CI) + `python tests/pin.browser.py` (คงตำแหน่งที่อ่าน · Playwright ของ Python) · ในคลาวด์ `NODE_PATH=$(npm root -g) node tests/<ชื่อ>.browser.cjs` · รายละเอียดในหัวข้อ 14 «ชุดตรวจ»
 

@@ -197,10 +197,61 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+  # T02 (ธ.ค. 2026): เว็บจริงเผยแพร่จากงานนี้ — หลังงาน tests ผ่านเท่านั้น (เทสต์ล้วน + ด่าน counts · ไฟล์หาย = ไม่เผยแพร่ เว็บค้างที่รุ่นล่าสุดที่ดี)
+  # และเฉพาะไฟล์ของเว็บ (รายการในบรรทัด cp -r · tests/publish.test.cjs บังคับว่าทุกชื่อระดับบนสุดถูกตัดสินแล้ว)
+  # ไม่รองาน verify (ใช้เบราว์เซอร์ นานกว่า) — verify ตกหลังเผยแพร่ = งาน alert เปิด Issue
+  # ต้องตั้ง Settings → Pages → Source = GitHub Actions · ถอยกลับ: ตั้งเป็น Deploy from a branch (main / root)
+  deploy:
+    name: เผยแพร่ขึ้น GitHub Pages (หลังเทสต์ผ่าน)
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: commit นี้ยังเป็นปลายของ main หรือไม่
+        id: tip
+        shell: bash
+        run: |
+          # push สองครั้งติดกัน: run ของ commit เก่าอาจมาถึงตรงนี้ทีหลัง — ห้ามเผยแพร่ทับ commit ใหม่ (และกดรันซ้ำ run เก่าก็ไม่ย้อนเว็บ)
+          tip=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$tip" = "$GITHUB_SHA" ]; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::main อยู่ที่ ${tip:0:7} แล้ว — ข้ามการเผยแพร่ของ ${GITHUB_SHA:0:7} (run ของ commit ล่าสุดเป็นผู้เผยแพร่)"
+          fi
+      - name: คัดเฉพาะไฟล์ของเว็บ
+        if: steps.tip.outputs.ok == 'true'
+        shell: bash
+        run: |
+          mkdir _site
+          cp -r index.html app.css app.js sw.js manifest.webmanifest robots.txt data figs fonts icons js models _site/
+          echo "เผยแพร่ $(find _site -type f | wc -l) ไฟล์ · $(du -sm _site | cut -f1) MB · commit ${GITHUB_SHA:0:7}" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/configure-pages@v5
+        if: steps.tip.outputs.ok == 'true'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.tip.outputs.ok == 'true'
+        with:
+          path: _site
+      - id: deployment
+        if: steps.tip.outputs.ok == 'true'
+        uses: actions/deploy-pages@v5
+
   alert:
     name: แจ้งเมื่อด่านตก
     if: failure() && github.event_name != 'pull_request'
-    needs: [tests, tests-browser, verify]
+    needs: [tests, tests-browser, verify, deploy]
     runs-on: ubuntu-latest
     permissions:
       issues: write
